@@ -67,4 +67,16 @@ class TextStyles {
     fontSize: 20,
     fontWeight: FontWeightHelper.semiBold,
   );
+  static final TextStyle font20ExtraBold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeightHelper.extraBold,
+  );
+  static final TextStyle font12regular = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.regular,
+  );
+  static final TextStyle font25semiBold = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeightHelper.semiBold,
+  );
 }
