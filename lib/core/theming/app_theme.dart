@@ -8,23 +8,27 @@ class AppThemes {
     colorScheme: const ColorScheme.light(
       primary: ColorsManager.primary,
       secondary: ColorsManager.secondary,
+      tertiary: ColorsManager.primary,
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
     ),
+    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.white)),
   );
 
   static final darkTheme = ThemeData(
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: Colors.black,
+    scaffoldBackgroundColor: ColorsManager.secondary,
     colorScheme: const ColorScheme.dark(
       primary: ColorsManager.secondary,
       secondary: ColorsManager.primary,
+      tertiary: ColorsManager.black,
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,
     ),
+    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.black)),
   );
 }

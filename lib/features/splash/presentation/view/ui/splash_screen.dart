@@ -24,6 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return BlocConsumer<SplashCubit, SplashState>(
       listener: (context, state) {
         state.whenOrNull(
@@ -42,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
         );
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: theme.scaffoldBackgroundColor,
           body: Stack(
             alignment: Alignment.center,
             children: [

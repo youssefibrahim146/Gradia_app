@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/features/onboarding/data/model/onboarding_model.dart';
 
@@ -28,7 +29,10 @@ class OnboardingContent extends StatelessWidget {
             child: Image.asset(page.image, height: 250),
           ),
         ),
-        10.margin,
+
+        Align(alignment: imageAlignment, child: Image.asset(page.line)),
+
+        12.margin,
       ],
     );
   }

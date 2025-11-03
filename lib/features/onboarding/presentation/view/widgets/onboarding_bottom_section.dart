@@ -21,12 +21,13 @@ class OnboardingBottomSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       width: double.infinity,
       height: 280,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
       decoration: BoxDecoration(
-        color: ColorsManager.secondary,
+        color: theme.colorScheme.secondary,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),
@@ -38,7 +39,7 @@ class OnboardingBottomSection extends StatelessWidget {
           Text(
             pages[index].title,
             style: TextStyles.font20ExtraBold.copyWith(
-              color: ColorsManager.primary,
+              color: theme.colorScheme.primary,
             ),
           ),
           16.margin,
@@ -74,11 +75,11 @@ class OnboardingBottomSection extends StatelessWidget {
                         )
                       : null,
                   color: i == index
-                      ? ColorsManager.primary
+                      ? theme.colorScheme.tertiary
                       : i > index
                       ? Colors.white
                       : null,
-                  border: Border.all(color: ColorsManager.primary),
+                  border: Border.all(color: theme.colorScheme.primary),
                 ),
               ),
             ),
@@ -107,7 +108,7 @@ class OnboardingBottomSection extends StatelessWidget {
                           ],
                         ),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: ColorsManager.primary),
+                        border: Border.all(color: theme.colorScheme.primary),
                       ),
                       child: Container(
                         alignment: Alignment.center,
@@ -115,7 +116,7 @@ class OnboardingBottomSection extends StatelessWidget {
                         child: Text(
                           "Back",
                           style: TextStyles.font25semiBold.copyWith(
-                            color: Colors.white,
+                            color: theme.textTheme.bodyMedium?.color,
                           ),
                         ),
                       ),
@@ -142,7 +143,7 @@ class OnboardingBottomSection extends StatelessWidget {
                         ],
                       ),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: ColorsManager.primary),
+                      border: Border.all(color: theme.colorScheme.primary),
                     ),
                     child: Container(
                       alignment: Alignment.center,
