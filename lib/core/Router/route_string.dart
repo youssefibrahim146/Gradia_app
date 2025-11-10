@@ -3,9 +3,9 @@ abstract class StringRoute {
 
   static const String login = 'login';
   static const String signUp = 'signup';
-  static const String forget = 'Forget1';
+  static const String forgetPassword = 'ForgetPassword';
 
-  static const String forget2 = 'Forget2';
+  static const String newPassword = 'newPassword';
 
   static const String verfication = 'verfication';
   static const String splash = 'Splash';

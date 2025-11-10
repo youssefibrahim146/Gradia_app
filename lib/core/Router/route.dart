@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
 import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
+import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
+import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
 
 import 'base_routes.dart';
 import 'route_string.dart';
@@ -31,6 +34,21 @@ class AppRoutes {
       case StringRoute.login:
         return BaseRoute(
           page: const LoginScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.forgetPassword:
+        return BaseRoute(
+          page: const ForgetPasswordScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.newPassword:
+        return BaseRoute(
+          page: const NewPasswordScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.verfication:
+        return BaseRoute(
+          page: const VerificationScreen(),
           transitionType: RouteTransitionType.fade,
         );
 

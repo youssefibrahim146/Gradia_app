@@ -9,6 +9,7 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final double? width;
+  final double? height;
   final bool? isPassword;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -22,6 +23,7 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.suffixIcon,
     this.width,
+    this.height,
     this.isPassword,
     this.controller,
     this.prefixIcon,
@@ -37,7 +39,8 @@ class CustomTextField extends StatelessWidget {
         if (label != null) label!,
         4.margin,
         SizedBox(
-          width: width ?? 320,
+          width: width ?? MediaQuery.of(context).size.width * 0.8,
+          height: height ?? 40,
           child: TextFormField(
             controller: controller,
             validator: validator,

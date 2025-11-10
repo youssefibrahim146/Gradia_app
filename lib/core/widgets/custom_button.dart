@@ -6,19 +6,23 @@ class CustomButton extends StatelessWidget {
   final String text;
   final GlobalKey<FormState>? formKey;
   final VoidCallback? onValid;
+  final double? width;
+  final double? height;
 
   const CustomButton({
     super.key,
     required this.text,
     this.formKey,
     this.onValid,
+    this.height,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 310,
-      height: 46,
+      width: width ?? MediaQuery.of(context).size.width * 0.8,
+      height: height ?? 43,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.only(left: 10, right: 10),

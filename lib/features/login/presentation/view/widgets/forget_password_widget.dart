@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
+import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 
@@ -44,7 +46,9 @@ class _ForgetPasswordWidgetState extends State<ForgetPasswordWidget> {
                 ],
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  context.pushNamed(StringRoute.forgetPassword);
+                },
                 child: Text(
                   AppStrings.forgetYourPassword,
                   style: TextStyles.font10regular.copyWith(
