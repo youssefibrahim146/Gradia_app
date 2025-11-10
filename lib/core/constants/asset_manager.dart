@@ -10,6 +10,7 @@ class AssetManager {
   static const lineRight = '$imagePath/line 1.png';
   static const lineMiddle = '$imagePath/line 2.png';
   static const lineLeft = '$imagePath/line 3.png';
+  static const frameAuth = '$imagePath/frame_auth.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';
 

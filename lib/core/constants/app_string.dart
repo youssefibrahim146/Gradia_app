@@ -7,4 +7,17 @@ class AppStrings {
   static const String next = 'Next';
   static const String back = 'Back';
   static const String getStarted = 'Get Started';
+  static const String welcometoGradia = 'Welcome to Gradia';
+  static const String pleaseLogInUsingTheBelowForm =
+      'Please Log in using the below form';
+  static const String loginAsStudent = 'Login as Student';
+  static const String email = 'Email ';
+  static const String password = 'Password';
+  static const String rememberMe = 'Remember me';
+  static const String forgetYourPassword = 'Forget Your Password?';
+  static const String dontHaveAccount = 'Don’t have account? ';
+  static const String signUp = 'Sign Up';
+  static const String login = 'LOGIN';
+  static const String developedBy = 'Developed By ';
+  static const String hedaFirm = 'Heda Firm';
 }

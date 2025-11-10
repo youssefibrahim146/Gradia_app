@@ -17,15 +17,13 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 328,
-      height: 43,
+      width: 310,
+      height: 46,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.only(left: 10, right: 10),
           backgroundColor: ColorsManager.primary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {
           if (formKey == null) {
@@ -39,7 +37,7 @@ class CustomButton extends StatelessWidget {
         },
         child: Text(
           text,
-          style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.white),
+          style: TextStyles.font16Bold.copyWith(color: ColorsManager.white),
         ),
       ),
     );

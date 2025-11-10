@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
@@ -25,6 +26,11 @@ class AppRoutes {
             create: (context) => OnboardingCubit(),
             child: const OnboardingScreen(),
           ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.login:
+        return BaseRoute(
+          page: const LoginScreen(),
           transitionType: RouteTransitionType.fade,
         );
 

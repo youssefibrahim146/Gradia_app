@@ -14,7 +14,10 @@ class AppThemes {
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
     ),
-    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.white)),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: ColorsManager.white),
+      bodySmall: TextStyle(color: ColorsManager.secondary),
+    ),
   );
 
   static final darkTheme = ThemeData(
@@ -29,6 +32,9 @@ class AppThemes {
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,
     ),
-    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.black)),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: ColorsManager.black),
+      bodySmall: TextStyle(color: ColorsManager.white),
+    ),
   );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/styles.dart';
 
 class CustomTextField extends StatelessWidget {
   final String? hintText;
@@ -34,9 +35,9 @@ class CustomTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) label!,
-        2.margin,
+        4.margin,
         SizedBox(
-          width: width ?? 342,
+          width: width ?? 320,
           child: TextFormField(
             controller: controller,
             validator: validator,
@@ -46,34 +47,32 @@ class CustomTextField extends StatelessWidget {
             onTap: onTap,
             decoration: InputDecoration(
               hintText: hintText ?? "",
-              hintStyle: TextStyle(
-                fontSize: 13,
-                color: const Color(0xff8391A1),
-                fontWeight: FontWeight.w500,
+              hintStyle: TextStyles.font12regular.copyWith(
+                color: ColorsManager.grey,
               ),
 
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 10,
-              ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
 
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(4),
                 borderSide: const BorderSide(
-                  color: Color(0xffD0D5DD),
+                  color: ColorsManager.grey,
                   width: 1,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
-                borderSide: BorderSide(color: ColorsManager.primary, width: 1),
+                borderRadius: BorderRadius.circular(4),
+                borderSide: BorderSide(
+                  color: ColorsManager.secondary,
+                  width: 1,
+                ),
               ),
               errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(4),
                 borderSide: const BorderSide(color: Colors.red, width: 1),
               ),
               focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(4),
                 borderSide: const BorderSide(color: Colors.red, width: 1),
               ),
               filled: false,
