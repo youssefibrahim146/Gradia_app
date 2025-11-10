@@ -17,21 +17,21 @@ class OnboardingModel {
 
 List<OnboardingModel> pages = [
   OnboardingModel(
-    image: AssetManager.onboard1,
-    title: AppStrings.onboard1,
+    image: AssetManager.onboardRight,
+    title: AppStrings.featureNumber1,
     subTitle: AppStrings.onboardShare,
-    line: AssetManager.line2,
+    line: AssetManager.lineMiddle,
   ),
   OnboardingModel(
-    image: AssetManager.onboard3,
-    title: AppStrings.onboard2,
+    image: AssetManager.onboardLeft,
+    title: AppStrings.featureNumber2,
     subTitle: AppStrings.onboardShare,
-    line: AssetManager.line3,
+    line: AssetManager.lineLeft,
   ),
   OnboardingModel(
-    image: AssetManager.onboard2,
-    title: AppStrings.onboard3,
+    image: AssetManager.onboardMiddle,
+    title: AppStrings.featureNumber3,
     subTitle: AppStrings.onboardShare,
-    line: AssetManager.line1,
+    line: AssetManager.lineRight,
   ),
 ];
