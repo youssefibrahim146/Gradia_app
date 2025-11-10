@@ -26,7 +26,7 @@ class HeaderLoginWidget extends StatelessWidget {
         Text(
           AppStrings.pleaseLogInUsingTheBelowForm,
           style: TextStyles.font12regular.copyWith(
-            color: ColorsManager.secondary,
+            color: theme.textTheme.bodySmall?.color,
           ),
         ),
         16.margin,
