@@ -15,4 +15,5 @@ class AssetManager {
   static const email = '$iconPath/evaEmailOutline0.png';
 
   static const user1 = '$iconPath/User_Icon (1).png';
+  static const uploadFile = '$iconPath/uplode_file.svg';
 }

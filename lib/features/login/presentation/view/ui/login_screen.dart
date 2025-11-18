@@ -9,6 +9,7 @@ import 'package:gradia/core/widgets/custom_text_field.dart';
 import 'package:gradia/features/login/presentation/view/widgets/forget_password_widget.dart';
 import 'package:gradia/features/login/presentation/view/widgets/header_login_widget.dart';
 import 'package:gradia/features/login/presentation/view/widgets/left_login_widget.dart';
+
 import 'package:gradia/features/login/presentation/view/widgets/login_widget.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -89,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomButton(text: AppStrings.login, formKey: _formKey),
                   16.margin,
                   const LoginWidget(),
-                  LeftLoginWidget(),
+                  const LeftLoginWidget(),
                 ],
               ),
             ),

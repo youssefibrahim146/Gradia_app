@@ -30,4 +30,27 @@ class AppStrings {
   static const String otpVerificationCode = 'OTP Verification Code';
   static const String wevesentavalidationcodetoyouremailenterthecodetoproceed =
       "We've sent a validation code to your email.  enter the code to proceed";
+  static const String createGradiaAccount = 'Create Gradia Account';
+  static const String pleaseCreateAccountByFillingRequiredData =
+      'Please Create Account by filling the required data';
+  static const String studentSpecialization = 'Student Specialization';
+  static const String studentInfo = 'Student info';
+  static const String firstName = 'First Name';
+  static const String lastName = 'Last Name';
+  static const String phoneNumber = 'Phone Number';
+  static const String nextToSpecializationPage = 'Next to Specialization Page';
+  static const String haveAccount = 'Have account? ';
+  static const String pleaseSetupProfile =
+      'Please setup profile by filling the required data';
+  static const String university = 'University';
+  static const String faculty = 'Faculty';
+  static const String specialization1 = 'Specialization 1';
+  static const String specialization2 = 'Specialization 2';
+  static const String addSpecialization = 'Add Specialization ?';
+  static const String submitAndLogin = 'Submit and Login';
+  static const String civilIdOrPassport = 'Your Civil ID / Passport';
+  static const String itsOk = '- its ok  ';
+  static const String pleaseMakeSureToUploadItWithFollowingFormats =
+      'Please Make sure to upload it with following formats';
+  static const String fileFormats = '(PNG, JPG or PDF) ';
 }

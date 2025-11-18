@@ -95,4 +95,16 @@ class TextStyles {
     fontSize: 12,
     fontWeight: FontWeightHelper.bold,
   );
+  static final TextStyle font8Light = TextStyle(
+    fontSize: 8,
+    fontWeight: FontWeightHelper.light,
+  );
+  static final TextStyle font5Light = TextStyle(
+    fontSize: 5,
+    fontWeight: FontWeightHelper.light,
+  );
+  static final TextStyle font5Medium = TextStyle(
+    fontSize: 5,
+    fontWeight: FontWeightHelper.medium,
+  );
 }

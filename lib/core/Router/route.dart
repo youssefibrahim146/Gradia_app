@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
 import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
+import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
 import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
@@ -49,6 +52,22 @@ class AppRoutes {
       case StringRoute.verfication:
         return BaseRoute(
           page: const VerificationScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.signUp:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => StepCubit(),
+            child: SignUpScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.signUpProfile:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => StepCubit(),
+            child: RegisterStep2(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
 

@@ -3,6 +3,7 @@ abstract class StringRoute {
 
   static const String login = 'login';
   static const String signUp = 'signup';
+  static const String signUpProfile = 'signUpProfile';
   static const String forgetPassword = 'ForgetPassword';
 
   static const String newPassword = 'newPassword';

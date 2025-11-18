@@ -23,7 +23,7 @@ class GradiaApp extends StatelessWidget {
           theme: AppThemes.lightTheme,
           darkTheme: AppThemes.darkTheme,
           themeMode: themeMode,
-          initialRoute: StringRoute.splash,
+          initialRoute: StringRoute.signUp,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
       },

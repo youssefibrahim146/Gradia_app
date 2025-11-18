@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
@@ -15,6 +16,11 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final bool? readOnly;
   final Function()? onTap;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
+
+  final bool isSelect;
+  final List<String>? options;
 
   const CustomTextField({
     super.key,
@@ -29,7 +35,37 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.label,
     this.validator,
+    this.keyboardType,
+    this.inputFormatters,
+
+    this.isSelect = false,
+    this.options,
   });
+
+  void _openSelectSheet(BuildContext context) {
+    if (options == null || options!.isEmpty) return;
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (_) {
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: options!.map((item) {
+            return ListTile(
+              title: Text(item),
+              onTap: () {
+                controller?.text = item;
+                Navigator.pop(context);
+              },
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,17 +81,20 @@ class CustomTextField extends StatelessWidget {
             controller: controller,
             validator: validator,
             autofocus: false,
+            keyboardType: keyboardType,
+            inputFormatters: inputFormatters,
+
+            readOnly: isSelect ? true : (readOnly ?? false),
+
+            onTap: isSelect ? () => _openSelectSheet(context) : onTap,
+
             obscureText: isPassword ?? false,
-            readOnly: readOnly ?? false,
-            onTap: onTap,
             decoration: InputDecoration(
               hintText: hintText ?? "",
               hintStyle: TextStyles.font12regular.copyWith(
                 color: ColorsManager.grey,
               ),
-
-              contentPadding: EdgeInsets.symmetric(horizontal: 16),
-
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4),
                 borderSide: const BorderSide(
@@ -78,17 +117,15 @@ class CustomTextField extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 borderSide: const BorderSide(color: Colors.red, width: 1),
               ),
-              filled: false,
-              fillColor: const Color(0xffF7F8F9),
-
-              prefixIcon: prefixIcon != null
-                  ? Padding(
-                      padding: EdgeInsets.only(left: 5, top: 12, bottom: 12),
-                      child: prefixIcon,
-                    )
-                  : null,
-
-              suffixIcon: suffixIcon,
+              prefixIcon: prefixIcon,
+              suffixIcon:
+                  suffixIcon ??
+                  (isSelect
+                      ? const Icon(
+                          Icons.arrow_drop_down,
+                          color: ColorsManager.lightGray2,
+                        )
+                      : null),
             ),
           ),
         ),
