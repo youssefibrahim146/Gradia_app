@@ -107,4 +107,8 @@ class TextStyles {
     fontSize: 5,
     fontWeight: FontWeightHelper.medium,
   );
+  static final TextStyle font10Bold = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeightHelper.bold,
+  );
 }

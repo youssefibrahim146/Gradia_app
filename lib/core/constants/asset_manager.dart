@@ -11,9 +11,19 @@ class AssetManager {
   static const lineMiddle = '$imagePath/line 2.png';
   static const lineLeft = '$imagePath/line 3.png';
   static const frameAuth = '$imagePath/frame_auth.png';
+  static const certificate = '$imagePath/certificate-solid-svgrepo-com.png';
+  static const onlineLearning = '$imagePath/20_Online Learnning.png';
+  static const banner = '$imagePath/banner.png';
+  static const book = '$imagePath/books.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';
 
   static const user1 = '$iconPath/User_Icon (1).png';
   static const uploadFile = '$iconPath/uplode_file.svg';
+
+  static const search = '$iconPath/search.svg';
+  static const settings = '$iconPath/settings (1).svg';
+
+  static const idBadge = '$iconPath/id-badge.svg';
+  static const helpCenter = '$iconPath/help center.svg';
 }

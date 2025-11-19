@@ -53,4 +53,10 @@ class AppStrings {
   static const String pleaseMakeSureToUploadItWithFollowingFormats =
       'Please Make sure to upload it with following formats';
   static const String fileFormats = '(PNG, JPG or PDF) ';
+  static const String home = 'Home';
+  static const String events = 'Events';
+  static const String messagesInbox = 'Messages inbox';
+  static const String myCourses = 'My Courses';
+  static const String exploreCourses = 'Explore Courses';
+  static const String certificates = 'Certificates';
 }

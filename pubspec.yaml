@@ -48,6 +48,7 @@ dependencies:
   pinput: ^5.0.2
   step_progress_indicator: ^1.0.2
   flutter_multi_formatter: ^2.13.10
+  carousel_slider: ^5.1.1
 
   
   

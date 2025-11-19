@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
+import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
+import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
@@ -67,6 +69,14 @@ class AppRoutes {
           page: BlocProvider(
             create: (context) => StepCubit(),
             child: RegisterStep2(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.home:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => BannerCubit(),
+            child: const HomeScreen(),
           ),
           transitionType: RouteTransitionType.fade,
         );
