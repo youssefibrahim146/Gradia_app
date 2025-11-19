@@ -81,7 +81,7 @@ class BannerHome extends StatelessWidget {
           width: 235,
           height: 3,
           decoration: BoxDecoration(
-            color: ColorsManager.primary,
+            color: ColorsManager.primaryTransparent,
             borderRadius: BorderRadius.circular(2),
           ),
         ),

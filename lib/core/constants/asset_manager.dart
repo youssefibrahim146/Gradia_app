@@ -27,4 +27,5 @@ class AssetManager {
 
   static const idBadge = '$iconPath/id-badge.svg';
   static const helpCenter = '$iconPath/help center (1).svg';
+  static const ellipse = '$iconPath/Ellipse 1658.svg';
 }

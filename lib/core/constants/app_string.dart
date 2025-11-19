@@ -69,4 +69,8 @@ class AppStrings {
   static const String toHelpCenter = 'To Help Center ?';
   static const String technicalSupport = 'Technical Support';
   static const String youAlreadyAdded = 'you already added';
+  static const String courses = 'Courses';
+  static const String previousCompletedCourses = 'Previous Completed Courses';
+  static const String loadMore = 'Load More';
+  static const String caseAddSpecificCourse = 'Case ? Add Specific Course';
 }

@@ -4,8 +4,8 @@ import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 
-class ErrorShowCoursesWidget extends StatelessWidget {
-  const ErrorShowCoursesWidget({super.key});
+class BottomCourse extends StatelessWidget {
+  const BottomCourse({super.key});
 
   @override
   Widget build(BuildContext context) {

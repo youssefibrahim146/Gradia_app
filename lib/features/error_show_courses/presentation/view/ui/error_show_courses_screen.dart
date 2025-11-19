@@ -5,7 +5,7 @@ import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
-import 'package:gradia/features/error_show_courses/presentation/view/widgets/error_show_courses_widget.dart';
+import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/center_error_show_courses.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/header_error_show_courses_widget.dart';
 
@@ -46,7 +46,7 @@ class ErrorShowCoursesScreen extends StatelessWidget {
                 ),
               ),
               180.margin,
-              ErrorShowCoursesWidget(),
+              BottomCourse(),
             ],
           ),
         ),
