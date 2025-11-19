@@ -8,6 +8,7 @@ class CustomButton extends StatelessWidget {
   final VoidCallback? onValid;
   final double? width;
   final double? height;
+  final Color? textColor;
 
   const CustomButton({
     super.key,
@@ -16,6 +17,7 @@ class CustomButton extends StatelessWidget {
     this.onValid,
     this.height,
     this.width,
+    this.textColor,
   });
 
   @override
@@ -25,23 +27,25 @@ class CustomButton extends StatelessWidget {
       height: height ?? 43,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.only(left: 10, right: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           backgroundColor: ColorsManager.primary,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {
           if (formKey == null) {
-            if (onValid != null) onValid!();
+            onValid?.call();
           } else {
-            if (formKey!.currentState != null &&
-                formKey!.currentState!.validate()) {
-              if (onValid != null) onValid!();
+            if (formKey!.currentState?.validate() ?? false) {
+              onValid?.call();
             }
           }
         },
         child: Text(
           text,
-          style: TextStyles.font16Bold.copyWith(color: ColorsManager.white),
+
+          style: TextStyles.font16Bold.copyWith(
+            color: textColor ?? ColorsManager.white,
+          ),
         ),
       ),
     );

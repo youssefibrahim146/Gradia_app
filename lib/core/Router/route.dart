@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
+import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
 import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
@@ -78,6 +79,11 @@ class AppRoutes {
             create: (context) => BannerCubit(),
             child: const HomeScreen(),
           ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.errorShowCoursesScreen:
+        return BaseRoute(
+          page: const ErrorShowCoursesScreen(),
           transitionType: RouteTransitionType.fade,
         );
 

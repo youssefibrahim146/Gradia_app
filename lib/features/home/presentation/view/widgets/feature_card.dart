@@ -20,8 +20,8 @@ class FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        height: 120,
-        width: 350,
+        height: 115,
+        width: 340,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: ColorsManager.lightGray5,

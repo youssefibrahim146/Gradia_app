@@ -59,4 +59,14 @@ class AppStrings {
   static const String myCourses = 'My Courses';
   static const String exploreCourses = 'Explore Courses';
   static const String certificates = 'Certificates';
+
+  static const String noCoursesFound = 'No courses Found or Added ';
+  static const String pleaseAddCourseOrContactSupport =
+      'Please add a course or contact your support if';
+  static const String addCourse = 'Add Course';
+  static const String inCaseIfYouAlreadyBuyCoursesAndNotShownHere =
+      'in case If you already buy courses and not shown here';
+  static const String toHelpCenter = 'To Help Center ?';
+  static const String technicalSupport = 'Technical Support';
+  static const String youAlreadyAdded = 'you already added';
 }
