@@ -3,6 +3,7 @@ import 'colors.dart';
 
 class AppThemes {
   static final lightTheme = ThemeData(
+    fontFamily: 'Poppins',
     brightness: Brightness.light,
     scaffoldBackgroundColor: Colors.white,
     colorScheme: const ColorScheme.light(
@@ -21,6 +22,7 @@ class AppThemes {
   );
 
   static final darkTheme = ThemeData(
+    fontFamily: 'Poppins',
     brightness: Brightness.dark,
     scaffoldBackgroundColor: ColorsManager.secondary,
     colorScheme: const ColorScheme.dark(

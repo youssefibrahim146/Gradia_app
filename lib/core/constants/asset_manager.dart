@@ -15,6 +15,7 @@ class AssetManager {
   static const onlineLearning = '$imagePath/20_Online Learnning.png';
   static const banner = '$imagePath/banner.png';
   static const book = '$imagePath/books.png';
+  static const error = '$imagePath/error.png';
   static const questionMark = '$imagePath/question-mark-svgrepo-com 1.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';

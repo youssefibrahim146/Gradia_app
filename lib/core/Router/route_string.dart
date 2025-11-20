@@ -12,7 +12,8 @@ abstract class StringRoute {
   static const String splash = 'Splash';
   static const String errorShowCoursesScreen = 'errorShowCoursesScreen';
   static const String course = 'course';
-  static const String detalsFavorite = 'detalsFavorite';
+  static const String emptyRecordedOrMaterialPageScreen =
+      'emptyRecordedOrMaterialPageScreen';
   static const String verfication2 = 'verfication2';
   static const String congrate = 'congrate';
   static const String createnewPassword = 'createnewPassword';

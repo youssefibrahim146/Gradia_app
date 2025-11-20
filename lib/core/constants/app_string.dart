@@ -73,4 +73,10 @@ class AppStrings {
   static const String previousCompletedCourses = 'Previous Completed Courses';
   static const String loadMore = 'Load More';
   static const String caseAddSpecificCourse = 'Case ? Add Specific Course';
+  static const String noMaterialsFound = '404 - No Materials Found';
+  static const String bePreparedandkeepaneyeoutforany =
+      'Be Prepared and keep an eye out for any';
+  static const String newrecordingsormaterials = 'new recordings or materials';
+  static const String m269 = 'M269 - ';
+  static const String dataStructure = 'Data Structure';
 }
