@@ -80,4 +80,8 @@ class AppStrings {
   static const String m269 = 'M269 - ';
   static const String dataStructure = 'Data Structure';
   static const String viewMore = 'View more';
+  static const String recordedVideos = 'Recorded Videos';
+  static const String section1whatisDs = 'Section 1 : what is Ds ?';
+  static const String section2AllProcessTypes =
+      'Section 2 : All Process Types ';
 }

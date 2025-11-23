@@ -34,4 +34,8 @@ class AssetManager {
   static const helpCenter = '$iconPath/help center (1).svg';
   static const ellipse = '$iconPath/Ellipse 1658.svg';
   static const arrow = '$iconPath/arrow.svg';
+  static const lock = '$iconPath/lock.svg';
+  static const lockOpen = '$iconPath/lock-open.svg';
+  static const linkk = '$iconPath/Link 3.svg';
+  static const docs = '$iconPath/docs.svg';
 }

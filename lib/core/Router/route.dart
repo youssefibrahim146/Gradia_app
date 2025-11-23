@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
+import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
@@ -102,6 +103,11 @@ class AppRoutes {
       case StringRoute.assignment:
         return BaseRoute(
           page: const AssignmentScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.courseMaterials:
+        return BaseRoute(
+          page: CourseMaterialsScreen(),
           transitionType: RouteTransitionType.fade,
         );
 
