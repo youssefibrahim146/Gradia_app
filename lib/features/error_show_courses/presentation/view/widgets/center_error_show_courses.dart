@@ -27,7 +27,7 @@ class CenterErrorShowCourses extends StatelessWidget {
         Center(
           child: Text(
             AppStrings.pleaseAddCourseOrContactSupport,
-            style: TextStyles.font15semiBold.copyWith(
+            style: TextStyles.font14.copyWith(
               color: ColorsManager.black,
               fontWeight: FontWeight.bold,
             ),

@@ -14,10 +14,10 @@ class HeaderCourseWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Image.asset(AssetManager.splash, height: 80, width: 130),
+        Image.asset(AssetManager.splash, height: 80, width: 110),
         SizedBox(
           height: 33,
-          width: 83,
+          //  width: 83,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.only(left: 16, right: 16, top: 1, bottom: 1),

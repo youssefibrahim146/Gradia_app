@@ -17,7 +17,7 @@ class HeaderErrorShowCoursesWidget extends StatelessWidget {
         Image.asset(AssetManager.splash, height: 80, width: 130),
         SizedBox(
           height: 33,
-          width: 83,
+          //  width: 83,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.only(left: 16, right: 16, top: 1, bottom: 1),

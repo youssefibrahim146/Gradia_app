@@ -19,7 +19,7 @@ abstract class StringRoute {
   static const String createnewPassword = 'createnewPassword';
   static const String home = 'home';
   static const String bottomBar = 'bottomBar';
-  static const String productlist = 'productlist';
+  static const String assignment = 'assignment';
   static const String search = 'search';
   static const String popularProduct = 'popularProduct';
   static const String buyAgain = 'buyAgain';

@@ -79,4 +79,5 @@ class AppStrings {
   static const String newrecordingsormaterials = 'new recordings or materials';
   static const String m269 = 'M269 - ';
   static const String dataStructure = 'Data Structure';
+  static const String viewMore = 'View more';
 }
