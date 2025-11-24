@@ -18,7 +18,9 @@ class AppThemes {
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: ColorsManager.white),
       bodySmall: TextStyle(color: ColorsManager.secondary),
+      bodyLarge: TextStyle(color: ColorsManager.primary),
     ),
+    iconTheme: IconThemeData(color: ColorsManager.secondary),
   );
 
   static final darkTheme = ThemeData(
@@ -37,6 +39,8 @@ class AppThemes {
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: ColorsManager.black),
       bodySmall: TextStyle(color: ColorsManager.white),
+      bodyLarge: TextStyle(color: ColorsManager.white),
     ),
+    iconTheme: IconThemeData(color: ColorsManager.primary),
   );
 }

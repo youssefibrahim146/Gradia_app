@@ -38,4 +38,11 @@ class AssetManager {
   static const lockOpen = '$iconPath/lock-open.svg';
   static const linkk = '$iconPath/Link 3.svg';
   static const docs = '$iconPath/docs.svg';
+  static const about = '$iconPath/about.svg';
+  static const arrowbottom = '$iconPath/arrow_bottom.svg';
+  static const language = '$iconPath/language.svg';
+  static const mode = '$iconPath/mode.svg';
+  static const payment = '$iconPath/payment.svg';
+  static const profile = '$iconPath/profile.svg';
+  static const wishlist = '$iconPath/wishlist.svg';
 }

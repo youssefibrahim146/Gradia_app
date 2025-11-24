@@ -34,4 +34,5 @@ abstract class StringRoute {
   static const String getcategorybyproduct = 'getcategorybyproduct';
   static const String getbrandsbyproduct = 'getbrandsbyproduct';
   static const String filter = 'filter';
+  static const String settings = 'settings';
 }

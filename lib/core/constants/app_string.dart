@@ -84,4 +84,13 @@ class AppStrings {
   static const String section1whatisDs = 'Section 1 : what is Ds ?';
   static const String section2AllProcessTypes =
       'Section 2 : All Process Types ';
+  static const String profile = 'Profile';
+  static const String wishlist = 'Wishlist';
+  static const String language = 'Language';
+  static const String mode = 'Mode';
+  static const String paymentsMethods = 'Payments Methods';
+  static const String aboutGradiaApp = 'About Gradia App';
+  static const String english = 'English';
+  static const String dark = 'Dark';
+  static const String light = 'Light';
 }

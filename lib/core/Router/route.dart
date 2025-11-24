@@ -13,6 +13,7 @@ import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
@@ -108,6 +109,11 @@ class AppRoutes {
       case StringRoute.courseMaterials:
         return BaseRoute(
           page: CourseMaterialsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.settings:
+        return BaseRoute(
+          page: SettingsScreen(),
           transitionType: RouteTransitionType.fade,
         );
 
