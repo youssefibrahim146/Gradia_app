@@ -4,6 +4,7 @@ import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
 import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
+import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
@@ -13,6 +14,7 @@ import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
@@ -114,6 +116,16 @@ class AppRoutes {
       case StringRoute.settings:
         return BaseRoute(
           page: SettingsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.profile:
+        return BaseRoute(
+          page: ProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.profilEdit:
+        return BaseRoute(
+          page: EditProfileScreen(),
           transitionType: RouteTransitionType.fade,
         );
 

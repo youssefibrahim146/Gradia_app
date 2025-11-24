@@ -93,4 +93,6 @@ class AppStrings {
   static const String english = 'English';
   static const String dark = 'Dark';
   static const String light = 'Light';
+  static const String edit = 'Edit';
+  static const String save = 'Save';
 }

@@ -17,6 +17,8 @@ class AssetManager {
   static const book = '$imagePath/books.png';
   static const error = '$imagePath/error.png';
   static const pdf = '$imagePath/pdf.png';
+  static const aou = '$imagePath/aou.png';
+  static const image = '$imagePath/IMG-20250526-WA0043 1.png';
   static const questionMark = '$imagePath/question-mark-svgrepo-com 1.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';
@@ -45,4 +47,11 @@ class AssetManager {
   static const payment = '$iconPath/payment.svg';
   static const profile = '$iconPath/profile.svg';
   static const wishlist = '$iconPath/wishlist.svg';
+  static const arrowTop = '$iconPath/arrow_top.svg';
+  static const edit = '$iconPath/edit (2).svg';
+  static const gmail = '$iconPath/email.svg';
+  static const faculty = '$iconPath/faculty.svg';
+  static const id = '$iconPath/id.svg';
+  static const phone = '$iconPath/phone.svg';
+  static const save = '$iconPath/save.svg';
 }

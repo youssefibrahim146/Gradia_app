@@ -17,6 +17,8 @@ class ColorsManager {
   static const Color lightGray8 = Color(0xFFBCBCBD);
   static const Color lightGray9 = Color(0x99000000);
   static const Color lightGray10 = Color(0xB2000000);
+  static const Color lightGray11 = Color(0xFFA7A7A7);
+
   static const Color white = Colors.white;
   static const Color black = Colors.black;
 }

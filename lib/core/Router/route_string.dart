@@ -33,6 +33,6 @@ abstract class StringRoute {
   static const String profile = 'profile';
   static const String getcategorybyproduct = 'getcategorybyproduct';
   static const String getbrandsbyproduct = 'getbrandsbyproduct';
-  static const String filter = 'filter';
+  static const String profilEdit = 'profilEdit';
   static const String settings = 'settings';
 }
