@@ -44,18 +44,20 @@ dependencies:
   flutter_svg: ^2.2.1
   flutter_secure_storage: ^9.2.4
   json_annotation: ^4.9.0
-  build_runner: ^2.10.1
+  
   pinput: ^5.0.2
   step_progress_indicator: ^1.0.2
   flutter_multi_formatter: ^2.13.10
   carousel_slider: ^5.1.1
   google_fonts: ^6.3.2
+ 
 
   
   
 
 dev_dependencies:
   freezed: ^3.2.3
+  build_runner: ^2.10.1
   
   
   flutter_test:

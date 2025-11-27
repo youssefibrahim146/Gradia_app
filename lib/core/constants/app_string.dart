@@ -94,5 +94,15 @@ class AppStrings {
   static const String dark = 'Dark';
   static const String light = 'Light';
   static const String edit = 'Edit';
-  static const String save = 'Save';
+  static const String save = ' Section 2 : All Process Types';
+  static const String section1 = 'Section 1 : what is Ds ?';
+  static const String selectall = 'Select all';
+  static const String courseCode = 'Course Code';
+  static const String section2 = ' Section 2 : All Process Types';
+  static const String section3 = '  Section 3 : Algorithms ';
+  static const String checkout = 'Checkout';
+  static const String kWD = 'KWD';
+  static const String perSection = ' KWD per Section';
+  static const String fullCourse = ' KWD Full Course';
+  static const String oR = 'OR';
 }

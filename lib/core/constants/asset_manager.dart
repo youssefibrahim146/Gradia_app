@@ -23,6 +23,8 @@ class AssetManager {
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';
   static const link = '$iconPath/Link 2.svg';
+  static const arrowdown = '$iconPath/arrow-down.svg';
+  static const arrowbottompath = '$iconPath/arrow_bottom_path.svg';
   static const arrowLeft = '$iconPath/arrow_left.svg';
 
   static const user1 = '$iconPath/User_Icon (1).png';

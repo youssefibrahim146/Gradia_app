@@ -14,6 +14,8 @@ import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
+import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
@@ -126,6 +128,14 @@ class AppRoutes {
       case StringRoute.profilEdit:
         return BaseRoute(
           page: EditProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.packageSelection:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => PackegeSelectionCubit(),
+            child: PackageSelctionScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
 
