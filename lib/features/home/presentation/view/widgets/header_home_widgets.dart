@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
@@ -17,9 +18,14 @@ class HeaderHomeWidgets extends StatelessWidget {
 
         Row(
           children: [
-            const CircleAvatar(
-              radius: 28,
-              backgroundImage: AssetImage("assets/images/user.png"),
+            InkWell(
+              onTap: () {
+                context.pushNamed(StringRoute.profile);
+              },
+              child: const CircleAvatar(
+                radius: 22,
+                backgroundImage: AssetImage("assets/images/user.png"),
+              ),
             ),
 
             12.margin,
@@ -58,8 +64,13 @@ class HeaderHomeWidgets extends StatelessWidget {
             const Spacer(),
 
             SvgPicture.asset(AssetManager.search),
-            10.margin,
-            SvgPicture.asset(AssetManager.settings),
+            5.margin,
+            InkWell(
+              onTap: () {
+                context.pushNamed(StringRoute.settings);
+              },
+              child: SvgPicture.asset(AssetManager.settings),
+            ),
           ],
         ),
       ],

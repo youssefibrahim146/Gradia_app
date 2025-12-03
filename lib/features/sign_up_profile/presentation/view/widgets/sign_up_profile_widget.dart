@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
+import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/styles.dart';
 
 class SignUpProfileWidget extends StatelessWidget {
@@ -18,7 +20,9 @@ class SignUpProfileWidget extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            context.pushNamed(StringRoute.login);
+          },
           child: Text(
             AppStrings.logIn,
             style: TextStyles.font12Bold.copyWith(

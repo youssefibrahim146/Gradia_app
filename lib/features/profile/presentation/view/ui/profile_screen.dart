@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart' hide Title;
+import 'package:gradia/core/Router/route_string.dart';
+import 'package:gradia/core/constants/app_string.dart';
 
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/widgets/bottom_profile.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
-import 'package:gradia/core/widgets/header_profile.dart';
 
 import 'package:gradia/core/widgets/profile_widget.dart';
 import 'package:gradia/core/widgets/profile_widgets.dart';
@@ -27,31 +29,50 @@ class ProfileScreen extends StatelessWidget {
             children: [
               16.margin,
               HeaderGradiaApp(),
-              30.margin,
-              HeaderProfile(),
+              60.margin,
 
               Stack(
                 clipBehavior: Clip.none,
                 children: [
                   Positioned(
                     top: -75,
-                    left: -25,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(shape: BoxShape.circle),
-                      child: const CircleAvatar(
-                        radius: 52,
-                        backgroundImage: AssetImage(
-                          "assets/images/profile.jpg",
+                    left: -20,
+
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(shape: BoxShape.circle),
+                          child: const CircleAvatar(
+                            radius: 45,
+                            backgroundImage: AssetImage(
+                              "assets/images/profile.jpg",
+                            ),
+                          ),
                         ),
-                      ),
+                        10.margin,
+                        Text(
+                          "rawan diaa",
+                          style: TextStyles.font18Bold.copyWith(
+                            color: ColorsManager.secondary,
+                          ),
+                        ),
+                        80.margin,
+                        BottomProfile(
+                          ontap: () {
+                            context.pushNamed(StringRoute.profilEdit);
+                          },
+                          text: AppStrings.edit,
+                          icon: AssetManager.edit,
+                        ),
+                      ],
                     ),
                   ),
 
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
-                      vertical: 25,
+                      vertical: 30,
                     ),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
@@ -63,7 +84,7 @@ class ProfileScreen extends StatelessWidget {
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(145),
+                        topLeft: Radius.circular(110),
                         topRight: Radius.circular(35),
                         bottomLeft: Radius.circular(35),
                         bottomRight: Radius.circular(35),

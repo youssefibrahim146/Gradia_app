@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
@@ -88,6 +89,9 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
 
                   16.margin,
                   CustomButton(
+                    onValid: () {
+                      context.pushNamed(StringRoute.login);
+                    },
                     text: AppStrings.login,
                     formKey: _formKey,
                     width: 340,

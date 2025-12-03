@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 
 import 'package:gradia/core/constants/asset_manager.dart';
@@ -55,17 +56,22 @@ class HomeScreen extends StatelessWidget {
                   10.margin,
 
                   FeatureCard(
+                    ontap: () {
+                      context.pushNamed(StringRoute.course);
+                    },
                     icon: AssetManager.onlineLearning,
                     label: AppStrings.myCourses,
                     addMargin: true,
                   ),
                   10.margin,
                   FeatureCard(
+                    ontap: () {},
                     icon: AssetManager.book,
                     label: AppStrings.exploreCourses,
                   ),
                   10.margin,
                   FeatureCard(
+                    ontap: () {},
                     icon: AssetManager.certificate,
                     label: AppStrings.certificates,
                   ),

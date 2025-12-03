@@ -77,7 +77,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                   text: AppStrings.nextbottom,
                   width: 340,
                   onValid: () {
-                    context.pushNamed(StringRoute.verfication);
+                    context.pushNamed(StringRoute.newPassword);
                   },
                 ),
                 16.margin,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/Router/route_string.dart';
 
 import 'package:gradia/core/constants/app_string.dart';
 
@@ -159,6 +160,9 @@ class _RegisterStep2State extends State<RegisterStep2> {
                   const UplodeFileWidget(),
                   16.margin,
                   CustomButton(
+                    onValid: () {
+                      context.pushNamed(StringRoute.home);
+                    },
                     text: AppStrings.submitAndLogin,
                     formKey: _formKey,
                     width: 340,

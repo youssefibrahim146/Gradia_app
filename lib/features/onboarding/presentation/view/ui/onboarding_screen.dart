@@ -70,7 +70,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       );
                       cubit.navigateToNextPage();
                     } else {
-                      context.pushNamed(StringRoute.login);
+                      context.pushNamed(StringRoute.signUp);
                     }
                   },
                   onBack: () {

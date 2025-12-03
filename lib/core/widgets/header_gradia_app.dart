@@ -26,7 +26,9 @@ class HeaderGradiaApp extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            onPressed: () {},
+            onPressed: () {
+              context.pop();
+            },
             child: Row(
               children: [
                 Icon(

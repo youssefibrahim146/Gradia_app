@@ -105,4 +105,5 @@ class AppStrings {
   static const String perSection = ' KWD per Section';
   static const String fullCourse = ' KWD Full Course';
   static const String oR = 'OR';
+  static const String save2 = 'Save';
 }
