@@ -114,4 +114,8 @@ class AppStrings {
   static const String courseReviewQuestions = 'Course Review & Questions';
   static const String reviewRate = 'Review & Rate';
   static const String question = 'Question';
+  static const String viewCertificate = 'View Certificate';
+  static const String coursename = 'Course name';
+  static const String completedCourses = 'Completed Courses';
+  static const String download = 'Download';
 }

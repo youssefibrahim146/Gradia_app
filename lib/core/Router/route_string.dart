@@ -24,12 +24,12 @@ abstract class StringRoute {
   static const String courseMaterials = 'courseMaterials';
   static const String buyAgain = 'buyAgain';
   static const String favorite = 'favorite';
-  static const String bestforyou = 'bestforyou';
-  static const String category = 'category';
+  static const String certificate = 'certificate';
+  static const String courseVedioScreen = 'CourseVedioScreen';
   static const String courseRecordedVedioScreen = 'CourseRecordedVedioScreen';
   static const String packageSelection = 'packageSelection';
   static const String cartempty = 'cartempty';
-  static const String productDetails = 'productDetails';
+  static const String viewcertificate = 'viewcertificate';
   static const String profile = 'profile';
   static const String getcategorybyproduct = 'getcategorybyproduct';
   static const String getbrandsbyproduct = 'getbrandsbyproduct';

@@ -21,6 +21,7 @@ class AssetManager {
   static const image = '$imagePath/IMG-20250526-WA0043 1.png';
   static const question = '$imagePath/question.png';
   static const ratting = '$imagePath/ratting.png';
+  static const logo = '$imagePath/logo.png';
   static const questionMark = '$imagePath/question-mark-svgrepo-com 1.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';
@@ -60,4 +61,11 @@ class AssetManager {
   static const save = '$iconPath/save.svg';
   static const pdff = '$iconPath/pdff.svg';
   static const docss = '$iconPath/docss.svg';
+  static const docsicon = '$iconPath/docs_icon.svg';
+  static const writeicon = '$iconPath/write_icon.svg';
+  static const coursecode = '$iconPath/course_code.svg';
+  static const path = '$iconPath/Path.svg';
+  static const certificatee = '$iconPath/certificate-solid-svgrepo-com.svg';
+  static const idbadge = '$iconPath/id-badge (1).svg';
+  static const pdfs = '$iconPath/pdfs.svg';
 }

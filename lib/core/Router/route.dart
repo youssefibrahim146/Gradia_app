@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
+import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
 import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
+
 import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
@@ -24,6 +26,7 @@ import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_pro
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
 import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
+import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
 
 import 'base_routes.dart';
 import 'route_string.dart';
@@ -136,6 +139,21 @@ class AppRoutes {
           page: CourseRecordedVedioScreen(),
           transitionType: RouteTransitionType.fade,
         );
+      case StringRoute.certificate:
+        return BaseRoute(
+          page: CertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.viewcertificate:
+        return BaseRoute(
+          page: ViewCertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      //   return BaseRoute(
+      //     page: CourseVedioScreen(),
+      //     transitionType: RouteTransitionType.fade,
+      //   ); // case StringRoute.courseVedioScreen:
+
       case StringRoute.packageSelection:
         return BaseRoute(
           page: BlocProvider(
