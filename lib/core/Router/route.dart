@@ -4,6 +4,7 @@ import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
 import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
+import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
 import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
@@ -128,6 +129,11 @@ class AppRoutes {
       case StringRoute.profilEdit:
         return BaseRoute(
           page: EditProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.courseRecordedVedioScreen:
+        return BaseRoute(
+          page: CourseRecordedVedioScreen(),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.packageSelection:

@@ -106,4 +106,12 @@ class AppStrings {
   static const String fullCourse = ' KWD Full Course';
   static const String oR = 'OR';
   static const String save2 = 'Save';
+  static const String lecture1IntrotoDS = 'Lecture 1: Intro to DS';
+  static const String relatedMaterials = 'Related Materials ';
+  static const String introductiontodatastructuredoc =
+      'Introduction to data structure .doc';
+  static const String algorithmssamplespdf = 'Algorithms samples .pdf';
+  static const String courseReviewQuestions = 'Course Review & Questions';
+  static const String reviewRate = 'Review & Rate';
+  static const String question = 'Question';
 }

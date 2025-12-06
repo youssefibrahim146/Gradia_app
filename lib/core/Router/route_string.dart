@@ -26,7 +26,7 @@ abstract class StringRoute {
   static const String favorite = 'favorite';
   static const String bestforyou = 'bestforyou';
   static const String category = 'category';
-  static const String brands = 'brands';
+  static const String courseRecordedVedioScreen = 'CourseRecordedVedioScreen';
   static const String packageSelection = 'packageSelection';
   static const String cartempty = 'cartempty';
   static const String productDetails = 'productDetails';
