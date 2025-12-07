@@ -18,12 +18,12 @@ abstract class StringRoute {
   static const String congrate = 'congrate';
   static const String createnewPassword = 'createnewPassword';
   static const String home = 'home';
-  static const String bottomBar = 'bottomBar';
+  static const String exploreCourses = 'ExploreCourses';
   static const String assignment = 'assignment';
   static const String search = 'search';
   static const String courseMaterials = 'courseMaterials';
   static const String buyAgain = 'buyAgain';
-  static const String favorite = 'favorite';
+  static const String exploreCoursesdetails = 'ExploreCoursesdetails';
   static const String certificate = 'certificate';
   static const String courseVedioScreen = 'CourseVedioScreen';
   static const String courseRecordedVedioScreen = 'CourseRecordedVedioScreen';

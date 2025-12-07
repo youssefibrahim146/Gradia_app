@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 
@@ -9,16 +10,17 @@ class CustomButton extends StatelessWidget {
   final double? width;
   final double? height;
   final Color? textColor;
-
+  final Color? background;
   const CustomButton({
-    super.key,
+    Key? key,
     required this.text,
     this.formKey,
     this.onValid,
-    this.height,
     this.width,
+    this.height,
     this.textColor,
-  });
+    this.background,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          backgroundColor: ColorsManager.primary,
+          backgroundColor: background ?? ColorsManager.primary,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {

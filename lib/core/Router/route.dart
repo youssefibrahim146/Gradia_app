@@ -10,6 +10,8 @@ import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/cours
 import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
+import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
+import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
 import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
@@ -147,6 +149,16 @@ class AppRoutes {
       case StringRoute.viewcertificate:
         return BaseRoute(
           page: ViewCertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.exploreCourses:
+        return BaseRoute(
+          page: ExploreCoursesScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.exploreCoursesdetails:
+        return BaseRoute(
+          page: ExploreCoursesDetailsScreen(),
           transitionType: RouteTransitionType.fade,
         );
       //   return BaseRoute(

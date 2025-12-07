@@ -68,4 +68,11 @@ class AssetManager {
   static const certificatee = '$iconPath/certificate-solid-svgrepo-com.svg';
   static const idbadge = '$iconPath/id-badge (1).svg';
   static const pdfs = '$iconPath/pdfs.svg';
+  static const add2 = '$iconPath/add (2).svg';
+  static const add = '$iconPath/add.svg';
+  static const listsearch = '$iconPath/list-search.svg';
+  static const search1 = '$iconPath/search (1).svg';
+  static const idbadge3 = '$iconPath/id-badge (3).svg';
+  static const user = '$iconPath/user (1).svg';
+  static const video = '$iconPath/video (1).svg';
 }

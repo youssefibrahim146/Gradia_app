@@ -118,4 +118,13 @@ class AppStrings {
   static const String coursename = 'Course name';
   static const String completedCourses = 'Completed Courses';
   static const String download = 'Download';
+  static const String offeredCourses = 'Offered Courses';
+  static const String saveandpay = 'save and pay';
+  static const String courseDescription = 'Course Description';
+  static const String addtoPay = 'Add to Pay';
+  static const String teacherID = 'Teacher ID';
+  static const String pressHereToplayFreePreviewSession =
+      'Press Here To play  Free Preview Session ';
+  static const String searchHere = 'Search Here . . .';
+  static const String coursePrice = 'Course Price';
 }

@@ -37,6 +37,9 @@ class BottomCourse extends StatelessWidget {
                 AppStrings.technicalSupport,
                 style: TextStyles.font12Bold.copyWith(
                   color: ColorsManager.primary,
+                  decoration: TextDecoration.underline,
+                  decorationColor: ColorsManager.primary,
+                  decorationThickness: 1.8,
                 ),
               ),
             ),
