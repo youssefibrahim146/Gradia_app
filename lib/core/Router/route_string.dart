@@ -35,4 +35,5 @@ abstract class StringRoute {
   static const String getbrandsbyproduct = 'getbrandsbyproduct';
   static const String profilEdit = 'profilEdit';
   static const String settings = 'settings';
+  static const String whishList = 'whishList';
 }

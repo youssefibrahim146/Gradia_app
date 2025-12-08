@@ -127,4 +127,5 @@ class AppStrings {
       'Press Here To play  Free Preview Session ';
   static const String searchHere = 'Search Here . . .';
   static const String coursePrice = 'Course Price';
+  static const String wishlistedCourses = 'Wish listed Courses ';
 }

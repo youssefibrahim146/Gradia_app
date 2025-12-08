@@ -29,6 +29,7 @@ import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
 import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
+import 'package:gradia/features/whish_list/presentation/view/ui/whish_list_screen.dart';
 
 import 'base_routes.dart';
 import 'route_string.dart';
@@ -159,6 +160,11 @@ class AppRoutes {
       case StringRoute.exploreCoursesdetails:
         return BaseRoute(
           page: ExploreCoursesDetailsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.whishList:
+        return BaseRoute(
+          page: WhishListScreen(),
           transitionType: RouteTransitionType.fade,
         );
       //   return BaseRoute(

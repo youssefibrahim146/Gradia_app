@@ -75,4 +75,6 @@ class AssetManager {
   static const idbadge3 = '$iconPath/id-badge (3).svg';
   static const user = '$iconPath/user (1).svg';
   static const video = '$iconPath/video (1).svg';
+  static const delete = '$iconPath/delete.svg';
+  static const idbadge4 = '$iconPath/id-badge (4).svg';
 }
