@@ -22,6 +22,10 @@ class AssetManager {
   static const question = '$imagePath/question.png';
   static const ratting = '$imagePath/ratting.png';
   static const logo = '$imagePath/logo.png';
+  static const applepay =
+      '$imagePath/apple-pay-acceptance-mark-logo-png_seeklogo-480102 1.png';
+  static const knetpayment = '$imagePath/knetpayment302-removebg-preview 1.png';
+  static const netpay = '$imagePath/net.png';
   static const questionMark = '$imagePath/question-mark-svgrepo-com 1.png';
   //icons
   static const email = '$iconPath/evaEmailOutline0.png';

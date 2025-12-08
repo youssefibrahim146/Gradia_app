@@ -128,4 +128,10 @@ class AppStrings {
   static const String searchHere = 'Search Here . . .';
   static const String coursePrice = 'Course Price';
   static const String wishlistedCourses = 'Wish listed Courses ';
+  static const String myPaymentCards = 'My Payment Cards';
+  static const String youwanttoaddanothercard = 'You want to add another card';
+  static const String selectPaymentsOptions = 'Select Payments Options ';
+  static const String wanttochangeremoveCard = 'Want to change/remove Card ?';
+  static const String presshere = 'Press here';
+  static const String forPayment = 'For Payment';
 }

@@ -21,6 +21,7 @@ import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_scree
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
 import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
+import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
@@ -165,6 +166,11 @@ class AppRoutes {
       case StringRoute.whishList:
         return BaseRoute(
           page: WhishListScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.paymentmethod:
+        return BaseRoute(
+          page: PaymentMethodScreen(),
           transitionType: RouteTransitionType.fade,
         );
       //   return BaseRoute(
