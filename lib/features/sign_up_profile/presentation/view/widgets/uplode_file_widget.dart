@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/constants/app_string.dart';
@@ -7,7 +9,11 @@ import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 
 class UplodeFileWidget extends StatelessWidget {
-  const UplodeFileWidget({super.key});
+  const UplodeFileWidget({
+    super.key,
+    required Null Function(dynamic file) onFileSelected,
+    File? selectedFile,
+  });
 
   @override
   Widget build(BuildContext context) {

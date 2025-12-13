@@ -65,13 +65,13 @@ class HomeScreen extends StatelessWidget {
                   ),
                   10.margin,
                   FeatureCard(
-                    ontap: () {},
+                    ontap: () { context.pushNamed(StringRoute.exploreCourses);},
                     icon: AssetManager.book,
                     label: AppStrings.exploreCourses,
                   ),
                   10.margin,
                   FeatureCard(
-                    ontap: () {},
+                    ontap: () { context.pushNamed(StringRoute.certificate);},
                     icon: AssetManager.certificate,
                     label: AppStrings.certificates,
                   ),

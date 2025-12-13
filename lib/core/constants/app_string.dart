@@ -35,8 +35,10 @@ class AppStrings {
       'Please Create Account by filling the required data';
   static const String studentSpecialization = 'Student Specialization';
   static const String studentInfo = 'Student info';
-  static const String firstName = 'First Name';
-  static const String lastName = 'Last Name';
+  static const String firstNameen = 'First Name (en)';
+  static const String lastNameen = 'Last Name (en)';
+  static const String firstNamear = 'First Name (ar)';
+  static const String lastNamear = 'Last Name (ar)';
   static const String phoneNumber = 'Phone Number';
   static const String nextToSpecializationPage = 'Next to Specialization Page';
   static const String haveAccount = 'Have account? ';

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/get_it/injection_sl.dart';
+
 import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
@@ -24,7 +26,10 @@ import 'package:gradia/features/package_selection/presentation/view_model/cubit/
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
+import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
+import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
@@ -76,20 +81,16 @@ class AppRoutes {
         );
       case StringRoute.signUp:
         return BaseRoute(
-          page: BlocProvider(
-            create: (context) => StepCubit(),
+          page: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => StepCubit()),
+              BlocProvider(create: (context) => sl<SignUpCubit>()),
+            ],
             child: SignUpScreen(),
           ),
           transitionType: RouteTransitionType.fade,
         );
-      case StringRoute.signUpProfile:
-        return BaseRoute(
-          page: BlocProvider(
-            create: (context) => StepCubit(),
-            child: RegisterStep2(),
-          ),
-          transitionType: RouteTransitionType.fade,
-        );
+
       case StringRoute.home:
         return BaseRoute(
           page: BlocProvider(
@@ -186,6 +187,29 @@ class AppRoutes {
           ),
           transitionType: RouteTransitionType.fade,
         );
+      case StringRoute.signUpProfile:
+        final SignUpRequestModel? signupData =
+            settings.arguments as SignUpRequestModel?;
+
+        if (signupData != null) {
+          return BaseRoute(
+            page: MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (_) => StepCubit()),
+                BlocProvider.value(value: sl<SignUpCubit>()),
+              ],
+              child: SignUpProfileScreen(signupData: signupData),
+            ),
+            transitionType: RouteTransitionType.fade,
+          );
+        } else {
+          return BaseRoute(
+            page: const Scaffold(
+              body: Center(child: Text("Signup data is missing")),
+            ),
+            transitionType: RouteTransitionType.fade,
+          );
+        }
 
       default:
         return _errorPage("Page not found!");
