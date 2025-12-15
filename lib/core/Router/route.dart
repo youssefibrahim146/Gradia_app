@@ -18,6 +18,7 @@ import 'package:gradia/features/forget_password/presentation/view/ui/forget_pass
 import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
+import 'package:gradia/features/login/presentation/view_model/login_cubit.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
@@ -61,7 +62,10 @@ class AppRoutes {
         );
       case StringRoute.login:
         return BaseRoute(
-          page: const LoginScreen(),
+          page: BlocProvider(
+            create: (context) => sl<LoginCubit>(),
+            child: const LoginScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.forgetPassword:

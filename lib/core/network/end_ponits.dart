@@ -1,6 +1,6 @@
 class EndPoint {
   static String baseUrl = "http://10.0.2.2:3000/";
-  static String signIn = "auth/signIn";
+  static String login = "auth/login";
   static String signUp = "auth/signup";
   static String resentEmail = "auth/resetPassCode";
   static String verfication = "auth/activeResetPass";
