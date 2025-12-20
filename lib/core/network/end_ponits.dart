@@ -5,7 +5,7 @@ class EndPoint {
   static String resentEmail = "auth/resetPassCode";
   static String verfication = "auth/activeResetPass";
   static String newpassword = "auth/resetPassword";
-  static String getProduct = "home/products";
+  static String exploreCourse = "course";
   static String getCategories = "home/categories";
   static String getBrands = "home/brands";
   static String getcart = "user/getCart";
