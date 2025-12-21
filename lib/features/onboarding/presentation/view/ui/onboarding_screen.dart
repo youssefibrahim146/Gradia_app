@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/Router/route_string.dart';
 
 import 'package:gradia/core/constants/asset_manager.dart';
+import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/features/onboarding/data/model/onboarding_model.dart';
 import 'package:gradia/features/onboarding/presentation/view/widgets/onboarding_bottom_section.dart';
 import 'package:gradia/features/onboarding/presentation/view/widgets/onboarding_content.dart';
@@ -67,7 +69,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         curve: Curves.easeInOut,
                       );
                       cubit.navigateToNextPage();
-                    } else {}
+                    } else {
+                      context.pushNamed(StringRoute.signUp);
+                    }
                   },
                   onBack: () {
                     _pageController.previousPage(

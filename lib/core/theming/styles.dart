@@ -79,4 +79,36 @@ class TextStyles {
     fontSize: 20,
     fontWeight: FontWeightHelper.semiBold,
   );
+  static final TextStyle font16Bold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeightHelper.bold,
+  );
+  static final TextStyle font15semiBold = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+  static final TextStyle font10regular = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeightHelper.regular,
+  );
+  static final TextStyle font12Bold = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.bold,
+  );
+  static final TextStyle font8Light = TextStyle(
+    fontSize: 8,
+    fontWeight: FontWeightHelper.light,
+  );
+  static final TextStyle font5Light = TextStyle(
+    fontSize: 5,
+    fontWeight: FontWeightHelper.light,
+  );
+  static final TextStyle font5Medium = TextStyle(
+    fontSize: 5,
+    fontWeight: FontWeightHelper.medium,
+  );
+  static final TextStyle font10Bold = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeightHelper.bold,
+  );
 }

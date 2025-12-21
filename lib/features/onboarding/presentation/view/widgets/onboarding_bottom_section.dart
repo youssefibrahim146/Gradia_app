@@ -99,6 +99,7 @@ class OnboardingBottomSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
+
                     child: Ink(
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(

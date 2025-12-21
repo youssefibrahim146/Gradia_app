@@ -1,9 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/get_it/injection_sl.dart';
+
+import 'package:gradia/core/widgets/progress_stepper.dart';
+import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
+import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
+import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
+import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
+import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
+
+import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
+import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
+import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
+import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
+import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
+import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
+import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
+import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
+import 'package:gradia/features/login/presentation/view/ui/login_screen.dart';
+import 'package:gradia/features/login/presentation/view_model/login_cubit.dart';
+import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view/ui/onboarding_screen.dart';
 import 'package:gradia/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
+import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
+import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
+import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
+import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
+import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+
+import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
+import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
+import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/presentation/view/ui/splash_screen.dart';
 import 'package:gradia/features/splash/presentation/view_model/cubit/splash_cubit.dart';
+import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
+import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
+import 'package:gradia/features/whish_list/presentation/view/ui/whish_list_screen.dart';
 
 import 'base_routes.dart';
 import 'route_string.dart';
@@ -27,6 +60,160 @@ class AppRoutes {
           ),
           transitionType: RouteTransitionType.fade,
         );
+      case StringRoute.login:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => sl<LoginCubit>(),
+            child: const LoginScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.forgetPassword:
+        return BaseRoute(
+          page: const ForgetPasswordScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.newPassword:
+        return BaseRoute(
+          page: const NewPasswordScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.verfication:
+        return BaseRoute(
+          page: const VerificationScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.signUp:
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => StepCubit()),
+              BlocProvider(create: (context) => sl<SignUpCubit>()),
+            ],
+            child: SignUpScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+
+      case StringRoute.home:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => BannerCubit(),
+            child: const HomeScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.errorShowCoursesScreen:
+        return BaseRoute(
+          page: const ErrorShowCoursesScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.course:
+        return BaseRoute(
+          page: const CourseScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.emptyRecordedOrMaterialPageScreen:
+        return BaseRoute(
+          page: const EmptyRecordedOrMaterialPageScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.assignment:
+        return BaseRoute(
+          page: const AssignmentScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.courseMaterials:
+        return BaseRoute(
+          page: CourseMaterialsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.settings:
+        return BaseRoute(
+          page: SettingsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.profile:
+        return BaseRoute(
+          page: ProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.profilEdit:
+        return BaseRoute(
+          page: EditProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.courseRecordedVedioScreen:
+        return BaseRoute(
+          page: CourseRecordedVedioScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.certificate:
+        return BaseRoute(
+          page: CertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.viewcertificate:
+        return BaseRoute(
+          page: ViewCertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.exploreCourses:
+        return BaseRoute(
+          page: ExploreCoursesScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.exploreCoursesdetails:
+        return BaseRoute(
+          page: ExploreCoursesDetailsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.whishList:
+        return BaseRoute(
+          page: WhishListScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.paymentmethod:
+        return BaseRoute(
+          page: PaymentMethodScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
+      //   return BaseRoute(
+      //     page: CourseVedioScreen(),
+      //     transitionType: RouteTransitionType.fade,
+      //   ); // case StringRoute.courseVedioScreen:
+
+      case StringRoute.packageSelection:
+        return BaseRoute(
+          page: BlocProvider(
+            create: (context) => PackegeSelectionCubit(),
+            child: PackageSelctionScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case StringRoute.signUpProfile:
+        final SignUpRequestModel? signupData =
+            settings.arguments as SignUpRequestModel?;
+
+        if (signupData != null) {
+          return BaseRoute(
+            page: MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (_) => StepCubit()),
+                BlocProvider.value(value: sl<SignUpCubit>()),
+              ],
+              child: SignUpProfileScreen(signupData: signupData),
+            ),
+            transitionType: RouteTransitionType.fade,
+          );
+        } else {
+          return BaseRoute(
+            page: const Scaffold(
+              body: Center(child: Text("Signup data is missing")),
+            ),
+            transitionType: RouteTransitionType.fade,
+          );
+        }
 
       default:
         return _errorPage("Page not found!");

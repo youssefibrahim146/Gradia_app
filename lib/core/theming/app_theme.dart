@@ -3,6 +3,7 @@ import 'colors.dart';
 
 class AppThemes {
   static final lightTheme = ThemeData(
+    fontFamily: 'Poppins',
     brightness: Brightness.light,
     scaffoldBackgroundColor: Colors.white,
     colorScheme: const ColorScheme.light(
@@ -14,10 +15,16 @@ class AppThemes {
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
     ),
-    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.white)),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: ColorsManager.white),
+      bodySmall: TextStyle(color: ColorsManager.secondary),
+      bodyLarge: TextStyle(color: ColorsManager.primary),
+    ),
+    iconTheme: IconThemeData(color: ColorsManager.secondary),
   );
 
   static final darkTheme = ThemeData(
+    fontFamily: 'Poppins',
     brightness: Brightness.dark,
     scaffoldBackgroundColor: ColorsManager.secondary,
     colorScheme: const ColorScheme.dark(
@@ -29,6 +36,11 @@ class AppThemes {
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,
     ),
-    textTheme: TextTheme(bodyMedium: TextStyle(color: ColorsManager.black)),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: ColorsManager.black),
+      bodySmall: TextStyle(color: ColorsManager.white),
+      bodyLarge: TextStyle(color: ColorsManager.white),
+    ),
+    iconTheme: IconThemeData(color: ColorsManager.primary),
   );
 }
