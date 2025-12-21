@@ -18,8 +18,7 @@ class NewPasswordScreen extends StatefulWidget {
 
 class _NewPasswordScreenState extends State<NewPasswordScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
   @override
@@ -51,9 +50,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     label: RichText(
                       text: TextSpan(
                         text: AppStrings.password,
-                        style: TextStyles.font12regular.copyWith(
-                          color: theme.textTheme.bodySmall?.color,
-                        ),
+                        style: TextStyles.font12regular.copyWith(color: theme.textTheme.bodySmall?.color),
                         children: const [
                           TextSpan(
                             text: ' *',
@@ -72,9 +69,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     label: RichText(
                       text: TextSpan(
                         text: AppStrings.confirmPassword,
-                        style: TextStyles.font12regular.copyWith(
-                          color: theme.textTheme.bodySmall?.color,
-                        ),
+                        style: TextStyles.font12regular.copyWith(color: theme.textTheme.bodySmall?.color),
                         children: const [
                           TextSpan(
                             text: ' *',
@@ -92,7 +87,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     onValid: () {
                       context.pushNamed(StringRoute.login);
                     },
-                    text: AppStrings.login,
+                    title: AppStrings.login,
                     formKey: _formKey,
                     width: 340,
                   ),

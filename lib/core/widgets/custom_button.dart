@@ -1,26 +1,17 @@
 import 'package:flutter/material.dart';
-
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 
 class CustomButton extends StatelessWidget {
-  final String text;
-  final GlobalKey<FormState>? formKey;
-  final VoidCallback? onValid;
+  final dynamic title;
   final double? width;
   final double? height;
   final Color? textColor;
   final Color? background;
-  const CustomButton({
-    Key? key,
-    required this.text,
-    this.formKey,
-    this.onValid,
-    this.width,
-    this.height,
-    this.textColor,
-    this.background,
-  }) : super(key: key);
+  final VoidCallback? onValid;
+  final GlobalKey<FormState>? formKey;
+
+  const CustomButton({super.key, required this.title, this.formKey, this.onValid, this.width, this.height, this.textColor, this.background});
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +33,7 @@ class CustomButton extends StatelessWidget {
             }
           }
         },
-        child: Text(
-          text,
-
-          style: TextStyles.font16Bold.copyWith(
-            color: textColor ?? ColorsManager.white,
-          ),
-        ),
+        child: title is Widget ? title : Text(title, style: TextStyles.font16Bold.copyWith(color: textColor ?? ColorsManager.white)),
       ),
     );
   }

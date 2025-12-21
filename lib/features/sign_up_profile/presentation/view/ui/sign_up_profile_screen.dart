@@ -1,11 +1,11 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
-
 import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
@@ -19,6 +19,7 @@ import 'package:gradia/features/sign_up_profile/presentation/view_model/file_cub
 
 class SignUpProfileScreen extends StatefulWidget {
   const SignUpProfileScreen({super.key, required this.signupData});
+
   final SignUpRequestModel signupData;
 
   @override
@@ -29,10 +30,8 @@ class _SignUpProfileScreenState extends State<SignUpProfileScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController universityController = TextEditingController();
   final TextEditingController facultyController = TextEditingController();
-  final TextEditingController specialization1Controller =
-      TextEditingController();
-  final TextEditingController specialization2Controller =
-      TextEditingController();
+  final TextEditingController specialization1Controller = TextEditingController();
+  final TextEditingController specialization2Controller = TextEditingController();
 
   @override
   void initState() {
@@ -69,10 +68,7 @@ class _SignUpProfileScreenState extends State<SignUpProfileScreen> {
       gender: widget.signupData.gender,
       university: universityController.text,
       faculty: facultyController.text,
-      specializations: [
-        specialization1Controller.text,
-        specialization2Controller.text,
-      ],
+      specializations: [specialization1Controller.text, specialization2Controller.text],
       civilIdPic: civilIdFile,
     );
 
@@ -94,9 +90,7 @@ class _SignUpProfileScreenState extends State<SignUpProfileScreen> {
               context.pushNamed(StringRoute.home);
             },
             error: (message) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(message)));
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
             },
           );
         },
@@ -121,42 +115,13 @@ class _SignUpProfileScreenState extends State<SignUpProfileScreen> {
                         ),
                       ),
                       16.margin,
-                      BuildCustomTextField(
-                        controller: universityController,
-                        label: AppStrings.university,
-                        options: const [
-                          "Egypt",
-                          "UAE",
-                          "Saudi Arabia",
-                          "Qatar",
-                        ],
-                        requiredField: true,
-                      ),
+                      BuildCustomTextField(controller: universityController, label: AppStrings.university, options: const ["Egypt", "UAE", "Saudi Arabia", "Qatar"], requiredField: true),
                       16.margin,
-                      BuildCustomTextField(
-                        controller: facultyController,
-                        label: AppStrings.faculty,
-                        options: const [
-                          "Computer Science",
-                          "Engineering",
-                          "Business",
-                        ],
-                        requiredField: true,
-                      ),
+                      BuildCustomTextField(controller: facultyController, label: AppStrings.faculty, options: const ["Computer Science", "Engineering", "Business"], requiredField: true),
                       16.margin,
-                      BuildCustomTextField(
-                        controller: specialization1Controller,
-                        label: AppStrings.specialization1,
-                        options: const ["AI", "ML", "Data Science"],
-                        requiredField: true,
-                      ),
+                      BuildCustomTextField(controller: specialization1Controller, label: AppStrings.specialization1, options: const ["AI", "ML", "Data Science"], requiredField: true),
                       16.margin,
-                      BuildCustomTextField(
-                        controller: specialization2Controller,
-                        label: AppStrings.specialization2,
-                        options: const ["AI", "ML", "Data Science"],
-                        requiredField: false,
-                      ),
+                      BuildCustomTextField(controller: specialization2Controller, label: AppStrings.specialization2, options: const ["AI", "ML", "Data Science"], requiredField: false),
                       16.margin,
                       BlocBuilder<FileCubit, File?>(
                         builder: (context, civilIdFile) {
@@ -171,12 +136,7 @@ class _SignUpProfileScreenState extends State<SignUpProfileScreen> {
                       16.margin,
                       BlocBuilder<FileCubit, File?>(
                         builder: (context, civilIdFile) {
-                          return CustomButton(
-                            onValid: () => _submitStep2(civilIdFile),
-                            text: AppStrings.submitAndLogin,
-                            formKey: _formKey,
-                            width: 340,
-                          );
+                          return CustomButton(onValid: () => _submitStep2(civilIdFile), title: AppStrings.submitAndLogin, formKey: _formKey, width: 340);
                         },
                       ),
                       10.margin,

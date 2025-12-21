@@ -30,9 +30,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
     final defaultPinTheme = PinTheme(
       width: 38,
       height: 41,
-      textStyle: TextStyles.font20SemiBold.copyWith(
-        color: ColorsManager.primary,
-      ),
+      textStyle: TextStyles.font20SemiBold.copyWith(color: ColorsManager.primary),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(3),
         border: Border.all(color: ColorsManager.lightGray),
@@ -63,18 +61,12 @@ class _VerificationScreenState extends State<VerificationScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 70),
                   child: Align(
                     alignment: Alignment.center,
-                    child: Text(
-                      AppStrings
-                          .wevesentavalidationcodetoyouremailenterthecodetoproceed,
-                      style: TextStyles.font12regular.copyWith(
-                        color: ColorsManager.binkorange,
-                      ),
-                    ),
+                    child: Text(AppStrings.wevesentavalidationcodetoyouremailenterthecodetoproceed, style: TextStyles.font12regular.copyWith(color: ColorsManager.binkorange)),
                   ),
                 ),
                 16.margin,
                 CustomButton(
-                  text: AppStrings.nextbottom,
+                  title: AppStrings.nextbottom,
                   width: 340,
                   onValid: () {
                     context.pushNamed(StringRoute.newPassword);
