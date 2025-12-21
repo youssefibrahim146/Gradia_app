@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/Router/route_string.dart';
-
 import 'package:gradia/core/constants/app_string.dart';
-
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
@@ -30,10 +28,7 @@ class CertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
@@ -46,35 +41,14 @@ class CertificateScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.57,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: ColorsManager.lightGray15,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  decoration: BoxDecoration(color: ColorsManager.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: ListView(
                     children: [
-                      CourseCardWidget(
-                        code: "M269",
-                        image: "M269\nImage",
-                        title: "M269\nData Structure",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      CourseCardWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
                       12.margin,
-                      CourseCardWidget(
-                        code: "M251",
-                        image: "M251\nImage",
-                        title: "M251\nOOP Java",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      CourseCardWidget(code: "M251", image: "M251\nImage", title: "M251\nOOP Java", courseCode: "5A21Q84", progress: 4),
                       12.margin,
-                      CourseCardWidget(
-                        code: "TM240",
-                        image: "TM240\nImage",
-                        title: "TM240\nGraphical Comp.",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      CourseCardWidget(code: "TM240", image: "TM240\nImage", title: "TM240\nGraphical Comp.", courseCode: "5A21Q84", progress: 4),
                     ],
                   ),
                 ),
@@ -87,30 +61,18 @@ class CertificateScreen extends StatelessWidget {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   onPressed: () {
-                    context.pushNamed(StringRoute.viewcertificate);
+                    context.pushNamed(StringRoute.viewCertificate);
                   },
                   child: Ink(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorsManager.secondary,
-                          ColorsManager.primary,
-                        ],
-                      ),
+                      gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
                     ),
                     child: Center(
-                      child: Text(
-                        AppStrings.viewCertificate,
-                        style: TextStyles.font18Bold.copyWith(
-                          color: ColorsManager.white,
-                        ),
-                      ),
+                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: ColorsManager.white)),
                     ),
                   ),
                 ),

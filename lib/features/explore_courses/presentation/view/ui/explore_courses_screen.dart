@@ -29,13 +29,7 @@ class ExploreCoursesScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(
-                  AppStrings.offeredCourses,
-                  style: TextStyles.font18Bold.copyWith(
-                    fontSize: 20,
-                    color: ColorsManager.secondary,
-                  ),
-                ),
+                child: Text(AppStrings.offeredCourses, style: TextStyles.font18Bold.copyWith(fontSize: 20, color: ColorsManager.secondary)),
               ),
 
               8.margin,
@@ -48,10 +42,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                       width: 300,
                       height: 50,
                       decoration: BoxDecoration(
-                        border: Border.all(
-                          color: ColorsManager.primary,
-                          width: 2,
-                        ),
+                        border: Border.all(color: ColorsManager.primary, width: 2),
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Row(
@@ -61,10 +52,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                           5.margin,
                           Text(
                             AppStrings.searchHere,
-                            style: TextStyles.font12.copyWith(
-                              fontWeight: FontWeight.w300,
-                              color: ColorsManager.lightGray17,
-                            ),
+                            style: TextStyles.font12.copyWith(fontWeight: FontWeight.w300, color: ColorsManager.lightGray17),
                           ),
                         ],
                       ),
@@ -86,14 +74,8 @@ class ExploreCoursesScreen extends StatelessWidget {
                 childAspectRatio: 0.85,
                 children: [
                   ExploreCoursesWidgets(code: "M269", title: 'Data Structure'),
-                  ExploreCoursesWidgets(
-                    code: "TM240",
-                    title: "Computer Graphics",
-                  ),
-                  ExploreCoursesWidgets(
-                    code: "M110",
-                    title: "Python Programming",
-                  ),
+                  ExploreCoursesWidgets(code: "TM240", title: "Computer Graphics"),
+                  ExploreCoursesWidgets(code: "M110", title: "Python Programming"),
                   ExploreCoursesWidgets(code: "MT132", title: "Linear Algebra"),
                 ],
               ),
@@ -101,11 +83,7 @@ class ExploreCoursesScreen extends StatelessWidget {
               20.margin,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: CustomButton(
-                  width: 360,
-                  text: AppStrings.saveandpay,
-                  background: ColorsManager.lightGray16,
-                ),
+                child: CustomButton(width: 360, title: AppStrings.saveandpay, background: ColorsManager.lightGray16),
               ),
 
               15.margin,

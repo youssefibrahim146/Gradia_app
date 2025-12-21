@@ -14,17 +14,10 @@ class CourseWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppStrings.caseAddSpecificCourse,
-          style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary),
-        ),
+        Text(AppStrings.caseAddSpecificCourse, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
         12.margin,
         Center(
-          child: CustomButton(
-            width: 340,
-            text: AppStrings.addCourse,
-            textColor: ColorsManager.secondary,
-          ),
+          child: CustomButton(width: 340, title: AppStrings.addCourse, textColor: ColorsManager.secondary),
         ),
 
         30.margin,
@@ -34,10 +27,7 @@ class CourseWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: 12),
             width: 235,
             height: 3,
-            decoration: BoxDecoration(
-              color: ColorsManager.primaryTransparent,
-              borderRadius: BorderRadius.circular(2),
-            ),
+            decoration: BoxDecoration(color: ColorsManager.primaryTransparent, borderRadius: BorderRadius.circular(2)),
           ),
         ),
         30.margin,
@@ -45,10 +35,7 @@ class CourseWidget extends StatelessWidget {
           padding: const EdgeInsets.only(left: 8),
           child: Text(
             AppStrings.previousCompletedCourses,
-            style: TextStyles.font15semiBold.copyWith(
-              color: theme.textTheme.bodySmall?.color,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyles.font15semiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
           ),
         ),
       ],

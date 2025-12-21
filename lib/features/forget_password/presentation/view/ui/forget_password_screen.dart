@@ -47,9 +47,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     label: RichText(
                       text: TextSpan(
                         text: AppStrings.email,
-                        style: TextStyles.font12regular.copyWith(
-                          color: theme.textTheme.bodySmall?.color,
-                        ),
+                        style: TextStyles.font12regular.copyWith(color: theme.textTheme.bodySmall?.color),
                         children: const [
                           TextSpan(
                             text: '*',
@@ -62,11 +60,11 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   ),
                   16.margin,
                   CustomButton(
-                    text: AppStrings.nextbottom,
+                    title: AppStrings.nextbottom,
                     formKey: _formKey,
                     width: 340,
                     onValid: () {
-                      context.pushNamed(StringRoute.verfication);
+                      context.pushNamed(StringRoute.verification);
                     },
                   ),
                   16.margin,
