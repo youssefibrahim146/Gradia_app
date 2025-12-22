@@ -9,6 +9,7 @@ import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_string.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/widgets/auth_background_widget.dart';
+import 'package:gradia/core/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/core/widgets/text_form_field_with_title_widget.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
@@ -26,9 +27,7 @@ class LoginScreen extends StatelessWidget {
         children: [
           AuthBackgroundWidget(),
           BlocListener<LoginCubit, LoginState>(
-            listener: (context, state) {
-              state.whenOrNull(success: (_) => context.pushNamedAndRemoveUntil(StringRoute.home, predicate: (_) => false));
-            },
+            listener: (context, state) => state.whenOrNull(success: (_) => context.pushNamedAndRemoveUntil(StringRoute.home, predicate: (_) => false)),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
               child: Form(
@@ -36,7 +35,6 @@ class LoginScreen extends StatelessWidget {
                 child: Center(
                   child: Column(
                     children: [
-                      16.verticalGap,
                       Hero(tag: "splashLogo", child: Image.asset(AppAssets.splash, height: 200, width: 300)),
                       10.verticalGap,
                       Text(AppStrings.welcometoGradia, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
@@ -50,7 +48,7 @@ class LoginScreen extends StatelessWidget {
                         hintText: "example@gmail.com",
                         onChanged: (value) {
                           cubit.email = value ?? "";
-                          cubit.formKey.currentState?.validate();
+                          if (cubit.isTaped) cubit.formKey.currentState?.validate();
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -70,7 +68,7 @@ class LoginScreen extends StatelessWidget {
                         obscureText: true,
                         onChanged: (value) {
                           cubit.password = value ?? "";
-                          cubit.formKey.currentState?.validate();
+                          if (cubit.isTaped) cubit.formKey.currentState?.validate();
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -108,6 +106,7 @@ class LoginScreen extends StatelessWidget {
                           return CustomButton(
                             formKey: cubit.formKey,
                             onValid: () => cubit.login(),
+                            onClick: () => cubit.isTaped = true,
                             title: state.maybeWhen(
                               orElse: () => AppStrings.login,
                               loading: () => Padding(
@@ -119,25 +118,7 @@ class LoginScreen extends StatelessWidget {
                         },
                       ),
                       16.margin,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(AppStrings.dontHaveAccount, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                          GestureDetector(
-                            onTap: () => context.pushReplacementNamed(StringRoute.signUp),
-                            child: Text(
-                              AppStrings.signUp,
-                              style: TextStyles.font12Bold.copyWith(
-                                color: context.theme.textTheme.bodySmall?.color,
-                                decoration: TextDecoration.underline,
-                                decorationThickness: 1.5,
-                                decorationColor: context.theme.textTheme.bodySmall?.color,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      MediaQuery.of(context).viewInsets.bottom.verticalGap,
+                      AuthBottomHint(hint: AppStrings.dontHaveAccount, link: AppStrings.signUp, onLinkTap: () => context.pushReplacementNamed(StringRoute.signUp)),
                     ],
                   ),
                 ),
@@ -149,124 +130,3 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:gradia/core/Router/route_string.dart';
-// import 'package:gradia/core/constants/app_string.dart';
-// import 'package:gradia/core/helpers/extensions.dart';
-// import 'package:gradia/core/theming/colors.dart';
-// import 'package:gradia/core/theming/styles.dart';
-// import 'package:gradia/core/widgets/custom_button.dart';
-// import 'package:gradia/core/widgets/custom_text_field.dart';
-// import 'package:gradia/features/forget_password/presentation/view/widgets/forget_password_widget.dart';
-// import 'package:gradia/features/login/data/model/login_request_model.dart';
-// import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
-// import 'package:gradia/features/login/logic/login_cubit/login_state.dart';
-// import 'package:gradia/features/login/presentation/view/widgets/left_login_widget.dart';
-// import 'package:gradia/features/login/ui/widgets/header_login_widget.dart';
-// import 'package:gradia/features/login/ui/widgets/login_widget.dart';
-// import 'package:gradia/features/login/ui/widgets/rich_text_login.dart';
-//
-// class LoginScreen extends StatefulWidget {
-//   const LoginScreen({super.key});
-//
-//   @override
-//   State<LoginScreen> createState() => _LoginScreenState();
-// }
-//
-// class _LoginScreenState extends State<LoginScreen> {
-//   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-//   final TextEditingController emailController = TextEditingController();
-//   final TextEditingController passwordController = TextEditingController();
-//
-//   @override
-//   void dispose() {
-//     emailController.dispose();
-//     passwordController.dispose();
-//     super.dispose();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final theme = Theme.of(context);
-//
-//     return Scaffold(
-//       backgroundColor: theme.scaffoldBackgroundColor,
-//       body: BlocListener<LoginCubit, LoginState>(
-//         listenWhen: (_, current) => current.maybeWhen(success: (_) => true, failure: (_) => true, orElse: () => false),
-//
-//         listener: (context, state) {
-//           state.whenOrNull(
-//             success: (_) {
-//               ScaffoldMessenger.of(context).showSnackBar(
-//                 SnackBar(
-//                   content: Text('Login Success ', style: TextStyles.font14Medium.copyWith(color: ColorsManager.white)),
-//                   backgroundColor: ColorsManager.primary,
-//                 ),
-//               );
-//               context.pushNamed(StringRoute.home);
-//             },
-//             failure: (message) {
-//               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-//             },
-//           );
-//         },
-//
-//         child: SingleChildScrollView(
-//           child: Form(
-//             key: _formKey,
-//             child: Padding(
-//               padding: const EdgeInsets.all(16),
-//               child: Center(
-//                 child: Column(
-//                   children: [
-//                     const HeaderLoginWidget(),
-//
-//                     CustomTextField(
-//                       hintText: 'example@gmail.com',
-//                       label: RichTextLogin(theme: theme, text: AppStrings.email),
-//                       controller: emailController,
-//                     ),
-//
-//                     16.margin,
-//
-//                     CustomTextField(
-//                       hintText: '********',
-//                       label: RichTextLogin(theme: theme, text: AppStrings.password),
-//                       controller: passwordController,
-//                       isPassword: true,
-//                     ),
-//
-//                     const ForgetPasswordWidget(),
-//
-//                     BlocBuilder<LoginCubit, LoginState>(
-//                       buildWhen: (_, current) => current.maybeWhen(loading: () => true, initial: () => true, failure: (_) => true, orElse: () => false),
-//                       builder: (context, state) {
-//                         final isLoading = state.maybeWhen(loading: () => true, orElse: () => false);
-//
-//                         return CustomButton(
-//                           text: isLoading ? 'Loading...' : AppStrings.login,
-//                           formKey: _formKey,
-//                           onValid: isLoading
-//                               ? null
-//                               : () {
-//                                   context.read<LoginCubit>().login(LoginRequestModel(email: emailController.text.trim(), password: passwordController.text.trim()));
-//                                 },
-//                         );
-//                       },
-//                     ),
-//
-//                     16.margin,
-//                     const LoginWidget(),
-//                     const LeftLoginWidget(),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }

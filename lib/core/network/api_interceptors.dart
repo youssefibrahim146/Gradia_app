@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:gradia/core/helpers/cache_helper.dart';
-import 'package:gradia/core/network/end_ponits.dart';
+import 'package:gradia/core/network/end_points.dart';
 
 class ApiInterceptor extends Interceptor {
   @override

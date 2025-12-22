@@ -92,7 +92,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 cubit.navigateToPreviousPage();
                               },
                             ),
-                          if (index > 0) 16.verticalGap,
+                          if (index > 0) 16.horizontalGap,
                           OnboardingButtonWidget(
                             (index == cubit.pages.length - 1) ? "Get Started" : "Next",
                             onPressed: () {

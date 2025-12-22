@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gradia/core/helpers/api_result.dart';
-import 'package:gradia/features/login/data/model/login_request_model.dart';
-import 'package:gradia/features/login/data/model/login_response_model.dart';
+import 'package:gradia/features/login/data/models/login_request_model.dart';
+import 'package:gradia/features/login/data/models/login_response_model.dart';
 import 'package:gradia/features/login/data/repos/login_repo.dart';
 
 part 'login_cubit.freezed.dart';
@@ -16,6 +16,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   String email = "";
   String password = "";
+  bool isTaped = false;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   Future<void> login() async {

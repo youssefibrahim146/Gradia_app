@@ -9,9 +9,10 @@ class CustomButton extends StatelessWidget {
   final Color? textColor;
   final Color? background;
   final VoidCallback? onValid;
+  final VoidCallback? onClick;
   final GlobalKey<FormState>? formKey;
 
-  const CustomButton({super.key, required this.title, this.formKey, this.onValid, this.width, this.height, this.textColor, this.background});
+  const CustomButton({super.key, required this.title, this.formKey, this.onValid, this.onClick, this.width, this.height, this.textColor, this.background});
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +26,7 @@ class CustomButton extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {
+          onClick?.call();
           if (formKey == null) {
             onValid?.call();
           } else {

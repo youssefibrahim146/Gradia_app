@@ -23,14 +23,13 @@ class AppStrings {
   static const String forgetPassword = 'Forget Password ';
   static const String pleasefollownextstepsforPasswordReset =
       'Please follow next steps for Password Reset';
-  static const String nextbottom = 'NEXT';
+  static const String nextBottom = 'NEXT';
   static const String rememberPassword = 'Remember Password? ';
   static const String logIn = 'Log In';
   static const String confirmPassword = 'Confirm Password';
   static const String otpVerificationCode = 'OTP Verification Code';
   static const String wevesentavalidationcodetoyouremailenterthecodetoproceed =
       "We've sent a validation code to your email.  enter the code to proceed";
-
   static const String createGradiaAccount = 'Create Gradia Account';
   static const String pleaseCreateAccountByFillingRequiredData =
       'Please Create Account by filling the required data';

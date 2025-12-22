@@ -16,11 +16,11 @@ import 'package:gradia/features/explore_courses/presentation/view/ui/explore_cou
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
 import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
-
 import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
 import 'package:gradia/features/login/ui/login_screen.dart';
+import 'package:gradia/features/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
@@ -30,14 +30,13 @@ import 'package:gradia/features/package_selection/presentation/view_model/cubit/
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
-import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
 import 'package:gradia/features/verification_code/presentation/view/ui/verification_screen.dart';
-
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
 import 'package:gradia/features/whish_list/presentation/view/ui/whish_list_screen.dart';
 
@@ -73,27 +72,15 @@ class AppRoutes {
         );
       case StringRoute.login:
         return BaseRoute(
-          page: BlocProvider(
-            create: (context) => sl<LoginCubit>(),
-            child: const LoginScreen(),
-          ),
+          page: BlocProvider(create: (context) => sl<LoginCubit>(), child: const LoginScreen()),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.forgetPassword:
-        return BaseRoute(
-          page: const ForgetPasswordScreen(),
-          transitionType: RouteTransitionType.fade,
-        );
+        return BaseRoute(page: const ForgetPasswordScreen(), transitionType: RouteTransitionType.fade);
       case StringRoute.newPassword:
-        return BaseRoute(
-          page: const NewPasswordScreen(),
-          transitionType: RouteTransitionType.fade,
-        );
+        return BaseRoute(page: const NewPasswordScreen(), transitionType: RouteTransitionType.fade);
       case StringRoute.verification:
-        return BaseRoute(
-          page: const VerificationScreen(),
-          transitionType: RouteTransitionType.fade,
-        );
+        return BaseRoute(page: const VerificationScreen(), transitionType: RouteTransitionType.fade);
       case StringRoute.signUp:
         return BaseRoute(
           page: MultiBlocProvider(

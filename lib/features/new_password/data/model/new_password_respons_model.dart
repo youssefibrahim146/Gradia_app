@@ -1,16 +1,10 @@
-class NewPasswordResponsModel {
+class NewPasswordResponseModel {
   final bool success;
   final String message;
 
-  NewPasswordResponsModel({
-    required this.success,
-    required this.message,
-  });
+  NewPasswordResponseModel({required this.success, required this.message});
 
-  factory NewPasswordResponsModel.fromJson(Map<String, dynamic> json) {
-    return NewPasswordResponsModel(
-      success: json['success'],
-      message: json['message'],
-    );
+  factory NewPasswordResponseModel.fromJson(Map<String, dynamic> json) {
+    return NewPasswordResponseModel(success: json['success'], message: json['message']);
   }
 }

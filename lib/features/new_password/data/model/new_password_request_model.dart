@@ -1,31 +1,16 @@
 class NewPasswordRequestModel {
-  final String email;
   final String otp;
+  final String email;
   final String password;
   final String repassword;
 
-  NewPasswordRequestModel({
-    required this.email,
-    required this.otp,
-    required this.password,
-    required this.repassword,
-  });
+  NewPasswordRequestModel({required this.otp, required this.email, required this.password, required this.repassword});
 
   factory NewPasswordRequestModel.fromJson(Map<String, dynamic> json) {
-    return NewPasswordRequestModel(
-      email: json['email'],
-      otp: json['otp'],
-      password: json['password'],
-      repassword: json['repassword'],
-    );
+    return NewPasswordRequestModel(otp: json['otp'], email: json['email'], password: json['password'], repassword: json['repassword']);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      "email": email,
-      "otp": otp,
-      "password": password,
-      "repassword": repassword,
-    };
+    return {"otp": otp, "email": email, "password": password, "repassword": repassword};
   }
 }
