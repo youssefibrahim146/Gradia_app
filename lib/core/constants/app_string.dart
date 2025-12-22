@@ -30,6 +30,7 @@ class AppStrings {
   static const String otpVerificationCode = 'OTP Verification Code';
   static const String wevesentavalidationcodetoyouremailenterthecodetoproceed =
       "We've sent a validation code to your email.  enter the code to proceed";
+
   static const String createGradiaAccount = 'Create Gradia Account';
   static const String pleaseCreateAccountByFillingRequiredData =
       'Please Create Account by filling the required data';

@@ -21,7 +21,10 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> login() async {
     emit(LoginState.loading());
 
-    LoginRequestModel request = LoginRequestModel(email: email, password: password);
+    LoginRequestModel request = LoginRequestModel(
+      email: email,
+      password: password,
+    );
     ApiResult<LoginResponseModel> response = await _repo.login(request);
     response.when(
       success: (data) {
