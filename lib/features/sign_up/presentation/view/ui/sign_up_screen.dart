@@ -8,7 +8,7 @@ import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/widgets/localized_text.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
 
-import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
 
 import 'package:gradia/features/sign_up/presentation/view/widgets/loading_overlay.dart';
 import 'package:gradia/features/sign_up/presentation/view/widgets/sign_up_form.dart';
@@ -74,11 +74,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SignUpCubit, SignUpState>(
-      listenWhen: (previous, current) => current.maybeWhen(
-        success: (_) => true,
-        error: (_) => true,
-        orElse: () => false,
-      ),
+      listenWhen: (previous, current) =>
+          current.maybeWhen(
+            success: (_) => true,
+            error: (_) => true,
+            orElse: () => false,
+          ),
       listener: (context, state) {
         state.when(
           initial: () {},

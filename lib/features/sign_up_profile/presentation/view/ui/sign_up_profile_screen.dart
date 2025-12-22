@@ -7,7 +7,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/core/widgets/progress_stepper.dart';
-import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_state.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/widgets/build_custom_text_field.dart';

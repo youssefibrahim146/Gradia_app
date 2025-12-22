@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
-import 'package:gradia/features/sign_up/data/repo/sign_up_repo.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
+import 'package:gradia/features/sign_up/data/repos/sign_up_repo.dart';
+
 import 'sign_up_state.dart';
 
 class SignUpCubit extends Cubit<SignUpState> {

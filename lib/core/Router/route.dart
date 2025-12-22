@@ -13,7 +13,8 @@ import 'package:gradia/features/empty_recorded_or_material_page/presentation/vie
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
-import 'package:gradia/features/forget_password/presentation/view/ui/forget_password_screen.dart';
+import 'package:gradia/features/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
+import 'package:gradia/features/forget_password/ui/forget_password_screen.dart';
 import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
@@ -26,7 +27,7 @@ import 'package:gradia/features/package_selection/presentation/view_model/cubit/
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
-import 'package:gradia/features/sign_up/data/model/sign_up_request_model.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/sign_up/presentation/view/ui/sign_up_screen.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
@@ -59,11 +60,14 @@ class AppRoutes {
         );
       case StringRoute.login:
         return BaseRoute(
-          page: BlocProvider(create: (context) => sl<LoginCubit>(), child: const LoginScreen()),
+          page: BlocProvider(create: (context) => sl<LoginCubit>(), child: LoginScreen()),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.forgetPassword:
-        return BaseRoute(page: const ForgetPasswordScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: BlocProvider(create: (context) => sl<ForgetPasswordCubit>(), child: ForgetPasswordScreen()),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.newPassword:
         return BaseRoute(page: const NewPasswordScreen(), transitionType: RouteTransitionType.fade);
       case StringRoute.verification:

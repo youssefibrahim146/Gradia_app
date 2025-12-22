@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gradia/features/sign_up/data/model/sign_up_response_model.dart';
+import 'package:gradia/features/sign_up/data/models/sign_up_response_model.dart';
 
 part 'sign_up_state.freezed.dart';
 
