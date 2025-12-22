@@ -6,8 +6,10 @@ import 'package:gradia/features/forget_password/data/repos/forget_password_repo.
 import 'package:gradia/features/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
 import 'package:gradia/features/login/data/repos/login_repo.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
+import 'package:gradia/features/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/sign_up/data/repos/sign_up_repo.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
+import 'package:gradia/features/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/verification_code/data/repos/verification_code_repo.dart';
 import 'package:gradia/features/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 
@@ -21,6 +23,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => LoginRepo(api: sl<ApiConsumer>()));
   sl.registerLazySingleton(() => SignUpRepo(api: sl<ApiConsumer>()));
   sl.registerLazySingleton(() => ForgetPasswordRepo(api: sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => ForgetPasswordRepo(api: sl<ApiConsumer>()));
   sl.registerLazySingleton(() => VerificationCodeRepo(api: sl<ApiConsumer>()));
 
   // cubits
@@ -28,4 +31,7 @@ Future<void> init() async {
   sl.registerFactory(() => SignUpCubit(sl()));
   sl.registerFactory(() => ForgetPasswordCubit(sl()));
   sl.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(sl(), email));
+  sl.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
+    (verificationCodeRequest, _) => NewPasswordCubit(sl(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
+  );
 }

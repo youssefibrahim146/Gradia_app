@@ -19,6 +19,7 @@ import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
 import 'package:gradia/features/login/ui/login_screen.dart';
+import 'package:gradia/features/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/new_password/presentation/view/ui/new_password_screen.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
 import 'package:gradia/features/onboarding/ui/onboarding_screen.dart';
@@ -33,6 +34,7 @@ import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.da
 import 'package:gradia/features/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
 import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
+import 'package:gradia/features/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/verification_code/ui/verification_code_screen.dart';
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
@@ -70,7 +72,13 @@ class AppRoutes {
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.newPassword:
-        return BaseRoute(page: const NewPasswordScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: BlocProvider(
+            create: (_) => sl<NewPasswordCubit>(param1: settings.arguments as VerificationCodeRequestModel),
+            child: NewPasswordScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.verification:
         return BaseRoute(
           page: BlocProvider(

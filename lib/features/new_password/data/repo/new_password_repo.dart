@@ -1,4 +1,5 @@
 import 'package:gradia/core/errors/exceptions.dart';
+import 'package:gradia/core/helpers/api_result.dart';
 import 'package:gradia/core/network/api_consumer.dart';
 import 'package:gradia/core/network/end_points.dart';
 import 'package:gradia/features/new_password/data/model/new_password_request_model.dart';
@@ -9,15 +10,16 @@ class NewPasswordRepo {
 
   NewPasswordRepo({required this.api});
 
-  Future<NewPasswordResponsModel> newPassword(NewPasswordRequestModel request) async {
+  Future<ApiResult<NewPasswordResponseModel>> newPassword(NewPasswordRequestModel request) async {
     try {
       final response = await api.put(EndPoint.newpassword, data: request.toJson());
 
-      return NewPasswordResponsModel.fromJson(response);
+      NewPasswordResponseModel newPasswordResponse = NewPasswordResponseModel.fromJson(response);
+      return ApiResult.success(newPasswordResponse);
     } on ServerException catch (e) {
-      throw Exception(e.errModel.message);
+      return ApiResult.failure(e.errModel.message);
     } catch (e) {
-      throw Exception('An unexpected error occurred: $e');
+      return ApiResult.failure("An unexpected error occurred: $e");
     }
   }
 }
