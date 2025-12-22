@@ -6,9 +6,12 @@ class ApiInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final token = CacheHelper().getData(key: ApiKey.token);
-    if (token != null) {
-      options.headers['Authorization'] = 'Bearer $token';
+
+    if (token != null && token.isNotEmpty) {
+      //   options.headers['Authorization'] = 'Bearer $token';
+      options.headers['token'] = 'beaerer $token';
     }
+
     super.onRequest(options, handler);
   }
 }

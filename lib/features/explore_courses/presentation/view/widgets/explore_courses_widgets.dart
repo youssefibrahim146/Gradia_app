@@ -6,15 +6,14 @@ import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 
 class ExploreCoursesWidgets extends StatelessWidget {
-  const ExploreCoursesWidgets({
-    Key? key,
-    required this.code,
-    required this.title,
-  }) : super(key: key);
-  final String code;
-  final String title;
+  const ExploreCoursesWidgets({Key? key, required this.course})
+    : super(key: key);
+
+  final CourseModel course;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -38,7 +37,7 @@ class ExploreCoursesWidgets extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    "$code\nImage",
+                    "${course.code}\nImage",
                     textAlign: TextAlign.center,
                     style: TextStyles.font15semiBold.copyWith(
                       fontWeight: FontWeight.w500,
@@ -46,7 +45,9 @@ class ExploreCoursesWidgets extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 8.margin,
+
                 Text(
                   AppStrings.courseCode,
                   style: TextStyles.font5Medium.copyWith(
@@ -54,29 +55,32 @@ class ExploreCoursesWidgets extends StatelessWidget {
                   ),
                 ),
                 2.margin,
+
                 Text(
-                  code,
+                  course.code,
                   style: TextStyles.font12.copyWith(
                     fontWeight: FontWeight.w600,
                     color: ColorsManager.secondary,
                   ),
                 ),
                 2.margin,
-                Text(
-                  title,
 
+                Text(
+                  course.name.en,
                   style: TextStyles.font12.copyWith(
                     fontWeight: FontWeight.w600,
                     color: ColorsManager.secondary,
                   ),
                 ),
+
                 15.margin,
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SvgPicture.asset(AssetManager.add),
                     Text(
-                      "150 KWD",
+                      "${course.finalPrice} KWD",
                       style: TextStyles.font20SemiBold.copyWith(
                         fontWeight: FontWeight.bold,
                         color: ColorsManager.secondary,

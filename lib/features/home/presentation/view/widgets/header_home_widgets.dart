@@ -63,7 +63,12 @@ class HeaderHomeWidgets extends StatelessWidget {
 
             const Spacer(),
 
-            SvgPicture.asset(AssetManager.search),
+            InkWell(
+              onTap: () {
+                context.pushNamed(StringRoute.exploreCourses);
+              },
+              child: SvgPicture.asset(AssetManager.search),
+            ),
             5.margin,
             InkWell(
               onTap: () {

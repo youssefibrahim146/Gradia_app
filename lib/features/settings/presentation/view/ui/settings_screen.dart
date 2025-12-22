@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gradia/core/Router/route_string.dart';
 
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
@@ -74,7 +75,13 @@ class SettingsScreen extends StatelessWidget {
                 child: Divider(color: theme.colorScheme.secondary),
               ),
 
-              Item(icon: AssetManager.about, title: AppStrings.aboutGradiaApp),
+              Item(
+                icon: AssetManager.about,
+                title: AppStrings.aboutGradiaApp,
+                onTap: () {
+                  context.pushNamed(StringRoute.about);
+                },
+              ),
 
               180.margin,
 
