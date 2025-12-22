@@ -1,7 +1,7 @@
 import 'package:gradia/core/errors/exceptions.dart';
 import 'package:gradia/core/helpers/api_result.dart';
 import 'package:gradia/core/network/api_consumer.dart';
-import 'package:gradia/core/network/end_ponits.dart';
+import 'package:gradia/core/network/end_points.dart';
 import 'package:gradia/features/forget_password/data/models/forget_password_request_model.dart';
 import 'package:gradia/features/forget_password/data/models/forget_password_response_model.dart';
 

@@ -32,14 +32,12 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         children: [
           AuthBackgroundWidget(),
           BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
-            listener: (context, state) {
-              state.whenOrNull(success: (_) => context.pop());
-            },
+            listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: cubit.email)),
             child: SingleChildScrollView(
               child: Form(
                 key: cubit.formKey,
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: 16.allEdgeInsets,
                   child: Center(
                     child: Column(
                       children: [
@@ -73,9 +71,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             return CustomButton(
                               formKey: cubit.formKey,
                               onClick: () => cubit.isTaped = true,
-                              onValid: () => context.pushNamed(StringRoute.verification),
+                              onValid: () => cubit.forgetPassword(),
                               title: state.maybeWhen(
-                                orElse: () => AppStrings.nextbottom,
+                                orElse: () => AppStrings.nextBottom,
                                 loading: () => Padding(
                                   padding: 8.allEdgeInsets,
                                   child: CircularProgressIndicator(color: ColorsManager.white),
@@ -85,7 +83,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           },
                         ),
                         16.margin,
-                        AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.pushReplacementNamed(StringRoute.login)),
+                        AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.pop()),
                       ],
                     ),
                   ),

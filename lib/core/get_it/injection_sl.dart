@@ -8,6 +8,8 @@ import 'package:gradia/features/login/data/repos/login_repo.dart';
 import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
 import 'package:gradia/features/sign_up/data/repos/sign_up_repo.dart';
 import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
+import 'package:gradia/features/verification_code/data/repos/verification_code_repo.dart';
+import 'package:gradia/features/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -19,9 +21,11 @@ Future<void> init() async {
   sl.registerLazySingleton(() => LoginRepo(api: sl<ApiConsumer>()));
   sl.registerLazySingleton(() => SignUpRepo(api: sl<ApiConsumer>()));
   sl.registerLazySingleton(() => ForgetPasswordRepo(api: sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => VerificationCodeRepo(api: sl<ApiConsumer>()));
 
   // cubits
   sl.registerFactory(() => LoginCubit(sl()));
   sl.registerFactory(() => SignUpCubit(sl()));
   sl.registerFactory(() => ForgetPasswordCubit(sl()));
+  sl.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(sl(), email));
 }

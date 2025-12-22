@@ -1,6 +1,6 @@
 import 'package:gradia/core/errors/exceptions.dart';
 import 'package:gradia/core/network/api_consumer.dart';
-import 'package:gradia/core/network/end_ponits.dart';
+import 'package:gradia/core/network/end_points.dart';
 import 'package:gradia/features/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/sign_up/data/models/sign_up_response_model.dart';
 

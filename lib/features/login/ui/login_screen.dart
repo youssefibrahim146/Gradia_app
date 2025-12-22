@@ -27,9 +27,7 @@ class LoginScreen extends StatelessWidget {
         children: [
           AuthBackgroundWidget(),
           BlocListener<LoginCubit, LoginState>(
-            listener: (context, state) {
-              state.whenOrNull(success: (_) => context.pushNamedAndRemoveUntil(StringRoute.home, predicate: (_) => false));
-            },
+            listener: (context, state) => state.whenOrNull(success: (_) => context.pushNamedAndRemoveUntil(StringRoute.home, predicate: (_) => false)),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
               child: Form(
