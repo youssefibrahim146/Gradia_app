@@ -19,6 +19,7 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   File? civilIdPic;
   String email = "";
+  String gender = "";
   String faculty = "";
   String password = "";
   String repassword = "";
@@ -40,6 +41,7 @@ class SignUpCubit extends Cubit<SignUpState> {
 
     SignUpRequestModel request = SignUpRequestModel(
       email: email,
+      gender: gender,
       faculty: faculty,
       password: password,
       civilIdPic: civilIdPic,
@@ -59,7 +61,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       },
     );
   }
-  
+
   void refresh() {
     emit(state);
   }
