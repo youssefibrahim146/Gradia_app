@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
@@ -16,7 +15,9 @@ import 'package:gradia/features/auth/verification_code/logic/verification_code_c
 import 'package:pinput/pinput.dart';
 
 class VerificationCodeScreen extends StatelessWidget {
-  const VerificationCodeScreen({super.key});
+  final String nextScreen;
+
+  const VerificationCodeScreen({required this.nextScreen, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class VerificationCodeScreen extends StatelessWidget {
           BlocListener<VerificationCodeCubit, VerificationCodeState>(
             listener: (context, state) => state.whenOrNull(
               success: (_) => context.pushReplacementNamed(
-                StringRoute.newPassword,
+                nextScreen,
                 arguments: VerificationCodeRequestModel(otp: cubit.otp, email: cubit.email),
               ),
             ),
@@ -55,7 +56,7 @@ class VerificationCodeScreen extends StatelessWidget {
                   ),
                   16.verticalGap,
                   Pinput(
-                    length: 6,
+                    length: 5,
                     defaultPinTheme: PinTheme(
                       width: 38,
                       height: 50,

@@ -32,7 +32,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         children: [
           AuthBackgroundWidget(),
           BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
-            listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: cubit.email)),
+            listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.newPassword])),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
               child: Form(

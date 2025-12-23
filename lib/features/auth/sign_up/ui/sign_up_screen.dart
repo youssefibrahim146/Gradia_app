@@ -20,12 +20,13 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SignUpCubit cubit = context.read<SignUpCubit>();
     SignUpStepCubit stepCubit = context.read<SignUpStepCubit>();
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: context.theme.scaffoldBackgroundColor,
       body: BlocListener<SignUpCubit, SignUpState>(
-        listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.login)),
+        listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.login])),
         child: PopScope(
           canPop: false,
           onPopInvokedWithResult: (_, __) => stepCubit.checkForPop(context),
