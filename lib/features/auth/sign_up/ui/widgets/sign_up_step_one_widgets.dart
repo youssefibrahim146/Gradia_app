@@ -10,7 +10,9 @@ import 'package:gradia/core/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/core/widgets/text_form_field_widget.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
+import 'package:gradia/features/auth/sign_up/ui/widgets/sign_up_gender_widget.dart';
 import 'package:gradia/features/auth/sign_up/ui/widgets/sign_up_name_field_widget.dart';
 
 class SignUpStepOneWidgets extends StatelessWidget {
@@ -150,6 +152,41 @@ class SignUpStepOneWidgets extends StatelessWidget {
                       ],
                     ),
                   ],
+                ),
+              ),
+              16.verticalGap,
+              SizedBox(
+                width: 80.percentOf(context.screenWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: RichText(
+                    text: TextSpan(
+                      text: AppStrings.gender,
+                      style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                      children: [
+                        TextSpan(
+                          text: " *",
+                          style: TextStyle(color: ColorsManager.primary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              8.verticalGap,
+              SizedBox(
+                width: 80.percentOf(context.screenWidth),
+                child: BlocBuilder<SignUpGenderCubit, String>(
+                  builder: (context, gender) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SignUpGenderWidget(AppStrings.male, isSelected: gender == AppStrings.male.toLowerCase()),
+                        20.percentOf(context.screenWidth).horizontalGap,
+                        SignUpGenderWidget(AppStrings.female, isSelected: gender == AppStrings.female.toLowerCase()),
+                      ],
+                    );
+                  },
                 ),
               ),
               16.verticalGap,

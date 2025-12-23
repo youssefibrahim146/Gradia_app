@@ -11,6 +11,7 @@ import 'package:gradia/features/auth/login/ui/login_screen.dart';
 import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/auth/new_password/ui/new_password_screen.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -95,6 +96,7 @@ class AppRoutes {
             providers: [
               BlocProvider(create: (context) => sl<SignUpCubit>()),
               BlocProvider(create: (context) => sl<SignUpStepCubit>()),
+              BlocProvider(create: (context) => sl<SignUpGenderCubit>()),
               BlocProvider(create: (context) => sl<SignUpSelectFileCubit>()),
               BlocProvider(create: (context) => sl<SignUpSpecializationCubit>()),
             ],
