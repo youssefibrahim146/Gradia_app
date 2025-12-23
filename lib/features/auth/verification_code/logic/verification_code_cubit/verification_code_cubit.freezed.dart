@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'verification_code_state.dart';
+part of 'verification_code_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -22,43 +22,43 @@ mixin _$VerificationCodeState {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(VerificationCodeResponseModel data) success,
-    required TResult Function(String message) error,
+    required TResult Function(String message) failure,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(VerificationCodeResponseModel data)? success,
-    TResult? Function(String message)? error,
+    TResult? Function(String message)? failure,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(VerificationCodeResponseModel data)? success,
-    TResult Function(String message)? error,
+    TResult Function(String message)? failure,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_Error value) error,
+    required TResult Function(initial value) initial,
+    required TResult Function(loading value) loading,
+    required TResult Function(success value) success,
+    required TResult Function(failure value) failure,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_Error value)? error,
+    TResult? Function(initial value)? initial,
+    TResult? Function(loading value)? loading,
+    TResult? Function(success value)? success,
+    TResult? Function(failure value)? failure,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_Error value)? error,
+    TResult Function(initial value)? initial,
+    TResult Function(loading value)? loading,
+    TResult Function(success value)? success,
+    TResult Function(failure value)? failure,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 }
@@ -89,20 +89,20 @@ class _$VerificationCodeStateCopyWithImpl<
 }
 
 /// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-    _$InitialImpl value,
-    $Res Function(_$InitialImpl) then,
-  ) = __$$InitialImplCopyWithImpl<$Res>;
+abstract class _$$initialImplCopyWith<$Res> {
+  factory _$$initialImplCopyWith(
+    _$initialImpl value,
+    $Res Function(_$initialImpl) then,
+  ) = __$$initialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$VerificationCodeStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-    _$InitialImpl _value,
-    $Res Function(_$InitialImpl) _then,
+class __$$initialImplCopyWithImpl<$Res>
+    extends _$VerificationCodeStateCopyWithImpl<$Res, _$initialImpl>
+    implements _$$initialImplCopyWith<$Res> {
+  __$$initialImplCopyWithImpl(
+    _$initialImpl _value,
+    $Res Function(_$initialImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of VerificationCodeState
@@ -111,8 +111,8 @@ class __$$InitialImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
+class _$initialImpl implements initial {
+  const _$initialImpl();
 
   @override
   String toString() {
@@ -122,7 +122,7 @@ class _$InitialImpl implements _Initial {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
+        (other.runtimeType == runtimeType && other is _$initialImpl);
   }
 
   @override
@@ -134,7 +134,7 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(VerificationCodeResponseModel data) success,
-    required TResult Function(String message) error,
+    required TResult Function(String message) failure,
   }) {
     return initial();
   }
@@ -145,7 +145,7 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(VerificationCodeResponseModel data)? success,
-    TResult? Function(String message)? error,
+    TResult? Function(String message)? failure,
   }) {
     return initial?.call();
   }
@@ -156,7 +156,7 @@ class _$InitialImpl implements _Initial {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(VerificationCodeResponseModel data)? success,
-    TResult Function(String message)? error,
+    TResult Function(String message)? failure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -168,10 +168,10 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_Error value) error,
+    required TResult Function(initial value) initial,
+    required TResult Function(loading value) loading,
+    required TResult Function(success value) success,
+    required TResult Function(failure value) failure,
   }) {
     return initial(this);
   }
@@ -179,10 +179,10 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_Error value)? error,
+    TResult? Function(initial value)? initial,
+    TResult? Function(loading value)? loading,
+    TResult? Function(success value)? success,
+    TResult? Function(failure value)? failure,
   }) {
     return initial?.call(this);
   }
@@ -190,10 +190,10 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_Error value)? error,
+    TResult Function(initial value)? initial,
+    TResult Function(loading value)? loading,
+    TResult Function(success value)? success,
+    TResult Function(failure value)? failure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -203,25 +203,25 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements VerificationCodeState {
-  const factory _Initial() = _$InitialImpl;
+abstract class initial implements VerificationCodeState {
+  const factory initial() = _$initialImpl;
 }
 
 /// @nodoc
-abstract class _$$LoadingImplCopyWith<$Res> {
-  factory _$$LoadingImplCopyWith(
-    _$LoadingImpl value,
-    $Res Function(_$LoadingImpl) then,
-  ) = __$$LoadingImplCopyWithImpl<$Res>;
+abstract class _$$loadingImplCopyWith<$Res> {
+  factory _$$loadingImplCopyWith(
+    _$loadingImpl value,
+    $Res Function(_$loadingImpl) then,
+  ) = __$$loadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$VerificationCodeStateCopyWithImpl<$Res, _$LoadingImpl>
-    implements _$$LoadingImplCopyWith<$Res> {
-  __$$LoadingImplCopyWithImpl(
-    _$LoadingImpl _value,
-    $Res Function(_$LoadingImpl) _then,
+class __$$loadingImplCopyWithImpl<$Res>
+    extends _$VerificationCodeStateCopyWithImpl<$Res, _$loadingImpl>
+    implements _$$loadingImplCopyWith<$Res> {
+  __$$loadingImplCopyWithImpl(
+    _$loadingImpl _value,
+    $Res Function(_$loadingImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of VerificationCodeState
@@ -230,8 +230,8 @@ class __$$LoadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl();
+class _$loadingImpl implements loading {
+  const _$loadingImpl();
 
   @override
   String toString() {
@@ -241,7 +241,7 @@ class _$LoadingImpl implements _Loading {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadingImpl);
+        (other.runtimeType == runtimeType && other is _$loadingImpl);
   }
 
   @override
@@ -253,7 +253,7 @@ class _$LoadingImpl implements _Loading {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(VerificationCodeResponseModel data) success,
-    required TResult Function(String message) error,
+    required TResult Function(String message) failure,
   }) {
     return loading();
   }
@@ -264,7 +264,7 @@ class _$LoadingImpl implements _Loading {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(VerificationCodeResponseModel data)? success,
-    TResult? Function(String message)? error,
+    TResult? Function(String message)? failure,
   }) {
     return loading?.call();
   }
@@ -275,7 +275,7 @@ class _$LoadingImpl implements _Loading {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(VerificationCodeResponseModel data)? success,
-    TResult Function(String message)? error,
+    TResult Function(String message)? failure,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -287,10 +287,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_Error value) error,
+    required TResult Function(initial value) initial,
+    required TResult Function(loading value) loading,
+    required TResult Function(success value) success,
+    required TResult Function(failure value) failure,
   }) {
     return loading(this);
   }
@@ -298,10 +298,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_Error value)? error,
+    TResult? Function(initial value)? initial,
+    TResult? Function(loading value)? loading,
+    TResult? Function(success value)? success,
+    TResult? Function(failure value)? failure,
   }) {
     return loading?.call(this);
   }
@@ -309,10 +309,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_Error value)? error,
+    TResult Function(initial value)? initial,
+    TResult Function(loading value)? loading,
+    TResult Function(success value)? success,
+    TResult Function(failure value)? failure,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -322,27 +322,27 @@ class _$LoadingImpl implements _Loading {
   }
 }
 
-abstract class _Loading implements VerificationCodeState {
-  const factory _Loading() = _$LoadingImpl;
+abstract class loading implements VerificationCodeState {
+  const factory loading() = _$loadingImpl;
 }
 
 /// @nodoc
-abstract class _$$SuccessImplCopyWith<$Res> {
-  factory _$$SuccessImplCopyWith(
-    _$SuccessImpl value,
-    $Res Function(_$SuccessImpl) then,
-  ) = __$$SuccessImplCopyWithImpl<$Res>;
+abstract class _$$successImplCopyWith<$Res> {
+  factory _$$successImplCopyWith(
+    _$successImpl value,
+    $Res Function(_$successImpl) then,
+  ) = __$$successImplCopyWithImpl<$Res>;
   @useResult
   $Res call({VerificationCodeResponseModel data});
 }
 
 /// @nodoc
-class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$VerificationCodeStateCopyWithImpl<$Res, _$SuccessImpl>
-    implements _$$SuccessImplCopyWith<$Res> {
-  __$$SuccessImplCopyWithImpl(
-    _$SuccessImpl _value,
-    $Res Function(_$SuccessImpl) _then,
+class __$$successImplCopyWithImpl<$Res>
+    extends _$VerificationCodeStateCopyWithImpl<$Res, _$successImpl>
+    implements _$$successImplCopyWith<$Res> {
+  __$$successImplCopyWithImpl(
+    _$successImpl _value,
+    $Res Function(_$successImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of VerificationCodeState
@@ -351,7 +351,7 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @override
   $Res call({Object? data = null}) {
     return _then(
-      _$SuccessImpl(
+      _$successImpl(
         null == data
             ? _value.data
             : data // ignore: cast_nullable_to_non_nullable
@@ -363,8 +363,8 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.data);
+class _$successImpl implements success {
+  const _$successImpl(this.data);
 
   @override
   final VerificationCodeResponseModel data;
@@ -378,7 +378,7 @@ class _$SuccessImpl implements _Success {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$SuccessImpl &&
+            other is _$successImpl &&
             (identical(other.data, data) || other.data == data));
   }
 
@@ -390,8 +390,8 @@ class _$SuccessImpl implements _Success {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
-      __$$SuccessImplCopyWithImpl<_$SuccessImpl>(this, _$identity);
+  _$$successImplCopyWith<_$successImpl> get copyWith =>
+      __$$successImplCopyWithImpl<_$successImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -399,7 +399,7 @@ class _$SuccessImpl implements _Success {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(VerificationCodeResponseModel data) success,
-    required TResult Function(String message) error,
+    required TResult Function(String message) failure,
   }) {
     return success(data);
   }
@@ -410,7 +410,7 @@ class _$SuccessImpl implements _Success {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(VerificationCodeResponseModel data)? success,
-    TResult? Function(String message)? error,
+    TResult? Function(String message)? failure,
   }) {
     return success?.call(data);
   }
@@ -421,7 +421,7 @@ class _$SuccessImpl implements _Success {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(VerificationCodeResponseModel data)? success,
-    TResult Function(String message)? error,
+    TResult Function(String message)? failure,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -433,10 +433,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_Error value) error,
+    required TResult Function(initial value) initial,
+    required TResult Function(loading value) loading,
+    required TResult Function(success value) success,
+    required TResult Function(failure value) failure,
   }) {
     return success(this);
   }
@@ -444,10 +444,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_Error value)? error,
+    TResult? Function(initial value)? initial,
+    TResult? Function(loading value)? loading,
+    TResult? Function(success value)? success,
+    TResult? Function(failure value)? failure,
   }) {
     return success?.call(this);
   }
@@ -455,10 +455,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_Error value)? error,
+    TResult Function(initial value)? initial,
+    TResult Function(loading value)? loading,
+    TResult Function(success value)? success,
+    TResult Function(failure value)? failure,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -468,36 +468,36 @@ class _$SuccessImpl implements _Success {
   }
 }
 
-abstract class _Success implements VerificationCodeState {
-  const factory _Success(final VerificationCodeResponseModel data) =
-      _$SuccessImpl;
+abstract class success implements VerificationCodeState {
+  const factory success(final VerificationCodeResponseModel data) =
+      _$successImpl;
 
   VerificationCodeResponseModel get data;
 
   /// Create a copy of VerificationCodeState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+  _$$successImplCopyWith<_$successImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ErrorImplCopyWith<$Res> {
-  factory _$$ErrorImplCopyWith(
-    _$ErrorImpl value,
-    $Res Function(_$ErrorImpl) then,
-  ) = __$$ErrorImplCopyWithImpl<$Res>;
+abstract class _$$failureImplCopyWith<$Res> {
+  factory _$$failureImplCopyWith(
+    _$failureImpl value,
+    $Res Function(_$failureImpl) then,
+  ) = __$$failureImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
 
 /// @nodoc
-class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$VerificationCodeStateCopyWithImpl<$Res, _$ErrorImpl>
-    implements _$$ErrorImplCopyWith<$Res> {
-  __$$ErrorImplCopyWithImpl(
-    _$ErrorImpl _value,
-    $Res Function(_$ErrorImpl) _then,
+class __$$failureImplCopyWithImpl<$Res>
+    extends _$VerificationCodeStateCopyWithImpl<$Res, _$failureImpl>
+    implements _$$failureImplCopyWith<$Res> {
+  __$$failureImplCopyWithImpl(
+    _$failureImpl _value,
+    $Res Function(_$failureImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of VerificationCodeState
@@ -506,7 +506,7 @@ class __$$ErrorImplCopyWithImpl<$Res>
   @override
   $Res call({Object? message = null}) {
     return _then(
-      _$ErrorImpl(
+      _$failureImpl(
         null == message
             ? _value.message
             : message // ignore: cast_nullable_to_non_nullable
@@ -518,22 +518,22 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ErrorImpl implements _Error {
-  const _$ErrorImpl(this.message);
+class _$failureImpl implements failure {
+  const _$failureImpl(this.message);
 
   @override
   final String message;
 
   @override
   String toString() {
-    return 'VerificationCodeState.error(message: $message)';
+    return 'VerificationCodeState.failure(message: $message)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ErrorImpl &&
+            other is _$failureImpl &&
             (identical(other.message, message) || other.message == message));
   }
 
@@ -545,8 +545,8 @@ class _$ErrorImpl implements _Error {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
-      __$$ErrorImplCopyWithImpl<_$ErrorImpl>(this, _$identity);
+  _$$failureImplCopyWith<_$failureImpl> get copyWith =>
+      __$$failureImplCopyWithImpl<_$failureImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -554,9 +554,9 @@ class _$ErrorImpl implements _Error {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(VerificationCodeResponseModel data) success,
-    required TResult Function(String message) error,
+    required TResult Function(String message) failure,
   }) {
-    return error(message);
+    return failure(message);
   }
 
   @override
@@ -565,9 +565,9 @@ class _$ErrorImpl implements _Error {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(VerificationCodeResponseModel data)? success,
-    TResult? Function(String message)? error,
+    TResult? Function(String message)? failure,
   }) {
-    return error?.call(message);
+    return failure?.call(message);
   }
 
   @override
@@ -576,11 +576,11 @@ class _$ErrorImpl implements _Error {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(VerificationCodeResponseModel data)? success,
-    TResult Function(String message)? error,
+    TResult Function(String message)? failure,
     required TResult orElse(),
   }) {
-    if (error != null) {
-      return error(message);
+    if (failure != null) {
+      return failure(message);
     }
     return orElse();
   }
@@ -588,49 +588,49 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_Error value) error,
+    required TResult Function(initial value) initial,
+    required TResult Function(loading value) loading,
+    required TResult Function(success value) success,
+    required TResult Function(failure value) failure,
   }) {
-    return error(this);
+    return failure(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_Error value)? error,
+    TResult? Function(initial value)? initial,
+    TResult? Function(loading value)? loading,
+    TResult? Function(success value)? success,
+    TResult? Function(failure value)? failure,
   }) {
-    return error?.call(this);
+    return failure?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_Error value)? error,
+    TResult Function(initial value)? initial,
+    TResult Function(loading value)? loading,
+    TResult Function(success value)? success,
+    TResult Function(failure value)? failure,
     required TResult orElse(),
   }) {
-    if (error != null) {
-      return error(this);
+    if (failure != null) {
+      return failure(this);
     }
     return orElse();
   }
 }
 
-abstract class _Error implements VerificationCodeState {
-  const factory _Error(final String message) = _$ErrorImpl;
+abstract class failure implements VerificationCodeState {
+  const factory failure(final String message) = _$failureImpl;
 
   String get message;
 
   /// Create a copy of VerificationCodeState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+  _$$failureImplCopyWith<_$failureImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
