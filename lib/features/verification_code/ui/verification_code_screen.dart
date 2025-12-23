@@ -15,14 +15,9 @@ import 'package:gradia/features/verification_code/data/models/verification_code_
 import 'package:gradia/features/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:pinput/pinput.dart';
 
-class VerificationCodeScreen extends StatefulWidget {
+class VerificationCodeScreen extends StatelessWidget {
   const VerificationCodeScreen({super.key});
 
-  @override
-  State<VerificationCodeScreen> createState() => _VerificationCodeScreenState();
-}
-
-class _VerificationCodeScreenState extends State<VerificationCodeScreen> {
   @override
   Widget build(BuildContext context) {
     VerificationCodeCubit cubit = context.read<VerificationCodeCubit>();
