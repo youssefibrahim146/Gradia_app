@@ -1,20 +1,20 @@
-import 'package:dio/dio.dart' show Dio;
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:gradia/core/network/api_consumer.dart';
 import 'package:gradia/core/network/dio_consumer.dart';
+import 'package:gradia/features/auth/forget_password/data/repos/forget_password_repo.dart';
+import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
+import 'package:gradia/features/auth/login/data/repos/login_repo.dart';
+import 'package:gradia/features/auth/login/logic/login_cubit/login_cubit.dart';
+import 'package:gradia/features/auth/new_password/data/repo/new_password_repo.dart';
+import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
+import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
+import 'package:gradia/features/auth/sign_up/presentation/view_model/sign_up_cubit.dart';
+import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
+import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
+import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
-import 'package:gradia/features/forget_password/data/repos/forget_password_repo.dart';
-import 'package:gradia/features/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
-import 'package:gradia/features/login/data/repos/login_repo.dart';
-import 'package:gradia/features/login/logic/login_cubit/login_cubit.dart';
-import 'package:gradia/features/new_password/data/repo/new_password_repo.dart';
-import 'package:gradia/features/new_password/logic/new_password_cubit/new_password_cubit.dart';
-import 'package:gradia/features/sign_up/data/repos/sign_up_repo.dart';
-import 'package:gradia/features/sign_up/presentation/view_model/sign_up_cubit.dart';
-import 'package:gradia/features/verification_code/data/models/verification_code_request_model.dart';
-import 'package:gradia/features/verification_code/data/repos/verification_code_repo.dart';
-import 'package:gradia/features/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 
 final sl = GetIt.instance;
 
