@@ -1,23 +1,25 @@
 import 'package:gradia/core/errors/exceptions.dart';
+import 'package:gradia/core/helpers/api_result.dart';
 import 'package:gradia/core/network/api_consumer.dart';
 import 'package:gradia/core/network/end_points.dart';
 import 'package:gradia/features/auth/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/auth/sign_up/data/models/sign_up_response_model.dart';
 
 class SignUpRepo {
-  final ApiConsumer api;
+  final ApiConsumer _api;
 
-  SignUpRepo({required this.api});
+  SignUpRepo(this._api);
 
-  Future<SignUpResponseModel> signUp(SignUpRequestModel request) async {
+  Future<ApiResult<SignUpResponseModel>> signUp(SignUpRequestModel request) async {
     try {
-      final response = await api.post(EndPoint.signUp, data: request.toFormData(), isFromData: true);
+      final response = await _api.post(EndPoint.signUp, data: request.toFormData(), isFromData: true);
 
-      return SignUpResponseModel.fromJson(response);
+      SignUpResponseModel verificationCodeResponse = SignUpResponseModel.fromJson(response);
+      return ApiResult.success(verificationCodeResponse);
     } on ServerException catch (e) {
-      throw Exception(e.errModel.message);
+      return ApiResult.failure(e.errModel.message);
     } catch (e) {
-      throw Exception('An unexpected error occurred: $e');
+      return ApiResult.failure("An unexpected error occurred: $e");
     }
   }
 }

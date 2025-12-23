@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/get_it/injection_sl.dart';
-import 'package:gradia/core/widgets/progress_stepper.dart';
 import 'package:gradia/features/about/ui/about_gradia_screen.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
@@ -11,10 +10,11 @@ import 'package:gradia/features/auth/login/logic/login_cubit/login_cubit.dart';
 import 'package:gradia/features/auth/login/ui/login_screen.dart';
 import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/auth/new_password/ui/new_password_screen.dart';
-import 'package:gradia/features/auth/sign_up/data/models/sign_up_request_model.dart';
-import 'package:gradia/features/auth/sign_up/presentation/view/ui/sign_up_screen.dart';
-import 'package:gradia/features/auth/sign_up/presentation/view_model/sign_up_cubit.dart';
-import 'package:gradia/features/auth/sign_up_profile/presentation/view/ui/sign_up_profile_screen.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
+import 'package:gradia/features/auth/sign_up/ui/sign_up_screen.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/auth/verification_code/ui/verification_code_screen.dart';
@@ -93,8 +93,10 @@ class AppRoutes {
         return BaseRoute(
           page: MultiBlocProvider(
             providers: [
-              BlocProvider(create: (context) => StepCubit()),
               BlocProvider(create: (context) => sl<SignUpCubit>()),
+              BlocProvider(create: (context) => sl<SignUpStepCubit>()),
+              BlocProvider(create: (context) => sl<SignUpSelectFileCubit>()),
+              BlocProvider(create: (context) => sl<SignUpSpecializationCubit>()),
             ],
             child: SignUpScreen(),
           ),
@@ -156,26 +158,26 @@ class AppRoutes {
           page: BlocProvider(create: (context) => PackegeSelectionCubit(), child: PackageSelctionScreen()),
           transitionType: RouteTransitionType.fade,
         );
-      case StringRoute.signUpProfile:
-        final SignUpRequestModel? signupData = settings.arguments as SignUpRequestModel?;
-
-        if (signupData != null) {
-          return BaseRoute(
-            page: MultiBlocProvider(
-              providers: [
-                BlocProvider(create: (_) => StepCubit()),
-                BlocProvider.value(value: sl<SignUpCubit>()),
-              ],
-              child: SignUpProfileScreen(signupData: signupData),
-            ),
-            transitionType: RouteTransitionType.fade,
-          );
-        } else {
-          return BaseRoute(
-            page: const Scaffold(body: Center(child: Text("Signup data is missing"))),
-            transitionType: RouteTransitionType.fade,
-          );
-        }
+      // case StringRoute.signUpProfile:
+      //   final SignUpRequestModel? signupData = settings.arguments as SignUpRequestModel?;
+      //
+      //   if (signupData != null) {
+      //     return BaseRoute(
+      //       page: MultiBlocProvider(
+      //         providers: [
+      //           BlocProvider(create: (_) => StepCubit()),
+      //           BlocProvider.value(value: sl<SignUpCubit>()),
+      //         ],
+      //         child: SignUpProfileScreen(signupData: signupData),
+      //       ),
+      //       transitionType: RouteTransitionType.fade,
+      //     );
+      //   } else {
+      //     return BaseRoute(
+      //       page: const Scaffold(body: Center(child: Text("Signup data is missing"))),
+      //       transitionType: RouteTransitionType.fade,
+      //     );
+      //   }
 
       default:
         return _errorPage("Page not found!");

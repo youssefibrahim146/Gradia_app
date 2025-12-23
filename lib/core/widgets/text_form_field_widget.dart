@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class TextFormFieldWidget extends StatelessWidget {
+  final int? maxLength;
   final bool readOnly;
   final String? hintText;
+  final String? initValue;
   final bool? obscureText;
   final String? labelText;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
+  final TextAlign? textAlign;
   final InputDecoration? decoration;
   final TextInputType? keyboardType;
   final Function(String?)? onChanged;
@@ -18,12 +22,15 @@ class TextFormFieldWidget extends StatelessWidget {
 
   const TextFormFieldWidget({
     super.key,
+    this.maxLength,
     this.hintText,
     this.onChanged,
     this.labelText,
     this.validator,
+    this.initValue,
     this.controller,
     this.prefixIcon,
+    this.textAlign,
     this.decoration,
     this.suffixIcon,
     this.obscureText,
@@ -35,11 +42,18 @@ class TextFormFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       readOnly: readOnly,
+      maxLength: maxLength,
       validator: validator,
       onChanged: onChanged,
       controller: controller,
+      initialValue: initValue,
       keyboardType: keyboardType,
       obscureText: obscureText ?? false,
+      cursorColor: ColorsManager.secondary,
+      textInputAction: TextInputAction.next,
+      textAlign: textAlign ?? TextAlign.start,
+      onTapOutside: (_) => context.hideKeyboard,
+      style: TextStyles.font12regular.copyWith(color: ColorsManager.secondary),
       decoration:
           decoration ??
           InputDecoration(

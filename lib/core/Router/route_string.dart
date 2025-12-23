@@ -1,6 +1,7 @@
 abstract class StringRoute {
   static const String splash = "/";
   static const String home = "/home";
+  static const String about = "/about";
   static const String login = "/login";
   static const String course = "/course";
   static const String signUp = "/signup";
@@ -10,7 +11,6 @@ abstract class StringRoute {
   static const String buyAgain = "/buyAgain";
   static const String congrats = "/congrats";
   static const String settings = "/settings";
-  static const String about = "/about";
   static const String cartEmpty = "/cartEmpty";
   static const String onBoarding = "/onBoarding";
   static const String assignment = "/assignment";
@@ -33,6 +33,5 @@ abstract class StringRoute {
   static const String exploreCoursesDetails = "/exploreCoursesDetails";
   static const String errorShowCoursesScreen = "/errorShowCoursesScreen";
   static const String courseRecordedVideoScreen = "/CourseRecordedVideoScreen";
-  static const String emptyRecordedOrMaterialPageScreen =
-      "/emptyRecordedOrMaterialPageScreen";
+  static const String emptyRecordedOrMaterialPageScreen = "/emptyRecordedOrMaterialPageScreen";
 }

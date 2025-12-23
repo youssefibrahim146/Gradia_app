@@ -14,9 +14,12 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
     super.key,
     this.width,
     super.hintText,
+    super.maxLength,
     super.labelText,
+    super.initValue,
     super.onChanged,
     super.validator,
+    super.textAlign,
     super.decoration,
     super.prefixIcon,
     super.suffixIcon,
@@ -31,27 +34,33 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
       width: width ?? 80.percentOf(context.screenWidth),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: RichText(
-              text: TextSpan(
-                text: title,
-                style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
-                children: [
-                  TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: ColorsManager.primary),
-                  ),
-                ],
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: RichText(
+                text: TextSpan(
+                  text: title,
+                  style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                  children: [
+                    TextSpan(
+                      text: " *",
+                      style: TextStyle(color: ColorsManager.primary),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
           4.verticalGap,
           TextFormFieldWidget(
             hintText: hintText,
+            maxLength: maxLength,
             onChanged: onChanged,
             validator: validator,
             labelText: labelText,
+            initValue: initValue,
+            textAlign: textAlign,
             decoration: decoration,
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,

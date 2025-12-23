@@ -6,13 +6,13 @@ import 'package:gradia/features/auth/new_password/data/model/new_password_reques
 import 'package:gradia/features/auth/new_password/data/model/new_password_respons_model.dart';
 
 class NewPasswordRepo {
-  final ApiConsumer api;
+  final ApiConsumer _api;
 
-  NewPasswordRepo({required this.api});
+  NewPasswordRepo(this._api);
 
   Future<ApiResult<NewPasswordResponseModel>> newPassword(NewPasswordRequestModel request) async {
     try {
-      final response = await api.put(EndPoint.newpassword, data: request.toJson());
+      final response = await _api.put(EndPoint.newpassword, data: request.toJson());
 
       NewPasswordResponseModel newPasswordResponse = NewPasswordResponseModel.fromJson(response);
       return ApiResult.success(newPasswordResponse);
