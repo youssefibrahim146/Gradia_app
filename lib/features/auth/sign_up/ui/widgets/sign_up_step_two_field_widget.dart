@@ -27,11 +27,11 @@ class SignUpStepTwoFieldWidget extends StatelessWidget {
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
           return "$label is required";
-        } else if (value.length < 2) {
+        } else if (value.length < 3) {
           return "$label must be at least 2 characters";
         } else if (value.length > 50) {
           return "$label must not exceed 50 characters";
-        } else if (!RegExp(r'^[a-zA-Z]+$').hasMatch(value)) {
+        } else if (!RegExp(r'^[a-zA-Z ]+$').hasMatch(value)) {
           return "$label must contain letters only";
         }
         return null;

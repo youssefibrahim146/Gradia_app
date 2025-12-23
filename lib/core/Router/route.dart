@@ -85,8 +85,8 @@ class AppRoutes {
       case StringRoute.verification:
         return BaseRoute(
           page: BlocProvider(
-            create: (context) => sl<VerificationCodeCubit>(param1: settings.arguments as String),
-            child: VerificationCodeScreen(),
+            create: (context) => sl<VerificationCodeCubit>(param1: settings.arguments as List<String>),
+            child: VerificationCodeScreen(nextScreen: (settings.arguments as List<String>)[1]),
           ),
           transitionType: RouteTransitionType.fade,
         );

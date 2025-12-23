@@ -9,6 +9,7 @@ class SignUpResponseModel {
   SignUpResponseModel({required this.data, required this.success, required this.message, required this.timestamp});
 
   factory SignUpResponseModel.fromJson(Map<String, dynamic> json) {
+    print(json);
     return SignUpResponseModel(success: json["success"], message: json["message"], timestamp: json["timestamp"], data: SignUpUserDataModel.fromJson(json["data"]));
   }
 }
