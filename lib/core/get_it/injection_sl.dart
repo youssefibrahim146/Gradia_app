@@ -10,6 +10,7 @@ import 'package:gradia/features/auth/new_password/data/repo/new_password_repo.da
 import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -37,6 +38,7 @@ Future<void> init() async {
   sl.registerFactory(() => LoginCubit(sl()));
   sl.registerFactory(() => SignUpCubit(sl()));
   sl.registerFactory(() => SignUpStepCubit());
+  sl.registerFactory(() => SignUpGenderCubit());
   sl.registerFactory(() => SignUpSelectFileCubit());
   sl.registerFactory(() => ForgetPasswordCubit(sl()));
   sl.registerFactory(() => SignUpSpecializationCubit());

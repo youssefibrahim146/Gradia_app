@@ -6,6 +6,8 @@ class AppStrings {
       'Korem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. ';
   static const String next = 'Next';
   static const String back = 'Back';
+  static const String male = 'Male';
+  static const String female = 'Female';
   static const String getStarted = 'Get Started';
   static const String welcometoGradia = 'Welcome to Gradia';
   static const String pleaseLogInUsingTheBelowForm = 'Please Log in using the below form';
@@ -17,6 +19,7 @@ class AppStrings {
   static const String dontHaveAccount = 'Don’t have account? ';
   static const String signUp = 'Sign Up';
   static const String signUpButton = 'SIGN UP';
+  static const String gender = 'Gender';
   static const String login = 'LOGIN';
   static const String changeButton = 'CHANGE';
   static const String developedBy = 'Developed By ';
