@@ -19,9 +19,9 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   File? civilIdPic;
   String email = "";
-  String gender = "";
   String faculty = "";
   String password = "";
+  String gender = "male";
   String repassword = "";
   String lastNameAr = "";
   String lastNameEn = "";

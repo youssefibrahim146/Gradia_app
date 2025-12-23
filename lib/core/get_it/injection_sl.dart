@@ -43,7 +43,7 @@ Future<void> init() async {
   sl.registerFactory(() => ForgetPasswordCubit(sl()));
   sl.registerFactory(() => SignUpSpecializationCubit());
   sl.registerFactory(() => ExploreCoursesCubit(repo: sl()));
-  sl.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(sl(), email: email));
+  sl.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(sl(), email: params[0]));
   sl.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
     (verificationCodeRequest, _) => NewPasswordCubit(sl(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
   );
