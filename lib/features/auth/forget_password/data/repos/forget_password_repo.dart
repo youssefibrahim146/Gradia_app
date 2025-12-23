@@ -6,13 +6,13 @@ import 'package:gradia/features/auth/forget_password/data/models/forget_password
 import 'package:gradia/features/auth/forget_password/data/models/forget_password_response_model.dart';
 
 class ForgetPasswordRepo {
-  final ApiConsumer api;
+  final ApiConsumer _api;
 
-  ForgetPasswordRepo({required this.api});
+  ForgetPasswordRepo(this._api);
 
   Future<ApiResult<ForgetPasswordResponseModel>> forgetPassword(ForgetPasswordRequestModel request) async {
     try {
-      final response = await api.patch(EndPoint.forgetPassword, data: request.toJson());
+      final response = await _api.patch(EndPoint.forgetPassword, data: request.toJson());
 
       ForgetPasswordResponseModel forgetPasswordResponse = ForgetPasswordResponseModel.fromJson(response);
       return ApiResult.success(forgetPasswordResponse);

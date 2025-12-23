@@ -6,13 +6,13 @@ import 'package:gradia/features/auth/login/data/models/login_request_model.dart'
 import 'package:gradia/features/auth/login/data/models/login_response_model.dart';
 
 class LoginRepo {
-  final ApiConsumer api;
+  final ApiConsumer _api;
 
-  LoginRepo({required this.api});
+  LoginRepo(this._api);
 
   Future<ApiResult<LoginResponseModel>> login(LoginRequestModel request) async {
     try {
-      final response = await api.put(EndPoint.login, data: request.toJson());
+      final response = await _api.put(EndPoint.login, data: request.toJson());
 
       LoginResponseModel loginResponse = LoginResponseModel.fromJson(response);
       return ApiResult.success(loginResponse);

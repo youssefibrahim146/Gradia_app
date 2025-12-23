@@ -4,50 +4,34 @@ import 'dart:io';
 import 'package:gradia/core/widgets/localized_text.dart';
 
 class SignUpRequestModel {
-  final LocalizedText? firstname;
-  final LocalizedText? lastname;
-  final String? email;
-  final String? password;
   final String? phone;
+  final String? email;
   final String? gender;
-  final String? university;
   final String? faculty;
-  final List<String>? specializations;
+  final String? password;
   final File? civilIdPic;
+  final String? university;
+  final LocalizedText? lastname;
+  final LocalizedText? firstname;
+  final List<String>? specializations;
 
-  SignUpRequestModel({
-    this.firstname,
-    this.lastname,
-    this.email,
-    this.password,
-    this.phone,
-    this.gender,
-    this.university,
-    this.faculty,
-    this.specializations,
-    this.civilIdPic,
-  });
+  SignUpRequestModel({this.email, this.phone, this.gender, this.faculty, this.lastname, this.password, this.firstname, this.university, this.civilIdPic, this.specializations});
 
-  Map<String, dynamic> toJson() => {};
   Map<String, dynamic> toFormData() {
     final Map<String, dynamic> data = {
-      'firstname': jsonEncode(firstname!.toJson()),
-      'lastname': jsonEncode(lastname!.toJson()),
-
-      'email': email,
-      'password': password,
-      'phone': phone,
-      'gender': gender,
-      'university': university,
-      'faculty': faculty,
-
-      'Specializations': jsonEncode(specializations),
+      "email": email,
+      "phone": phone,
+      "gender": gender,
+      "faculty": faculty,
+      "password": password,
+      "university": university,
+      "lastname": jsonEncode(lastname!.toJson()),
+      "firstname": jsonEncode(firstname!.toJson()),
+      "Specializations": jsonEncode(specializations),
     };
-
     if (civilIdPic != null) {
-      data['civilIdPic'] = civilIdPic!.path;
+      data["civilIdPic"] = civilIdPic!.path;
     }
-
     return data;
   }
 }
