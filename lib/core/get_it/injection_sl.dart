@@ -9,7 +9,10 @@ import 'package:gradia/features/auth/login/logic/login_cubit/login_cubit.dart';
 import 'package:gradia/features/auth/new_password/data/repo/new_password_repo.dart';
 import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
 import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
-import 'package:gradia/features/auth/sign_up/presentation/view_model/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
@@ -23,19 +26,22 @@ Future<void> init() async {
   sl.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: Dio()));
 
   // repositories
-  sl.registerLazySingleton(() => LoginRepo(api: sl<ApiConsumer>()));
-  sl.registerLazySingleton(() => SignUpRepo(api: sl<ApiConsumer>()));
-  sl.registerLazySingleton(() => NewPasswordRepo(api: sl<ApiConsumer>()));
-  sl.registerLazySingleton(() => ForgetPasswordRepo(api: sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => LoginRepo(sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => SignUpRepo(sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => NewPasswordRepo(sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => ForgetPasswordRepo(sl<ApiConsumer>()));
+  sl.registerLazySingleton(() => VerificationCodeRepo(sl<ApiConsumer>()));
   sl.registerLazySingleton(() => ExploreCoursesRepo(api: sl<ApiConsumer>()));
-  sl.registerLazySingleton(() => VerificationCodeRepo(api: sl<ApiConsumer>()));
 
   // cubits
   sl.registerFactory(() => LoginCubit(sl()));
   sl.registerFactory(() => SignUpCubit(sl()));
+  sl.registerFactory(() => SignUpStepCubit());
+  sl.registerFactory(() => SignUpSelectFileCubit());
   sl.registerFactory(() => ForgetPasswordCubit(sl()));
+  sl.registerFactory(() => SignUpSpecializationCubit());
   sl.registerFactory(() => ExploreCoursesCubit(repo: sl()));
-  sl.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(sl(), email));
+  sl.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(sl(), email: email));
   sl.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
     (verificationCodeRequest, _) => NewPasswordCubit(sl(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
   );

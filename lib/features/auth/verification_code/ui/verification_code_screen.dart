@@ -35,73 +35,71 @@ class VerificationCodeScreen extends StatelessWidget {
             ),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
-              child: Center(
-                child: Column(
-                  children: [
-                    Hero(
-                      tag: "splashLogo",
-                      child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
+              child: Column(
+                children: [
+                  Hero(
+                    tag: "splashLogo",
+                    child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
+                  ),
+                  10.verticalGap,
+                  Text(AppStrings.forgetPassword, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  4.verticalGap,
+                  Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  16.verticalGap,
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 0),
+                      child: Text(AppStrings.otpVerificationCode, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     ),
-                    10.verticalGap,
-                    Text(AppStrings.forgetPassword, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                    4.verticalGap,
-                    Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                    16.verticalGap,
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 0),
-                        child: Text(AppStrings.otpVerificationCode, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  ),
+                  16.verticalGap,
+                  Pinput(
+                    length: 6,
+                    defaultPinTheme: PinTheme(
+                      width: 38,
+                      height: 50,
+                      textStyle: TextStyles.font20SemiBold.copyWith(color: ColorsManager.primary),
+                      decoration: BoxDecoration(
+                        borderRadius: 3.allBorderRadius,
+                        border: Border.all(color: ColorsManager.lightGray),
                       ),
                     ),
-                    16.verticalGap,
-                    Pinput(
-                      length: 6,
-                      defaultPinTheme: PinTheme(
-                        width: 38,
-                        height: 50,
-                        textStyle: TextStyles.font20SemiBold.copyWith(color: ColorsManager.primary),
-                        decoration: BoxDecoration(
-                          borderRadius: 3.allBorderRadius,
-                          border: Border.all(color: ColorsManager.lightGray),
-                        ),
-                      ),
-                      onChanged: (pin) {
-                        cubit.otp = pin;
-                      },
-                      onCompleted: (pin) {
-                        cubit.otp = pin;
-                        context.hideKeyboard;
-                      },
+                    onChanged: (pin) {
+                      cubit.otp = pin;
+                    },
+                    onCompleted: (pin) {
+                      cubit.otp = pin;
+                      context.hideKeyboard;
+                    },
+                  ),
+                  16.verticalGap,
+                  SizedBox(
+                    width: 50.percentOf(context.screenWidth),
+                    child: Text(
+                      AppStrings.wevesentavalidationcodetoyouremailenterthecodetoproceed,
+                      textAlign: TextAlign.center,
+                      style: TextStyles.font12regular.copyWith(color: ColorsManager.binkorange),
                     ),
-                    16.verticalGap,
-                    SizedBox(
-                      width: 50.percentOf(context.screenWidth),
-                      child: Text(
-                        AppStrings.wevesentavalidationcodetoyouremailenterthecodetoproceed,
-                        textAlign: TextAlign.center,
-                        style: TextStyles.font12regular.copyWith(color: ColorsManager.binkorange),
-                      ),
-                    ),
-                    12.verticalGap,
-                    BlocBuilder<VerificationCodeCubit, VerificationCodeState>(
-                      builder: (context, state) {
-                        return CustomButton(
-                          onValid: () => cubit.verifyCode(),
-                          title: state.maybeWhen(
-                            orElse: () => AppStrings.nextBottom,
-                            loading: () => Padding(
-                              padding: 8.allEdgeInsets,
-                              child: CircularProgressIndicator(color: ColorsManager.white),
-                            ),
+                  ),
+                  12.verticalGap,
+                  BlocBuilder<VerificationCodeCubit, VerificationCodeState>(
+                    builder: (context, state) {
+                      return CustomButton(
+                        onValid: () => cubit.verifyCode(),
+                        title: state.maybeWhen(
+                          orElse: () => AppStrings.nextBottom,
+                          loading: () => Padding(
+                            padding: 8.allEdgeInsets,
+                            child: CircularProgressIndicator(color: ColorsManager.white),
                           ),
-                        );
-                      },
-                    ),
-                    16.verticalGap,
-                    AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.pop()),
-                  ],
-                ),
+                        ),
+                      );
+                    },
+                  ),
+                  16.verticalGap,
+                  AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.pop()),
+                ],
               ),
             ),
           ),

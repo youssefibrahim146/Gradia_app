@@ -6,13 +6,13 @@ import 'package:gradia/features/auth/verification_code/data/models/verification_
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_response_model.dart';
 
 class VerificationCodeRepo {
-  final ApiConsumer api;
+  final ApiConsumer _api;
 
-  VerificationCodeRepo({required this.api});
+  VerificationCodeRepo(this._api);
 
   Future<ApiResult<VerificationCodeResponseModel>> verifyCode(VerificationCodeRequestModel request) async {
     try {
-      final response = await api.patch(EndPoint.verfication, data: request.toJson());
+      final response = await _api.patch(EndPoint.verfication, data: request.toJson());
 
       VerificationCodeResponseModel verificationCodeResponse = VerificationCodeResponseModel.fromJson(response);
       return ApiResult.success(verificationCodeResponse);

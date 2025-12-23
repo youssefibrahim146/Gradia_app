@@ -10,7 +10,7 @@ class PaymentMethodWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: GestureDetector(
+      child: InkWell(
         onTap: () {},
         child: Text.rich(
           TextSpan(
@@ -18,9 +18,7 @@ class PaymentMethodWidget extends StatelessWidget {
             children: [
               TextSpan(
                 text: AppStrings.presshere,
-                style: TextStyles.font10Bold.copyWith(
-                  color: ColorsManager.primary,
-                ),
+                style: TextStyles.font10Bold.copyWith(color: ColorsManager.primary),
               ),
             ],
           ),

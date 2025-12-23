@@ -12,7 +12,7 @@ class VerificationCodeCubit extends Cubit<VerificationCodeState> {
   final String email;
   final VerificationCodeRepo _repo;
 
-  VerificationCodeCubit(this._repo, this.email) : super(VerificationCodeState.initial());
+  VerificationCodeCubit(this._repo, {required this.email}) : super(VerificationCodeState.initial());
 
   String otp = "";
 

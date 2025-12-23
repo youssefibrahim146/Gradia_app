@@ -17,7 +17,7 @@ class AuthBottomHint extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(hint, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-            GestureDetector(
+            InkWell(
               onTap: onLinkTap,
               child: Text(
                 link,
@@ -32,6 +32,7 @@ class AuthBottomHint extends StatelessWidget {
           ],
         ),
         MediaQuery.of(context).viewInsets.bottom.verticalGap,
+        16.verticalGap,
       ],
     );
   }
