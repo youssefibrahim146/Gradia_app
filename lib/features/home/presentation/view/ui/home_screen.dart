@@ -33,9 +33,18 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const TabItemWidget(title: AppStrings.home, isActive: true),
-                      const TabItemWidget(title: AppStrings.events, isActive: false),
-                      const TabItemWidget(title: AppStrings.messagesInbox, isActive: false),
+                      const TabItemWidget(
+                        title: AppStrings.home,
+                        isActive: true,
+                      ),
+                      const TabItemWidget(
+                        title: AppStrings.events,
+                        isActive: false,
+                      ),
+                      const TabItemWidget(
+                        title: AppStrings.messagesInbox,
+                        isActive: false,
+                      ),
                     ],
                   ),
 
@@ -46,7 +55,7 @@ class HomeScreen extends StatelessWidget {
 
                   FeatureCard(
                     ontap: () {
-                      context.toNamed(Routes.errorShowCoursesScreen);
+                      context.toNamed(Routes.course);
                     },
                     icon: AppAssets.onlineLearning,
                     label: AppStrings.myCourses,
@@ -70,7 +79,10 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              Align(alignment: Alignment.topRight, child: SvgPicture.asset(AppAssets.helpCenter)),
+              Align(
+                alignment: Alignment.topRight,
+                child: SvgPicture.asset(AppAssets.helpCenter),
+              ),
             ],
           ),
         ),

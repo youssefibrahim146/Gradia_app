@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
+
+import 'package:gradia/features/course/logic/course_cubit.dart';
+import 'package:gradia/features/course/logic/course_state.dart';
 import 'package:gradia/features/course/presentation/view/widgets/completed_course_card.dart';
 import 'package:gradia/features/course/presentation/view/widgets/course_card.dart';
 import 'package:gradia/features/course/presentation/view/widgets/course_widget.dart';
 import 'package:gradia/features/course/presentation/view/widgets/header_course_widget.dart';
+import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
+import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_state.dart';
 
 class CourseScreen extends StatelessWidget {
   const CourseScreen({super.key});
 
-  final String sampleImagePath = '/mnt/data/IMG_1CDCB176-FE54-4100-B600-1DAE978402F4.jpeg';
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -28,43 +30,85 @@ class CourseScreen extends StatelessWidget {
             children: [
               16.verticalGap,
               const HeaderCourseWidget(),
-
               Padding(
                 padding: const EdgeInsets.only(left: 4),
                 child: Text(
                   AppStrings.courses,
-                  style: TextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
+                  style: TextStyles.font14SemiBold.copyWith(
+                    color: Theme.of(context).textTheme.bodySmall?.color,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               6.verticalGap,
 
-              Column(
-                children: [
-                  CourseCard(title: 'M269', subtitle: 'Data Structure', imagePath: sampleImagePath, showBadge: false),
-                  12.verticalGap,
-                  CourseCard(title: 'TT284', subtitle: 'Web Technologies', imagePath: sampleImagePath, showBadge: false),
-                  12.verticalGap,
-                  CourseCard(title: 'TM240', subtitle: 'Computer Graphical', imagePath: sampleImagePath, showBadge: false),
-                ],
+              BlocBuilder<ExploreCoursesCubit, ExploreCoursesState>(
+                builder: (context, state) {
+                  return state.when(
+                    initial: () => const SizedBox.shrink(),
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    success: (data) {
+                      final courses = data.data;
+                      return Column(
+                        children: courses
+                            .map(
+                              (course) => Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: CourseCard(course: course),
+                              ),
+                            )
+                            .toList(),
+                      );
+                    },
+                    error: (message) => Center(
+                      child: Text(message, textAlign: TextAlign.center),
+                    ),
+                  );
+                },
               ),
 
               10.verticalGap,
               const CourseWidget(),
               14.verticalGap,
 
-              Container(
-                decoration: BoxDecoration(color: ColorsManager.lightGray6, borderRadius: BorderRadius.circular(19)),
-                padding: EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                child: Column(
-                  children: [
-                    CompletedCourseCard(title: 'M269', subtitle: 'Data Structure', scoreLeft: 4, scoreRight: 4, imagePath: sampleImagePath),
-                    12.verticalGap,
-                    CompletedCourseCard(title: 'M269', subtitle: 'Data Structure', scoreLeft: 7, scoreRight: 7, imagePath: sampleImagePath),
-                    10.verticalGap,
-                    Text(AppStrings.loadMore, style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary)),
-                  ],
-                ),
+              BlocBuilder<CourseCubit, CourseState>(
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    success: (course) {
+                      final courses = course.fullCourses;
+
+                      if (courses.isEmpty) return const SizedBox.shrink();
+
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: ColorsManager.lightGray6,
+                          borderRadius: BorderRadius.circular(19),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14,
+                          horizontal: 12,
+                        ),
+                        child: Column(
+                          children: courses
+                              .map(
+                                (course) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: CompletedCourseCard(course: course),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      );
+                    },
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    error: (message) => Center(child: Text(message)),
+                    orElse: () => const SizedBox.shrink(),
+                  );
+                },
               ),
+
               16.verticalGap,
               const BottomCourse(),
               16.verticalGap,
