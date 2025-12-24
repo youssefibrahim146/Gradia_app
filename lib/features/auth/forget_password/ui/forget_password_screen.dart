@@ -8,6 +8,7 @@ import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
+import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/core/widgets/auth_background_widget.dart';
 import 'package:gradia/core/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/widgets/auth_email_field_widget.dart';
@@ -32,7 +33,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         children: [
           AuthBackgroundWidget(),
           BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
-            listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.newPassword])),
+            listener: (context, state) => state.whenOrNull(
+              failure: (message) => message.showToast,
+              success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.newPassword]),
+            ),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
               child: Form(
