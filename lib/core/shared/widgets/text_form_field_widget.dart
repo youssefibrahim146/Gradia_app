@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class TextFormFieldWidget extends StatelessWidget {
@@ -53,7 +53,7 @@ class TextFormFieldWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       textAlign: textAlign ?? TextAlign.start,
       onTapOutside: (_) => context.hideKeyboard,
-      style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.secondary),
+      style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary),
       decoration:
           decoration ??
           InputDecoration(
@@ -62,8 +62,8 @@ class TextFormFieldWidget extends StatelessWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             contentPadding: 12.horizontalEdgeInsets,
-            hintStyle: AppTextStyles.font12Regular.copyWith(color: ColorsManager.grey),
-            labelStyle: AppTextStyles.font12Regular.copyWith(color: ColorsManager.white),
+            hintStyle: TextStyles.font12Regular.copyWith(color: ColorsManager.grey),
+            labelStyle: TextStyles.font12Regular.copyWith(color: ColorsManager.white),
             enabledBorder: OutlineInputBorder(
               borderRadius: 4.allBorderRadius,
               borderSide: BorderSide(color: ColorsManager.grey),

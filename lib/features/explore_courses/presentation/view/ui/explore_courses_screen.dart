@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
-import 'package:gradia/core/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/explore_courses/presentation/view/widgets/explore_courses_widgets.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_state.dart';
@@ -29,14 +29,14 @@ class ExploreCoursesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const HeaderGradiaApp(),
-              18.margin,
+              18.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(AppStrings.offeredCourses, style: AppTextStyles.font18Bold.copyWith(fontSize: 20, color: ColorsManager.secondary)),
+                child: Text(AppStrings.offeredCourses, style: TextStyles.font20Bold.copyWith(color: ColorsManager.secondary)),
               ),
 
-              8.margin,
+              8.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -51,23 +51,23 @@ class ExploreCoursesScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          15.margin,
-                          SvgPicture.asset(AssetManager.search1),
-                          5.margin,
+                          15.horizontalGap,
+                          SvgPicture.asset(AppAssets.search1),
+                          5.horizontalGap,
                           Text(
                             AppStrings.searchHere,
-                            style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w300, color: ColorsManager.lightGray17),
+                            style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w300, color: ColorsManager.lightGray17),
                           ),
                         ],
                       ),
                     ),
-                    8.margin,
-                    SvgPicture.asset(AssetManager.listsearch),
+                    8.horizontalGap,
+                    SvgPicture.asset(AppAssets.listsearch),
                   ],
                 ),
               ),
 
-              30.margin,
+              30.verticalGap,
 
               BlocBuilder<ExploreCoursesCubit, ExploreCoursesState>(
                 builder: (context, state) {
@@ -98,17 +98,17 @@ class ExploreCoursesScreen extends StatelessWidget {
                 },
               ),
 
-              20.margin,
+              20.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: CustomButton(width: 360, title: AppStrings.saveandpay, background: ColorsManager.lightGray16),
               ),
 
-              15.margin,
+              15.verticalGap,
 
               BottomCourse(),
-              10.margin,
+              10.verticalGap,
             ],
           ),
         ),

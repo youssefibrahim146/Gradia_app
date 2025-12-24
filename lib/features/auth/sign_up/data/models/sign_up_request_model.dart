@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:gradia/core/widgets/localized_text.dart';
+import 'package:gradia/core/shared/models/localized_text_model.dart';
 
 class SignUpRequestModel {
   final String? phone;
@@ -11,8 +11,8 @@ class SignUpRequestModel {
   final String? password;
   final File? civilIdPic;
   final String? university;
-  final LocalizedText? lastname;
-  final LocalizedText? firstname;
+  final LocalizedTextModel? lastname;
+  final LocalizedTextModel? firstname;
   final List<String>? specializations;
 
   SignUpRequestModel({this.email, this.phone, this.gender, this.faculty, this.lastname, this.password, this.firstname, this.university, this.civilIdPic, this.specializations});

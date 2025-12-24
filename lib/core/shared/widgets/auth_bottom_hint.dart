@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class AuthBottomHint extends StatelessWidget {
@@ -16,12 +16,12 @@ class AuthBottomHint extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(hint, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+            Text(hint, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
             InkWell(
               onTap: onLinkTap,
               child: Text(
                 link,
-                style: AppTextStyles.font12Bold.copyWith(
+                style: TextStyles.font12Bold.copyWith(
                   decorationThickness: 1.5,
                   decoration: TextDecoration.underline,
                   color: context.theme.textTheme.bodySmall?.color,

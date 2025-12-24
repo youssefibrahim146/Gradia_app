@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart' hide Title;
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/constants/app_string.dart';
-
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
+import 'package:gradia/core/shared/widgets/bottom_profile.dart';
+import 'package:gradia/core/shared/widgets/profile_widget.dart';
+import 'package:gradia/core/shared/widgets/profile_widgets.dart';
+import 'package:gradia/core/shared/widgets/title.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_profile.dart';
-
-import 'package:gradia/core/widgets/profile_widget.dart';
-import 'package:gradia/core/widgets/profile_widgets.dart';
-import 'package:gradia/core/widgets/title.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/edit_profile/presentation/view/widgets/drop_widget.dart';
 import 'package:gradia/features/edit_profile/presentation/view/widgets/droped_widget.dart';
 
@@ -29,9 +28,9 @@ class EditProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              16.margin,
-              Image.asset(AssetManager.splash, height: 80, width: 130),
-              60.margin,
+              16.verticalGap,
+              Image.asset(AppAssets.splash, height: 80, width: 130),
+              60.verticalGap,
 
               Stack(
                 clipBehavior: Clip.none,
@@ -47,15 +46,16 @@ class EditProfileScreen extends StatelessWidget {
                           decoration: BoxDecoration(shape: BoxShape.circle),
                           child: const CircleAvatar(radius: 45, backgroundImage: AssetImage("assets/images/profile.jpg")),
                         ),
-                        10.margin,
-                        Text("rawan diaa", style: AppTextStyles.font18Bold.copyWith(color: ColorsManager.secondary)),
-                        80.margin,
+
+                        10.horizontalGap,
+                        Text("rawan diaa", style: TextStyles.font18Bold.copyWith(color: ColorsManager.secondary)),
+                        80.horizontalGap,
                         BottomProfile(
                           ontap: () {
-                            context.pushNamed(StringRoute.profile);
+                            context.toNamed(Routes.profile);
                           },
                           text: AppStrings.save2,
-                          icon: AssetManager.save,
+                          icon: AppAssets.save,
                         ),
                       ],
                     ),
@@ -70,33 +70,33 @@ class EditProfileScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        50.margin,
+                        50.verticalGap,
 
-                        ProfileWidgets(icon: AssetManager.faculty, text: "Faculty of Computers & Artificial Intelligence"),
-                        10.margin,
+                        ProfileWidgets(icon: AppAssets.faculty, text: "Faculty of Computers & Artificial Intelligence"),
+                        10.verticalGap,
 
-                        ProfileWidgets(icon: AssetManager.id, text: "Student ID: SA21QB4"),
+                        ProfileWidgets(icon: AppAssets.id, text: "Student ID: SA21QB4"),
 
-                        35.margin,
+                        35.verticalGap,
 
                         const Title(text: "University"),
-                        8.margin,
+                        8.verticalGap,
                         DropWidget(
                           child: Row(
                             children: [
-                              Image.asset(AssetManager.aou),
-                              8.margin,
+                              Image.asset(AppAssets.aou),
+                              8.horizontalGap,
                               Expanded(
-                                child: Text("Arab Open University | الجامعة العربية المفتوحة (AOU)", style: AppTextStyles.font14Bold.copyWith(color: ColorsManager.white)),
+                                child: Text("Arab Open University | الجامعة العربية المفتوحة (AOU)", style: TextStyles.font14Bold.copyWith(color: ColorsManager.white)),
                               ),
-                              SvgPicture.asset(AssetManager.arrowTop),
+                              SvgPicture.asset(AppAssets.arrowTop),
                             ],
                           ),
                         ),
 
-                        25.margin,
+                        25.verticalGap,
                         const Title(text: "Specialization"),
-                        8.margin,
+                        8.verticalGap,
 
                         Padding(
                           padding: const EdgeInsets.only(left: 20),
@@ -116,21 +116,21 @@ class EditProfileScreen extends StatelessWidget {
                                           border: Border.all(color: ColorsManager.secondary),
                                           borderRadius: BorderRadius.circular(60),
                                         ),
-                                        child: Text("Computer science & information technology", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 8)),
+                                        child: Text("Computer science & information technology", style: TextStyles.font8SemiBold.copyWith(color: ColorsManager.primary)),
                                       ),
                                     ],
                                   ),
                                 ),
-                                SvgPicture.asset(AssetManager.arrowTop),
+                                SvgPicture.asset(AppAssets.arrowTop),
                               ],
                             ),
                           ),
                         ),
 
-                        25.margin,
+                        25.verticalGap,
 
                         const Title(text: "Academic Year"),
-                        8.margin,
+                        8.verticalGap,
 
                         Padding(
                           padding: const EdgeInsets.only(left: 66),
@@ -152,22 +152,22 @@ class EditProfileScreen extends StatelessWidget {
 
                                         child: Padding(
                                           padding: const EdgeInsets.only(left: 20, right: 20),
-                                          child: Text("Level 4", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
+                                          child: Text("Level 4", style: TextStyles.font10SemiBold.copyWith(color: ColorsManager.primary)),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
 
-                                SvgPicture.asset(AssetManager.arrowTop),
+                                SvgPicture.asset(AppAssets.arrowTop),
                               ],
                             ),
                           ),
                         ),
 
-                        25.margin,
+                        25.verticalGap,
                         const Title(text: "Group"),
-                        8.margin,
+                        8.verticalGap,
 
                         Padding(
                           padding: const EdgeInsets.only(left: 66),
@@ -190,28 +190,28 @@ class EditProfileScreen extends StatelessWidget {
 
                                         child: Padding(
                                           padding: const EdgeInsets.only(left: 20),
-                                          child: Text("5", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
+                                          child: Text("5", style: TextStyles.font10SemiBold.copyWith(color: ColorsManager.primary)),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                4.margin,
-                                SvgPicture.asset(AssetManager.arrowTop),
+                                4.horizontalGap,
+                                SvgPicture.asset(AppAssets.arrowTop),
                               ],
                             ),
                           ),
                         ),
-                        35.margin,
+                        35.verticalGap,
                         ProfileWidget(),
-                        45.margin,
+                        45.verticalGap,
                       ],
                     ),
                   ),
                 ],
               ),
 
-              40.margin,
+              40.verticalGap,
             ],
           ),
         ),

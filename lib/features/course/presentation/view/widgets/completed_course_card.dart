@@ -1,14 +1,13 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/Router/route_string.dart';
-
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
 
 class CompletedCourseCard extends StatelessWidget {
   final String title;
@@ -23,7 +22,7 @@ class CompletedCourseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(StringRoute.courseMaterials);
+        context.toNamed(Routes.courseMaterials);
       },
       child: Container(
         height: 61,
@@ -39,7 +38,7 @@ class CompletedCourseCard extends StatelessWidget {
               ),
               child: ClipRRect(borderRadius: BorderRadius.circular(8), child: buildImage()),
             ),
-            12.margin,
+            12.horizontalGap,
 
             Expanded(
               child: Row(
@@ -49,29 +48,29 @@ class CompletedCourseCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
-                        6.margin,
-                        Text(subtitle, style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                        Text(title, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                        6.verticalGap,
+                        Text(subtitle, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
                       ],
                     ),
                   ),
-                  8.margin,
+                  8.horizontalGap,
                   Text(
                     'View Certificate',
-                    style: AppTextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.primary),
+                    style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.primary),
                   ),
                 ],
               ),
             ),
 
-            12.margin,
+            12.horizontalGap,
 
             Stack(
               alignment: Alignment.center,
               children: [
-                SvgPicture.asset(AssetManager.ellipse),
+                SvgPicture.asset(AppAssets.ellipse),
                 Center(
-                  child: Text('$scoreLeft/$scoreRight', style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                  child: Text('$scoreLeft/$scoreRight', style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
                 ),
               ],
             ),

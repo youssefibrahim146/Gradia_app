@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 
 class HeaderEmptyRecordedOrMaterialPageWidget extends StatelessWidget {
   const HeaderEmptyRecordedOrMaterialPageWidget({super.key});
@@ -14,7 +14,7 @@ class HeaderEmptyRecordedOrMaterialPageWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset(AssetManager.splash, height: 80, width: 130),
+        Image.asset(AppAssets.splash, height: 80, width: 130),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -22,8 +22,8 @@ class HeaderEmptyRecordedOrMaterialPageWidget extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  Text(AppStrings.m269, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
-                  Text(AppStrings.dataStructure, style: AppTextStyles.font16Medium.copyWith(color: ColorsManager.primary)),
+                  Text(AppStrings.m269, style: TextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
+                  Text(AppStrings.dataStructure, style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary)),
                 ],
               ),
             ),
@@ -42,8 +42,8 @@ class HeaderEmptyRecordedOrMaterialPageWidget extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(Icons.arrow_back_ios_outlined, color: theme.textTheme.bodySmall?.color, size: 10),
-                      4.margin,
-                      Text(AppStrings.back, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+                      4.horizontalGap,
+                      Text(AppStrings.back, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
                     ],
                   ),
                 ),

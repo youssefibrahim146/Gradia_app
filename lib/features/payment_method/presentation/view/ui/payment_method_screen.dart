@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_payment.dart';
-import 'package:gradia/core/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/bottom_payment.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/features/payment_method/presentation/view/widgets/big_knet_button_widget.dart';
 import 'package:gradia/features/payment_method/presentation/view/widgets/outlined_apple_pay_widget.dart';
 import 'package:gradia/features/payment_method/presentation/view/widgets/payment_card_row_widget.dart';
@@ -27,35 +27,35 @@ class PaymentMethodScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const HeaderGradiaApp(),
-              18.margin,
+              18.verticalGap,
 
               Center(
                 child: Text(
                   AppStrings.myPaymentCards,
-                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
-              16.margin,
+              16.verticalGap,
 
-              PaymentCardRowWidget(context: context, leading: Image.asset(AssetManager.knetpayment, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
+              PaymentCardRowWidget(context: context, leading: Image.asset(AppAssets.knetpayment, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
 
-              PaymentCardRowWidget(context: context, leading: Image.asset(AssetManager.applepay, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
+              PaymentCardRowWidget(context: context, leading: Image.asset(AppAssets.applepay, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
 
-              8.margin,
+              8.verticalGap,
               PaymentMethodWidget(),
 
-              40.margin,
+              40.verticalGap,
 
               PaymentCenterWidget(),
 
-              18.margin,
+              18.verticalGap,
 
               BigKnetButtonWidget(),
-              8.margin,
+              8.verticalGap,
               OutlinedApplePayWidget(),
 
-              18.margin,
+              18.verticalGap,
 
               BottomPayment(),
             ],

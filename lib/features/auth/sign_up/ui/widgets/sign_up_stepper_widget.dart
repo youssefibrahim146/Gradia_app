@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/constants/app_string.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';

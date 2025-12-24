@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 
 class CenterErrorShowCourses extends StatelessWidget {
   const CenterErrorShowCourses({super.key});
@@ -12,25 +12,25 @@ class CenterErrorShowCourses extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        100.margin,
-        Center(child: Image.asset(AssetManager.questionMark)),
-        20.margin,
+        100.verticalGap,
+        Center(child: Image.asset(AppAssets.questionMark)),
+        20.verticalGap,
         Center(
           child: Text(
             AppStrings.noCoursesFound,
-            style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+            style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
         Center(
           child: Text(
             AppStrings.pleaseAddCourseOrContactSupport,
-            style: AppTextStyles.font14Regular.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+            style: TextStyles.font14Regular.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
         Center(
           child: Text(
             AppStrings.youAlreadyAdded,
-            style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+            style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
       ],

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
 
 class CollapsedAssignmentCard extends StatelessWidget {
   final String code;
@@ -33,18 +33,18 @@ class CollapsedAssignmentCard extends StatelessWidget {
                     gradient: const LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                   ),
                 ),
-                12.margin,
+                12.horizontalGap,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(code, style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(code, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
 
-                      Text(title, style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(title, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
                     ],
                   ),
                 ),
-                Padding(padding: const EdgeInsets.symmetric(horizontal: 8.0), child: SvgPicture.asset(AssetManager.arrowLeft)),
+                Padding(padding: const EdgeInsets.symmetric(horizontal: 8.0), child: SvgPicture.asset(AppAssets.arrowLeft)),
               ],
             ),
           ),

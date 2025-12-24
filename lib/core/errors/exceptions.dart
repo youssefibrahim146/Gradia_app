@@ -25,34 +25,20 @@ void handleDioExceptions(DioException e) {
       throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
     case DioExceptionType.badResponse:
       switch (e.response?.statusCode) {
-        case 400: // Bad request
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 401: //unauthorized
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 403: //forbidden
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 404: //not found
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 409: //cofficient
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 422: //  Unprocessable Entity
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
-        case 504: // Server exception
-          throw ServerException(
-            errModel: ErrorModel.fromJson(e.response!.data),
-          );
+        case 400:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 401:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 403:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 404:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 409:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 422:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
+        case 504:
+          throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
       }
   }
 }

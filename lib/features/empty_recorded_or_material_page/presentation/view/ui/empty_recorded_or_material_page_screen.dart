@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/widgets/header_empty_recorded_or_material_page_widget.dart';
 
 class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
@@ -22,34 +22,34 @@ class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              16.margin,
+              16.verticalGap,
               const HeaderEmptyRecordedOrMaterialPageWidget(),
-              36.margin,
+              36.verticalGap,
               Center(
                 child: Text(
                   AppStrings.noMaterialsFound,
-                  style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
-              16.margin,
+              16.verticalGap,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Center(child: Image.asset(AssetManager.error)),
+                child: Center(child: Image.asset(AppAssets.error)),
               ),
               Center(
                 child: Text(
                   AppStrings.bePreparedandkeepaneyeoutforany,
-                  style: AppTextStyles.font18Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font18Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               Center(
                 child: Text(
                   AppStrings.newrecordingsormaterials,
-                  style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
-              60.margin,
-              Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AssetManager.helpCenter)),
+              60.verticalGap,
+              Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AppAssets.helpCenter)),
             ],
           ),
         ),

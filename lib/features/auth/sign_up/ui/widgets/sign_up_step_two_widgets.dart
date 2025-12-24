@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
@@ -97,14 +97,14 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                         specializationCubit.addSpecialization();
                         cubit.specializations = specializationCubit.state;
                       },
-                      child: Text("Add Specialization?", style: AppTextStyles.font12Bold.copyWith(decorationThickness: 1.5, color: ColorsManager.primary)),
+                      child: Text("Add Specialization?", style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, color: ColorsManager.primary)),
                     ),
                   ),
                 ),
                 16.verticalGap,
                 SizedBox(
                   width: 80.percentOf(context.screenWidth),
-                  child: Text(AppStrings.civilIdOrPassport, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  child: Text(AppStrings.civilIdOrPassport, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                 ),
                 4.verticalGap,
                 BlocBuilder<SignUpSelectFileCubit, File?>(
@@ -126,9 +126,9 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                                 children: [
                                   SvgPicture.asset(AppAssets.uploadFile, height: 24, width: 24),
                                   2.verticalGap,
-                                  Text(AppStrings.pleaseMakeSureToUploadItWithFollowingFormats, style: AppTextStyles.font8Medium.copyWith(color: ColorsManager.black)),
+                                  Text(AppStrings.pleaseMakeSureToUploadItWithFollowingFormats, style: TextStyles.font8Medium.copyWith(color: ColorsManager.black)),
                                   2.verticalGap,
-                                  Text(AppStrings.fileFormats, style: AppTextStyles.font8Light.copyWith(color: ColorsManager.black)),
+                                  Text(AppStrings.fileFormats, style: TextStyles.font8Light.copyWith(color: ColorsManager.black)),
                                 ],
                               )
                             : Row(
@@ -137,7 +137,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                                     child: Text(
                                       file.path.split('/').last,
                                       maxLines: 1,
-                                      style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.black),
+                                      style: TextStyles.font12Medium.copyWith(color: ColorsManager.black),
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),

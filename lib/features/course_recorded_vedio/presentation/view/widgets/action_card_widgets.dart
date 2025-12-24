@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 
 class ActionCardWidgets extends StatelessWidget {
   const ActionCardWidgets({Key? key, required this.text, required this.icon}) : super(key: key);
@@ -21,10 +21,10 @@ class ActionCardWidgets extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset(icon),
-              4.margin,
+              4.verticalGap,
               Text(
                 text,
-                style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.w500),
+                style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.w500),
               ),
             ],
           ),

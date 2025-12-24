@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gradia/core/helpers/api_result.dart';
+import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/features/auth/forget_password/data/models/forget_password_request_model.dart';
 import 'package:gradia/features/auth/forget_password/data/models/forget_password_response_model.dart';
 import 'package:gradia/features/auth/forget_password/data/repos/forget_password_repo.dart';

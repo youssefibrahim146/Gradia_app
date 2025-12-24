@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
-import 'package:gradia/core/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/features/certificate/presentation/view/widgets/course_card_widget.dart';
 
 class CertificateScreen extends StatelessWidget {
@@ -23,16 +24,16 @@ class CertificateScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const HeaderGradiaApp(),
-              18.margin,
+              18.verticalGap,
 
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
-              25.margin,
+              25.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -45,16 +46,16 @@ class CertificateScreen extends StatelessWidget {
                   child: ListView(
                     children: [
                       CourseCardWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
-                      12.margin,
+                      12.verticalGap,
                       CourseCardWidget(code: "M251", image: "M251\nImage", title: "M251\nOOP Java", courseCode: "5A21Q84", progress: 4),
-                      12.margin,
+                      12.verticalGap,
                       CourseCardWidget(code: "TM240", image: "TM240\nImage", title: "TM240\nGraphical Comp.", courseCode: "5A21Q84", progress: 4),
                     ],
                   ),
                 ),
               ),
 
-              40.margin,
+              40.verticalGap,
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -64,7 +65,7 @@ class CertificateScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   onPressed: () {
-                    context.pushNamed(StringRoute.viewCertificate);
+                    context.toNamed(Routes.viewCertificate);
                   },
                   child: Ink(
                     decoration: BoxDecoration(
@@ -72,17 +73,17 @@ class CertificateScreen extends StatelessWidget {
                       gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
                     ),
                     child: Center(
-                      child: Text(AppStrings.viewCertificate, style: AppTextStyles.font18Bold.copyWith(color: ColorsManager.white)),
+                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: ColorsManager.white)),
                     ),
                   ),
                 ),
               ),
 
-              8.margin,
+              8.verticalGap,
 
               const BottomCourse(),
 
-              20.margin,
+              20.verticalGap,
             ],
           ),
         ),

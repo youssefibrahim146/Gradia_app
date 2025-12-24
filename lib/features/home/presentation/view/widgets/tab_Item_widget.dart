@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 
 class TabItemWidget extends StatelessWidget {
   const TabItemWidget({super.key, required this.title, required this.isActive});
@@ -23,7 +23,7 @@ class TabItemWidget extends StatelessWidget {
       ),
       child: Text(
         title,
-        style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
+        style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
       ),
     );
   }

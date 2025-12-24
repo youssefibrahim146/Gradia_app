@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/Collapsed_assignment_card.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/assignment_card.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/header_assinment_widget.dart';
@@ -22,19 +22,19 @@ class AssignmentScreen extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            16.margin,
+            16.verticalGap,
             const HeaderAssignmentWidget(),
-            16.margin,
+            16.verticalGap,
 
             Padding(
               padding: const EdgeInsets.only(left: 16),
               child: Text(
                 AppStrings.myCourses,
-                style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+                style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
               ),
             ),
 
-            16.margin,
+            16.verticalGap,
 
             AssignmentCard(
               courseCode: 'M269',
@@ -48,11 +48,11 @@ class AssignmentScreen extends StatelessWidget {
               tags: const ['Algorithms', 'Algorithms', 'Algorithms'],
             ),
 
-            18.margin,
+            18.verticalGap,
 
             CollapsedAssignmentCard(code: 'TT284', title: 'Web Technologies'),
 
-            16.margin,
+            16.verticalGap,
 
             Center(
               child: Container(
@@ -63,15 +63,15 @@ class AssignmentScreen extends StatelessWidget {
               ),
             ),
 
-            16.margin,
+            16.verticalGap,
 
             CollapsedAssignmentCard(code: 'TM240', title: 'Computer Graphical'),
 
-            8.margin,
+            8.verticalGap,
 
-            Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AssetManager.helpCenter)),
+            Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AppAssets.helpCenter)),
 
-            16.margin,
+            16.verticalGap,
           ],
         ),
       ),

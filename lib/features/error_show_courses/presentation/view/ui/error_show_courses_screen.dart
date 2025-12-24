@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/center_error_show_courses.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/header_error_show_courses_widget.dart';
 
@@ -24,28 +25,28 @@ class ErrorShowCoursesScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              16.margin,
+              16.verticalGap,
               HeaderErrorShowCoursesWidget(),
-              16.margin,
+              16.verticalGap,
               Padding(
                 padding: const EdgeInsets.only(left: 16),
                 child: Text(
                   AppStrings.myCourses,
-                  style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+                  style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
                 ),
               ),
               CenterErrorShowCourses(),
-              38.margin,
+              38.verticalGap,
               Center(
                 child: CustomButton(
                   title: AppStrings.addCourse,
                   textColor: ColorsManager.secondary,
                   onValid: () {
-                    context.pushNamed(StringRoute.course);
+                    context.toNamed(Routes.course);
                   },
                 ),
               ),
-              180.margin,
+              180.verticalGap,
               BottomCourse(),
             ],
           ),

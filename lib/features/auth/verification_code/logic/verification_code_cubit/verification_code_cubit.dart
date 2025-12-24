@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gradia/core/helpers/api_result.dart';
+import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_response_model.dart';
 import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';

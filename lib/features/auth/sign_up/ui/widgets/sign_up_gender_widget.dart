@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 
@@ -40,7 +40,7 @@ class SignUpGenderWidget extends StatelessWidget {
             ),
           ),
           8.horizontalGap,
-          Text(title, style: AppTextStyles.font12Regular.copyWith(color: isSelected ? ColorsManager.primary : ColorsManager.grey)),
+          Text(title, style: TextStyles.font12Regular.copyWith(color: isSelected ? ColorsManager.primary : ColorsManager.grey)),
         ],
       ),
     );

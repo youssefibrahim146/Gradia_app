@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/core/widgets/text_form_field_with_title_widget.dart';
+import 'package:gradia/core/shared/widgets/text_form_field_with_title_widget.dart';
 
 class AuthPasswordFieldWidget extends StatelessWidget {
   final String label;

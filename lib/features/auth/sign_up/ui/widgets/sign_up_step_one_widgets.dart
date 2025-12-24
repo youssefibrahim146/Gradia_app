@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/core/widgets/auth_email_field_widget.dart';
-import 'package:gradia/core/widgets/auth_password_field_widget.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
-import 'package:gradia/core/widgets/text_form_field_widget.dart';
+import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
+import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -88,7 +88,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                         child: RichText(
                           text: TextSpan(
                             text: AppStrings.phoneNumber,
-                            style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                            style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
                             children: [
                               TextSpan(
                                 text: " *",
@@ -143,7 +143,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                   child: RichText(
                     text: TextSpan(
                       text: AppStrings.gender,
-                      style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                      style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
                       children: [
                         TextSpan(
                           text: " *",

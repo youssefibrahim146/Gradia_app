@@ -1,13 +1,13 @@
 import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/Router/route_string.dart';
-
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
 
 class CourseCard extends StatelessWidget {
   final String title;
@@ -21,7 +21,7 @@ class CourseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(StringRoute.courseMaterials);
+        context.toNamed(Routes.courseMaterials);
       },
       child: Container(
         height: 61,
@@ -40,15 +40,15 @@ class CourseCard extends StatelessWidget {
               alignment: Alignment.center,
               child: ClipRRect(borderRadius: BorderRadius.circular(6), child: buildImage()),
             ),
-            12.margin,
+            12.horizontalGap,
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
-                  4.margin,
-                  Text(subtitle, style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                  Text(title, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                  4.verticalGap,
+                  Text(subtitle, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
                 ],
               ),
             ),
@@ -57,8 +57,8 @@ class CourseCard extends StatelessWidget {
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  SvgPicture.asset(AssetManager.ellipse),
-                  Text('4/4', style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                  SvgPicture.asset(AppAssets.ellipse),
+                  Text('4/4', style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
                 ],
               ),
           ],

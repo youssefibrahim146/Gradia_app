@@ -7,6 +7,6 @@ class ErrorModel {
   ErrorModel({required this.message, required this.success});
 
   factory ErrorModel.fromJson(Map<String, dynamic> jsonData) {
-    return ErrorModel(message: jsonData[ApiKey.message] ?? 'Unknown error', success: jsonData[ApiKey.success] ?? false);
+    return ErrorModel(message: jsonData[ApiKey.message] ?? "Unknown error", success: jsonData[ApiKey.success] ?? false);
   }
 }

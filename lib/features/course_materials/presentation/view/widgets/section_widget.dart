@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/features/course_materials/presentation/view/widgets/lecture_card.dart';
 
 class SectionWidget extends StatelessWidget {
@@ -12,7 +13,7 @@ class SectionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(StringRoute.courseRecordedVideoScreen);
+        context.toNamed(Routes.courseRecordedVideoScreen);
       },
       child: Container(
         width: double.infinity,
@@ -21,7 +22,7 @@ class SectionWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            8.margin,
+            8.verticalGap,
             ...lectures.map((e) => Padding(padding: const EdgeInsets.only(bottom: 12), child: e)),
           ],
         ),

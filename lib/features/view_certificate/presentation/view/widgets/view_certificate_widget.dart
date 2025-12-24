@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 
 class ViewCertificateWidget extends StatelessWidget {
   final String code;
@@ -42,11 +42,11 @@ class ViewCertificateWidget extends StatelessWidget {
                   child: Text(
                     image,
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: Colors.black),
+                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: Colors.black),
                   ),
                 ),
               ),
-              12.margin,
+              12.horizontalGap,
 
               Expanded(
                 child: Column(
@@ -54,21 +54,21 @@ class ViewCertificateWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: AppTextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
-                    4.margin,
+                    4.verticalGap,
                     Text(
                       title,
-                      style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.lightGray15),
+                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.lightGray15),
                     ),
-                    4.margin,
+                    4.verticalGap,
                     Row(
                       children: [
-                        SvgPicture.asset(AssetManager.idbadge),
-                        4.margin,
+                        SvgPicture.asset(AppAssets.idbadge),
+                        4.horizontalGap,
                         Text(
                           courseCode,
-                          style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                         ),
                       ],
                     ),
@@ -76,18 +76,18 @@ class ViewCertificateWidget extends StatelessWidget {
                 ),
               ),
 
-              SvgPicture.asset(AssetManager.certificatee),
+              SvgPicture.asset(AppAssets.certificatee),
             ],
           ),
 
-          12.margin,
+          12.verticalGap,
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 50),
             child: Divider(color: theme.colorScheme.primary),
           ),
 
-          8.margin,
+          8.verticalGap,
 
           Container(
             height: 56,
@@ -99,16 +99,16 @@ class ViewCertificateWidget extends StatelessWidget {
               padding: const EdgeInsets.all(8.0),
               child: Row(
                 children: [
-                  SvgPicture.asset(AssetManager.pdfs, width: 22),
-                  8.margin,
+                  SvgPicture.asset(AppAssets.pdfs, width: 22),
+                  8.horizontalGap,
                   Expanded(
-                    child: Text("$code Certificate.pdf", style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.black)),
+                    child: Text("$code Certificate.pdf", style: TextStyles.font12Regular.copyWith(color: ColorsManager.black)),
                   ),
 
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
                     decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(8)),
-                    child: Text(AppStrings.download, style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.lightGray15)),
+                    child: Text(AppStrings.download, style: TextStyles.font12Bold.copyWith(color: ColorsManager.lightGray15)),
                   ),
                 ],
               ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/features/course_materials/presentation/view/widgets/course_material_widget.dart';
 import 'package:gradia/features/course_materials/presentation/view/widgets/header_course_materials_widgets.dart';
 import 'package:gradia/features/course_materials/presentation/view/widgets/lecture_card.dart';
@@ -23,11 +23,11 @@ class CourseMaterialsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              16.margin,
+              16.verticalGap,
               const HeaderCourseMaterialsWidgets(),
 
               const CourseMaterialWidget(),
-              16.margin,
+              16.verticalGap,
 
               Container(
                 width: double.infinity,
@@ -38,9 +38,9 @@ class CourseMaterialsScreen extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(AppStrings.section1whatisDs, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+                      child: Text(AppStrings.section1whatisDs, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
                     ),
-                    4.margin,
+                    4.verticalGap,
                     SectionWidget(
                       lectures: [
                         LectureCard(title: "Lecture 1: Intro To Data Structure", duration: "Length : 45m", locked: true),
@@ -48,12 +48,12 @@ class CourseMaterialsScreen extends StatelessWidget {
                       ],
                     ),
 
-                    24.margin,
+                    24.verticalGap,
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(AppStrings.section2AllProcessTypes, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+                      child: Text(AppStrings.section2AllProcessTypes, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
                     ),
-                    4.margin,
+                    4.verticalGap,
                     SectionWidget(
                       lectures: [
                         LectureCard(title: "Lecture 1: Sorting Algorithms", duration: "Length : 40m", locked: true),
@@ -63,9 +63,9 @@ class CourseMaterialsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              20.margin,
+              20.verticalGap,
               const BottomCourse(),
-              50.margin,
+              50.verticalGap,
             ],
           ),
         ),

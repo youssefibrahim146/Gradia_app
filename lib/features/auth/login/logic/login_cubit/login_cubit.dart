@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gradia/core/helpers/api_result.dart';
+import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/features/auth/login/data/models/login_request_model.dart';
 import 'package:gradia/features/auth/login/data/models/login_response_model.dart';
 import 'package:gradia/features/auth/login/data/repos/login_repo.dart';

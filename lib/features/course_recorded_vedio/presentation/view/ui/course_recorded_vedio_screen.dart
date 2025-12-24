@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:chewie/chewie.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/widgets/action_card_widgets.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/widgets/material_item_widget.dart';
 import 'package:video_player/video_player.dart';
@@ -62,11 +61,11 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               HeaderGradiaApp(),
-              15.margin,
+              15.verticalGap,
 
-              Text(AppStrings.lecture1IntrotoDS, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
+              Text(AppStrings.lecture1IntrotoDS, style: TextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
 
-              18.margin,
+              18.verticalGap,
 
               _chewieController == null
                   ? const Center(child: CircularProgressIndicator())
@@ -81,43 +80,43 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
                         child: Chewie(controller: _chewieController!),
                       ),
                     ),
-              8.margin,
+              8.verticalGap,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 50),
                 child: Divider(color: theme.colorScheme.primary),
               ),
 
-              25.margin,
+              25.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(AppStrings.relatedMaterials, style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+                child: Text(AppStrings.relatedMaterials, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
               ),
-              15.margin,
+              15.verticalGap,
 
-              MaterialItemWidget(icon: AssetManager.docss, title: AppStrings.introductiontodatastructuredoc),
-              MaterialItemWidget(icon: AssetManager.pdff, title: AppStrings.algorithmssamplespdf),
+              MaterialItemWidget(icon: AppAssets.docss, title: AppStrings.introductiontodatastructuredoc),
+              MaterialItemWidget(icon: AppAssets.pdff, title: AppStrings.algorithmssamplespdf),
 
-              30.margin,
+              30.verticalGap,
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(AppStrings.courseReviewQuestions, style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+                child: Text(AppStrings.courseReviewQuestions, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
               ),
 
-              15.margin,
+              15.verticalGap,
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ActionCardWidgets(text: AppStrings.reviewRate, icon: AssetManager.ratting),
-                  ActionCardWidgets(text: AppStrings.question, icon: AssetManager.question),
+                  ActionCardWidgets(text: AppStrings.reviewRate, icon: AppAssets.ratting),
+                  ActionCardWidgets(text: AppStrings.question, icon: AppAssets.question),
                 ],
               ),
-              8.margin,
-              Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AssetManager.helpCenter)),
+              8.verticalGap,
+              Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AppAssets.helpCenter)),
 
-              40.margin,
+              40.verticalGap,
             ],
           ),
         ),

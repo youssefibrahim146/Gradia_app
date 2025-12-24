@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:gradia/core/Router/route.dart';
 import 'package:gradia/core/theming/app_theme.dart';
 import 'package:gradia/core/theming/cubit/theme_cubit.dart';
@@ -15,7 +16,7 @@ class GradiaApp extends StatelessWidget {
         final themeCubit = context.read<ThemeCubit>();
         final themeMode = state is ThemeChanged ? state.themeMode : themeCubit.currentTheme;
 
-        return MaterialApp(
+        return NavkitMaterialApp(
           title: "Gradia",
           themeMode: themeMode,
           theme: AppThemes.lightTheme,

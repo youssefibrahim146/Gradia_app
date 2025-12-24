@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
 
 class HeaderHomeWidgets extends StatelessWidget {
   const HeaderHomeWidgets({super.key});
@@ -14,33 +15,33 @@ class HeaderHomeWidgets extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(
       children: [
-        20.margin,
+        20.verticalGap,
 
         Row(
           children: [
             InkWell(
               onTap: () {
-                context.pushNamed(StringRoute.profile);
+                context.toNamed(Routes.profile);
               },
               child: const CircleAvatar(radius: 22, backgroundImage: AssetImage("assets/images/user.png")),
             ),
 
-            12.margin,
+            12.horizontalGap,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Computer Science & Information Technology", style: AppTextStyles.font10Bold.copyWith(color: ColorsManager.lightGray4)),
+                Text("Computer Science & Information Technology", style: TextStyles.font10Bold.copyWith(color: ColorsManager.lightGray4)),
                 Text(
                   "Rawan Diaa",
-                  style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
+                  style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
                 ),
                 Row(
                   children: [
-                    SvgPicture.asset(AssetManager.idBadge),
-                    2.margin,
+                    SvgPicture.asset(AppAssets.idBadge),
+                    2.horizontalGap,
                     Text(
                       "SAJ1084",
-                      style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                      style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
                   ],
                 ),
@@ -51,16 +52,16 @@ class HeaderHomeWidgets extends StatelessWidget {
 
             InkWell(
               onTap: () {
-                context.pushNamed(StringRoute.exploreCourses);
+                context.toNamed(Routes.exploreCourses);
               },
-              child: SvgPicture.asset(AssetManager.search),
+              child: SvgPicture.asset(AppAssets.search),
             ),
-            5.margin,
+            5.horizontalGap,
             InkWell(
               onTap: () {
-                context.pushNamed(StringRoute.settings);
+                context.toNamed(Routes.settings);
               },
-              child: SvgPicture.asset(AssetManager.settings),
+              child: SvgPicture.asset(AppAssets.settings),
             ),
           ],
         ),
