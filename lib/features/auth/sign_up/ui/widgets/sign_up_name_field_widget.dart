@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
+import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/widgets/text_form_field_with_title_widget.dart';
 
@@ -24,17 +25,10 @@ class SignUpNameFieldWidget extends StatelessWidget {
         keyboardType: TextInputType.name,
         width: 40.percentOf(context.screenWidth) - 4,
         initValue: initValue.isEmpty ? null : initValue,
+        validator: (value) => AppValidators.name(value, label: label, isArabic: isArabic),
         onChanged: (value) {
           onChanged(value);
           if (isTaped) formKey.currentState?.validate();
-        },
-        validator: (value) {
-          final regex = isArabic ? RegExp(r'^[\u0600-\u06FF ]+$') : RegExp(r'^[a-zA-Z]+$');
-          if (value == null || value.trim().isEmpty) return "$label is required";
-          if (value.length < 2) return "$label must be at least 2 characters";
-          if (value.length > 50) return "$label must not exceed 50 characters";
-          if (!regex.hasMatch(value)) return "$label contains invalid characters";
-          return null;
         },
       ),
     );

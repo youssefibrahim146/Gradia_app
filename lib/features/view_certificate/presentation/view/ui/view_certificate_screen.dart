@@ -4,7 +4,7 @@ import 'package:gradia/core/constants/app_string.dart';
 
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
 
@@ -30,10 +30,7 @@ class ViewCertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
@@ -46,35 +43,14 @@ class ViewCertificateScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.68,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: ColorsManager.lightGray15,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  decoration: BoxDecoration(color: ColorsManager.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: ListView(
                     children: [
-                      ViewCertificateWidget(
-                        code: "M269",
-                        image: "M269\nImage",
-                        title: "M269\nData Structure",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      ViewCertificateWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
                       12.margin,
-                      ViewCertificateWidget(
-                        code: "M251",
-                        image: "M251\nImage",
-                        title: "M251\nOOP Java",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      ViewCertificateWidget(code: "M251", image: "M251\nImage", title: "M251\nOOP Java", courseCode: "5A21Q84", progress: 4),
                       12.margin,
-                      ViewCertificateWidget(
-                        code: "TM240",
-                        image: "TM240\nImage",
-                        title: "TM240\nGraphical Comp.",
-                        courseCode: "5A21Q84",
-                        progress: 4,
-                      ),
+                      ViewCertificateWidget(code: "TM240", image: "TM240\nImage", title: "TM240\nGraphical Comp.", courseCode: "5A21Q84", progress: 4),
                     ],
                   ),
                 ),

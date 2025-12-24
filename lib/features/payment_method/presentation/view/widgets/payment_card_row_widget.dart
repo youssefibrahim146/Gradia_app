@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class PaymentCardRowWidget extends StatelessWidget {
-  const PaymentCardRowWidget({
-    Key? key,
-    required this.context,
-    required this.leading,
-    required this.title,
-    required this.subtitle,
-  }) : super(key: key);
+  const PaymentCardRowWidget({Key? key, required this.context, required this.leading, required this.title, required this.subtitle}) : super(key: key);
   final BuildContext context;
   final Widget leading;
   final String title;
@@ -42,21 +36,9 @@ class PaymentCardRowWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     16.margin,
-                    Text(
-                      title,
-                      style: TextStyles.font12Medium.copyWith(
-                        fontSize: 13,
-                        color: ColorsManager.black,
-                      ),
-                    ),
+                    Text(title, style: AppTextStyles.font12Medium.copyWith(fontSize: 13, color: ColorsManager.black)),
                     2.margin,
-                    Text(
-                      subtitle,
-                      style: TextStyles.font12Medium.copyWith(
-                        fontSize: 10,
-                        color: ColorsManager.primary,
-                      ),
-                    ),
+                    Text(subtitle, style: AppTextStyles.font12Medium.copyWith(fontSize: 10, color: ColorsManager.primary)),
                   ],
                 ),
               ),
@@ -64,17 +46,11 @@ class PaymentCardRowWidget extends StatelessWidget {
               RichText(
                 text: TextSpan(
                   text: '....',
-                  style: TextStyles.font20Medium.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.black,
-                  ),
+                  style: AppTextStyles.font20Medium.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
                   children: [
                     TextSpan(
                       text: '1234',
-                      style: TextStyles.font20Medium.copyWith(
-                        fontSize: 13,
-                        color: ColorsManager.black,
-                      ),
+                      style: AppTextStyles.font20Medium.copyWith(fontSize: 13, color: ColorsManager.black),
                     ),
                   ],
                 ),

@@ -4,7 +4,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class CourseCardWidget extends StatelessWidget {
   final String code;
@@ -13,14 +13,7 @@ class CourseCardWidget extends StatelessWidget {
   final String courseCode;
   final int progress;
 
-  const CourseCardWidget({
-    super.key,
-    required this.code,
-    required this.image,
-    required this.title,
-    required this.courseCode,
-    required this.progress,
-  });
+  const CourseCardWidget({super.key, required this.code, required this.image, required this.title, required this.courseCode, required this.progress});
 
   @override
   Widget build(BuildContext context) {
@@ -48,10 +41,7 @@ class CourseCardWidget extends StatelessWidget {
                   child: Text(
                     image,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font15semiBold.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: ColorsManager.black,
-                    ),
+                    style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
                   ),
                 ),
               ),
@@ -63,18 +53,12 @@ class CourseCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: ColorsManager.primary,
-                      ),
+                      style: AppTextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
                     4.margin,
                     Text(
                       title,
-                      style: TextStyles.font12.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: ColorsManager.secondary,
-                      ),
+                      style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                     ),
                     4.margin,
                     Row(
@@ -83,10 +67,7 @@ class CourseCardWidget extends StatelessWidget {
                         4.margin,
                         Text(
                           courseCode,
-                          style: TextStyles.font10.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: ColorsManager.primary,
-                          ),
+                          style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                         ),
                       ],
                     ),
@@ -101,22 +82,14 @@ class CourseCardWidget extends StatelessWidget {
                     children: [
                       SvgPicture.asset(AssetManager.ellipse),
                       Center(
-                        child: Text(
-                          "$progress/4",
-                          style: TextStyles.font12Medium.copyWith(
-                            color: ColorsManager.black,
-                          ),
-                        ),
+                        child: Text("$progress/4", style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.black)),
                       ),
                     ],
                   ),
                   4.margin,
                   Text(
                     AppStrings.viewCertificate,
-                    style: TextStyles.font12Bold.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: ColorsManager.primary,
-                    ),
+                    style: AppTextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.primary),
                   ),
                 ],
               ),
@@ -124,11 +97,7 @@ class CourseCardWidget extends StatelessWidget {
           ),
         ),
 
-        Positioned(
-          top: 16,
-          right: 10,
-          child: SvgPicture.asset(AssetManager.path),
-        ),
+        Positioned(top: 16, right: 10, child: SvgPicture.asset(AssetManager.path)),
       ],
     );
   }

@@ -4,7 +4,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class ExploreCoursesDetalesWidgets extends StatelessWidget {
   const ExploreCoursesDetalesWidgets({super.key});
@@ -25,20 +25,14 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
           child: Center(
             child: Text(
               'Image',
-              style: TextStyles.font20ExtraBold.copyWith(
-                fontWeight: FontWeight.bold,
-                color: ColorsManager.secondary,
-              ),
+              style: AppTextStyles.font20ExtraBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
             ),
           ),
         ),
         18.margin,
         Text(
           AppStrings.courseCode,
-          style: TextStyles.font15semiBold.copyWith(
-            fontWeight: FontWeight.bold,
-            color: ColorsManager.black,
-          ),
+          style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
         ),
         8.margin,
         Row(
@@ -47,17 +41,11 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
             RichText(
               text: TextSpan(
                 text: '# ',
-                style: TextStyles.font25semiBold.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: ColorsManager.primary,
-                ),
+                style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
                 children: [
                   TextSpan(
                     text: 'M269',
-                    style: TextStyles.font25semiBold.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ColorsManager.black,
-                    ),
+                    style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
                   ),
                 ],
               ),
@@ -79,21 +67,12 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
             8.margin,
             Text(
               AppStrings.teacherID,
-              style: TextStyles.font15semiBold.copyWith(
-                fontWeight: FontWeight.bold,
-                color: ColorsManager.black,
-              ),
+              style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
             ),
             12.margin,
             SvgPicture.asset(AssetManager.idbadge3),
             6.margin,
-            Text(
-              '5A21QB4',
-              style: TextStyles.font12Bold.copyWith(
-                fontSize: 13,
-                color: ColorsManager.primary,
-              ),
-            ),
+            Text('5A21QB4', style: AppTextStyles.font12Bold.copyWith(fontSize: 13, color: ColorsManager.primary)),
           ],
         ),
         8.margin,
@@ -105,20 +84,14 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
         10.margin,
         Text(
           AppStrings.courseDescription,
-          style: TextStyles.font15semiBold.copyWith(
-            fontWeight: FontWeight.bold,
-            color: ColorsManager.black,
-          ),
+          style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
         ),
         10.margin,
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             '#',
-            style: TextStyles.font12.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ColorsManager.primary,
-            ),
+            style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
           ),
         ),
         8.margin,
@@ -126,10 +99,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             'Vorem ipsum dolor sit amet, consectetur adipiscing elit.Vorem ipsum dolor sit amet, consectetur adipiscing elit.',
-            style: TextStyles.font12Medium.copyWith(
-              fontSize: 9,
-              color: ColorsManager.lightGray18,
-            ),
+            style: AppTextStyles.font12Medium.copyWith(fontSize: 9, color: ColorsManager.lightGray18),
           ),
         ),
         8.margin,
@@ -149,22 +119,12 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Center(
-                    child: Text(
-                      'Press Here To play  ',
-                      style: TextStyles.font12Bold.copyWith(
-                        color: theme.textTheme.bodySmall?.color,
-                      ),
-                    ),
+                    child: Text('Press Here To play  ', style: AppTextStyles.font12Bold.copyWith(color: theme.textTheme.bodySmall?.color)),
                   ),
                   Center(
                     child: Text(
                       'Free Preview Session ',
-                      style: TextStyles.font12Bold.copyWith(
-                        color: ColorsManager.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: ColorsManager.primary,
-                        decorationThickness: 1.8,
-                      ),
+                      style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary, decoration: TextDecoration.underline, decorationColor: ColorsManager.primary, decorationThickness: 1.8),
                     ),
                   ),
                 ],
@@ -182,27 +142,18 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
 
         Text(
           AppStrings.coursePrice,
-          style: TextStyles.font15semiBold.copyWith(
-            fontWeight: FontWeight.bold,
-            color: ColorsManager.black,
-          ),
+          style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
         ),
         10.margin,
         Center(
           child: RichText(
             text: TextSpan(
               text: '100 ',
-              style: TextStyles.font20SemiBold.copyWith(
-                fontWeight: FontWeight.bold,
-                color: ColorsManager.primary,
-              ),
+              style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
               children: [
                 TextSpan(
                   text: 'KWD',
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.black,
-                  ),
+                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
                 ),
               ],
             ),

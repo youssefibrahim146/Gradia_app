@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class CustomButton extends StatelessWidget {
   final dynamic title;
@@ -35,7 +35,7 @@ class CustomButton extends StatelessWidget {
             }
           }
         },
-        child: title is Widget ? title : Text(title, style: TextStyles.font16Bold.copyWith(color: textColor ?? ColorsManager.white)),
+        child: title is Widget ? title : Text(title, style: AppTextStyles.font16Bold.copyWith(color: textColor ?? ColorsManager.white)),
       ),
     );
   }

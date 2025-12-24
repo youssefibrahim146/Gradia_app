@@ -4,7 +4,7 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
@@ -45,15 +45,15 @@ class VerificationCodeScreen extends StatelessWidget {
                     child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
                   ),
                   10.verticalGap,
-                  Text(AppStrings.forgetPassword, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  Text(AppStrings.forgetPassword, style: AppTextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                   4.verticalGap,
-                  Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                  Text(AppStrings.pleasefollownextstepsforPasswordReset, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                   16.verticalGap,
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 0),
-                      child: Text(AppStrings.otpVerificationCode, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                      child: Text(AppStrings.otpVerificationCode, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     ),
                   ),
                   16.verticalGap,
@@ -62,7 +62,7 @@ class VerificationCodeScreen extends StatelessWidget {
                     defaultPinTheme: PinTheme(
                       width: 38,
                       height: 50,
-                      textStyle: TextStyles.font20SemiBold.copyWith(color: ColorsManager.primary),
+                      textStyle: AppTextStyles.font20SemiBold.copyWith(color: ColorsManager.primary),
                       decoration: BoxDecoration(
                         borderRadius: 3.allBorderRadius,
                         border: Border.all(color: ColorsManager.lightGray),
@@ -82,7 +82,7 @@ class VerificationCodeScreen extends StatelessWidget {
                     child: Text(
                       AppStrings.wevesentavalidationcodetoyouremailenterthecodetoproceed,
                       textAlign: TextAlign.center,
-                      style: TextStyles.font12regular.copyWith(color: ColorsManager.binkorange),
+                      style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.binkorange),
                     ),
                   ),
                   12.verticalGap,

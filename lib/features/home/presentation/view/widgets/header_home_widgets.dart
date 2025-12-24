@@ -4,7 +4,7 @@ import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class HeaderHomeWidgets extends StatelessWidget {
   const HeaderHomeWidgets({super.key});
@@ -22,28 +22,17 @@ class HeaderHomeWidgets extends StatelessWidget {
               onTap: () {
                 context.pushNamed(StringRoute.profile);
               },
-              child: const CircleAvatar(
-                radius: 22,
-                backgroundImage: AssetImage("assets/images/user.png"),
-              ),
+              child: const CircleAvatar(radius: 22, backgroundImage: AssetImage("assets/images/user.png")),
             ),
 
             12.margin,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Computer Science & Information Technology",
-                  style: TextStyles.font10Bold.copyWith(
-                    color: ColorsManager.lightGray4,
-                  ),
-                ),
+                Text("Computer Science & Information Technology", style: AppTextStyles.font10Bold.copyWith(color: ColorsManager.lightGray4)),
                 Text(
                   "Rawan Diaa",
-                  style: TextStyles.font15semiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: theme.textTheme.bodySmall?.color,
-                  ),
+                  style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
                 ),
                 Row(
                   children: [
@@ -51,10 +40,7 @@ class HeaderHomeWidgets extends StatelessWidget {
                     2.margin,
                     Text(
                       "SAJ1084",
-                      style: TextStyles.font10.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: ColorsManager.primary,
-                      ),
+                      style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
                   ],
                 ),

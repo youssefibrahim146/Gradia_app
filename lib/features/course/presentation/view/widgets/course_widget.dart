@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 
 class CourseWidget extends StatelessWidget {
@@ -14,7 +14,7 @@ class CourseWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppStrings.caseAddSpecificCourse, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+        Text(AppStrings.caseAddSpecificCourse, style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
         12.margin,
         Center(
           child: CustomButton(width: 340, title: AppStrings.addCourse, textColor: ColorsManager.secondary),
@@ -35,7 +35,7 @@ class CourseWidget extends StatelessWidget {
           padding: const EdgeInsets.only(left: 8),
           child: Text(
             AppStrings.previousCompletedCourses,
-            style: TextStyles.font15semiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
+            style: AppTextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
           ),
         ),
       ],

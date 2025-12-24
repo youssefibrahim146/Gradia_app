@@ -150,36 +150,11 @@ class AppRoutes {
         return BaseRoute(page: WhishListScreen(), transitionType: RouteTransitionType.fade);
       case StringRoute.paymentMethod:
         return BaseRoute(page: PaymentMethodScreen(), transitionType: RouteTransitionType.fade);
-      //   return BaseRoute(
-      //     page: CourseVedioScreen(),
-      //     transitionType: RouteTransitionType.fade,
-      //   ); // case StringRoute.courseVedioScreen:
-
       case StringRoute.packageSelection:
         return BaseRoute(
           page: BlocProvider(create: (context) => PackegeSelectionCubit(), child: PackageSelctionScreen()),
           transitionType: RouteTransitionType.fade,
         );
-      // case StringRoute.signUpProfile:
-      //   final SignUpRequestModel? signupData = settings.arguments as SignUpRequestModel?;
-      //
-      //   if (signupData != null) {
-      //     return BaseRoute(
-      //       page: MultiBlocProvider(
-      //         providers: [
-      //           BlocProvider(create: (_) => StepCubit()),
-      //           BlocProvider.value(value: sl<SignUpCubit>()),
-      //         ],
-      //         child: SignUpProfileScreen(signupData: signupData),
-      //       ),
-      //       transitionType: RouteTransitionType.fade,
-      //     );
-      //   } else {
-      //     return BaseRoute(
-      //       page: const Scaffold(body: Center(child: Text("Signup data is missing"))),
-      //       transitionType: RouteTransitionType.fade,
-      //     );
-      //   }
 
       default:
         return _errorPage("Page not found!");

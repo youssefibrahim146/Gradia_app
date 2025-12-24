@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class BottomProfile extends StatelessWidget {
-  const BottomProfile({
-    Key? key,
-    required this.text,
-    required this.icon,
-    required this.ontap,
-  }) : super(key: key);
+  const BottomProfile({Key? key, required this.text, required this.icon, required this.ontap}) : super(key: key);
   final String text;
   final String icon;
   final VoidCallback ontap;
@@ -25,11 +19,7 @@ class BottomProfile extends StatelessWidget {
         child: Container(
           height: 35,
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [ColorsManager.primary, ColorsManager.secondary],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomRight,
-            ),
+            gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topCenter, end: Alignment.bottomRight),
             borderRadius: BorderRadius.circular(60),
           ),
           child: ElevatedButton(
@@ -44,12 +34,7 @@ class BottomProfile extends StatelessWidget {
               children: [
                 SvgPicture.asset(icon),
                 6.margin,
-                Text(
-                  text,
-                  style: TextStyles.font10regular.copyWith(
-                    color: ColorsManager.secondary,
-                  ),
-                ),
+                Text(text, style: AppTextStyles.font10Regular.copyWith(color: ColorsManager.secondary)),
               ],
             ),
           ),

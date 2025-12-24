@@ -350,6 +350,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.13.10"
+  flutter_navkit:
+    dependency: "direct main"
+    description:
+      name: flutter_navkit
+      sha256: "4c2bcc94111151d285d9fe24b9dd8730ac655cf3f1118893b493fd768ae767c4"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.3"
   flutter_numkit:
     dependency: "direct main"
     description:

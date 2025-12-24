@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 
 class ExploreCoursesWidgets extends StatelessWidget {
-  const ExploreCoursesWidgets({Key? key, required this.course})
-    : super(key: key);
+  const ExploreCoursesWidgets({Key? key, required this.course}) : super(key: key);
 
   final CourseModel course;
 
@@ -39,38 +37,24 @@ class ExploreCoursesWidgets extends StatelessWidget {
                   child: Text(
                     "${course.code}\nImage",
                     textAlign: TextAlign.center,
-                    style: TextStyles.font15semiBold.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: ColorsManager.black,
-                    ),
+                    style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
                   ),
                 ),
 
                 8.margin,
 
-                Text(
-                  AppStrings.courseCode,
-                  style: TextStyles.font5Medium.copyWith(
-                    color: ColorsManager.primary,
-                  ),
-                ),
+                Text(AppStrings.courseCode, style: AppTextStyles.font6Medium.copyWith(color: ColorsManager.primary)),
                 2.margin,
 
                 Text(
                   course.code,
-                  style: TextStyles.font12.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                 ),
                 2.margin,
 
                 Text(
                   course.name.en,
-                  style: TextStyles.font12.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                 ),
 
                 15.margin,
@@ -81,10 +65,7 @@ class ExploreCoursesWidgets extends StatelessWidget {
                     SvgPicture.asset(AssetManager.add),
                     Text(
                       "${course.finalPrice} KWD",
-                      style: TextStyles.font20SemiBold.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ColorsManager.secondary,
-                      ),
+                      style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                     ),
                   ],
                 ),

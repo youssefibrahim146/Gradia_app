@@ -2,18 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class SectionCardWidget extends StatelessWidget {
-  const SectionCardWidget({
-    super.key,
-    required this.title,
-    required this.isSelected,
-    required this.onTap,
-  });
+  const SectionCardWidget({super.key, required this.title, required this.isSelected, required this.onTap});
+
   final String title;
   final bool isSelected;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,17 +23,10 @@ class SectionCardWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: TextStyles.font16Bold.copyWith(color: ColorsManager.black),
-          ),
+          Text(title, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
           Row(
             children: [
-              Checkbox(
-                value: isSelected,
-                activeColor: ColorsManager.primary,
-                onChanged: (_) => onTap(),
-              ),
+              Checkbox(value: isSelected, activeColor: ColorsManager.primary, onChanged: (_) => onTap()),
               SvgPicture.asset(AssetManager.arrowdown),
             ],
           ),

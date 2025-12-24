@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class ProfileWidget extends StatelessWidget {
   const ProfileWidget({super.key});
@@ -11,7 +11,7 @@ class ProfileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text("Personal Information", style: TextStyles.font16Bold),
+        Text("Personal Information", style: AppTextStyles.font16Bold),
 
         16.margin,
 
@@ -24,13 +24,8 @@ class ProfileWidget extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     text: 'Phone Number:',
-                    style: TextStyles.font10Bold.copyWith(),
-                    children: [
-                      TextSpan(
-                        text: '01084764656',
-                        style: TextStyles.font10regular.copyWith(),
-                      ),
-                    ],
+                    style: AppTextStyles.font10Bold.copyWith(),
+                    children: [TextSpan(text: '01084764656', style: AppTextStyles.font10Regular.copyWith())],
                   ),
                 ),
               ],
@@ -43,13 +38,8 @@ class ProfileWidget extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     text: 'Email:',
-                    style: TextStyles.font10Bold.copyWith(),
-                    children: [
-                      TextSpan(
-                        text: 'email@gmail.com ',
-                        style: TextStyles.font10regular.copyWith(),
-                      ),
-                    ],
+                    style: AppTextStyles.font10Bold.copyWith(),
+                    children: [TextSpan(text: 'email@gmail.com ', style: AppTextStyles.font10Regular.copyWith())],
                   ),
                 ),
               ],

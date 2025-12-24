@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/bottom_linear_gradient.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
@@ -27,10 +27,7 @@ class ExploreCoursesDetailsScreen extends StatelessWidget {
 
               Text(
                 'M269 Course Details',
-                style: TextStyles.font20ExtraBold.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: ColorsManager.secondary,
-                ),
+                style: AppTextStyles.font20ExtraBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
               ),
               12.margin,
               Container(
@@ -41,14 +38,8 @@ class ExploreCoursesDetailsScreen extends StatelessWidget {
                   border: Border.all(color: ColorsManager.primary),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18.0,
-                    vertical: 18.0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [ExploreCoursesDetalesWidgets()],
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 18.0),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ExploreCoursesDetalesWidgets()]),
                 ),
               ),
               18.margin,

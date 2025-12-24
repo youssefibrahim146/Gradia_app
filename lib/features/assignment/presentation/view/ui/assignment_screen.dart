@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
-
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/Collapsed_assignment_card.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/assignment_card.dart';
 import 'package:gradia/features/assignment/presentation/view/widgets/header_assinment_widget.dart';
@@ -32,10 +30,7 @@ class AssignmentScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: 16),
               child: Text(
                 AppStrings.myCourses,
-                style: TextStyles.font15semiBold.copyWith(
-                  color: ColorsManager.black,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
               ),
             ),
 
@@ -74,10 +69,7 @@ class AssignmentScreen extends StatelessWidget {
 
             8.margin,
 
-            Align(
-              alignment: Alignment.bottomRight,
-              child: SvgPicture.asset(AssetManager.helpCenter),
-            ),
+            Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AssetManager.helpCenter)),
 
             16.margin,
           ],

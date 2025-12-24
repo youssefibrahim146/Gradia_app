@@ -4,22 +4,16 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class WhishListWidget extends StatelessWidget {
-  const WhishListWidget({
-    Key? key,
-    required this.code,
-    required this.image,
-    required this.title,
-    required this.courseCode,
-    required this.progress,
-  }) : super(key: key);
+  const WhishListWidget({Key? key, required this.code, required this.image, required this.title, required this.courseCode, required this.progress}) : super(key: key);
   final String code;
   final String image;
   final String title;
   final String courseCode;
   final int progress;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -46,10 +40,7 @@ class WhishListWidget extends StatelessWidget {
                   child: Text(
                     image,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font15semiBold.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: ColorsManager.black,
-                    ),
+                    style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
                   ),
                 ),
               ),
@@ -61,18 +52,12 @@ class WhishListWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: ColorsManager.primary,
-                      ),
+                      style: AppTextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
                     4.margin,
                     Text(
                       title,
-                      style: TextStyles.font12.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: ColorsManager.secondary,
-                      ),
+                      style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                     ),
                     8.margin,
                     Row(
@@ -81,10 +66,7 @@ class WhishListWidget extends StatelessWidget {
                         4.margin,
                         Text(
                           courseCode,
-                          style: TextStyles.font10.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: ColorsManager.primary,
-                          ),
+                          style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                         ),
                       ],
                     ),
@@ -101,15 +83,11 @@ class WhishListWidget extends StatelessWidget {
                   RichText(
                     text: TextSpan(
                       text: '100 ',
-                      style: TextStyles.font15semiBold.copyWith(
-                        color: ColorsManager.black,
-                      ),
+                      style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black),
                       children: [
                         TextSpan(
                           text: 'KWD',
-                          style: TextStyles.font15semiBold.copyWith(
-                            color: ColorsManager.primary,
-                          ),
+                          style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.primary),
                         ),
                       ],
                     ),

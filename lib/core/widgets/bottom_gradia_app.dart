@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class BottomGradiaApp extends StatelessWidget {
   const BottomGradiaApp({super.key});
@@ -16,15 +15,11 @@ class BottomGradiaApp extends StatelessWidget {
             child: RichText(
               text: TextSpan(
                 text: 'Developed By ',
-                style: TextStyles.font12regular.copyWith(
-                  color: ColorsManager.primary,
-                ),
+                style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.primary),
                 children: [
                   TextSpan(
                     text: 'Heda Firm',
-                    style: TextStyles.font12Medium.copyWith(
-                      color: ColorsManager.primary,
-                    ),
+                    style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.primary),
                   ),
                 ],
               ),

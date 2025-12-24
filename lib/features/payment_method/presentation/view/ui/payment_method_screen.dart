@@ -3,7 +3,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_payment.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
 import 'package:gradia/features/payment_method/presentation/view/widgets/big_knet_button_widget.dart';
@@ -32,36 +32,15 @@ class PaymentMethodScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.myPaymentCards,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
               16.margin,
 
-              PaymentCardRowWidget(
-                context: context,
-                leading: Image.asset(
-                  AssetManager.knetpayment,
-                  width: 68,
-                  height: 45,
-                ),
-                title: 'Saif A... M.....',
-                subtitle: 'For Payment',
-              ),
+              PaymentCardRowWidget(context: context, leading: Image.asset(AssetManager.knetpayment, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
 
-              PaymentCardRowWidget(
-                context: context,
-                leading: Image.asset(
-                  AssetManager.applepay,
-                  width: 68,
-                  height: 45,
-                ),
-                title: 'Saif A... M.....',
-                subtitle: 'For Payment',
-              ),
+              PaymentCardRowWidget(context: context, leading: Image.asset(AssetManager.applepay, width: 68, height: 45), title: 'Saif A... M.....', subtitle: 'For Payment'),
 
               8.margin,
               PaymentMethodWidget(),
