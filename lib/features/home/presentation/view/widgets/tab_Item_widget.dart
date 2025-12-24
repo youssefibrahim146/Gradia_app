@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class TabItemWidget extends StatelessWidget {
   const TabItemWidget({super.key, required this.title, required this.isActive});
+
   final String title;
   final bool isActive;
 
@@ -16,22 +17,13 @@ class TabItemWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(5),
         border: Border.all(color: ColorsManager.primary),
 
-        gradient: isActive
-            ? LinearGradient(
-                colors: [ColorsManager.primary, ColorsManager.secondary],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-            : null,
+        gradient: isActive ? LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight) : null,
 
         color: isActive ? null : Colors.white,
       ),
       child: Text(
         title,
-        style: TextStyles.font15semiBold.copyWith(
-          fontWeight: FontWeight.bold,
-          color: theme.textTheme.bodySmall?.color,
-        ),
+        style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: theme.textTheme.bodySmall?.color),
       ),
     );
   }

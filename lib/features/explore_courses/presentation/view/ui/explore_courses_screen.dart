@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
-
 import 'package:gradia/features/explore_courses/presentation/view/widgets/explore_courses_widgets.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_state.dart';
@@ -35,13 +33,7 @@ class ExploreCoursesScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(
-                  AppStrings.offeredCourses,
-                  style: TextStyles.font18Bold.copyWith(
-                    fontSize: 20,
-                    color: ColorsManager.secondary,
-                  ),
-                ),
+                child: Text(AppStrings.offeredCourses, style: AppTextStyles.font18Bold.copyWith(fontSize: 20, color: ColorsManager.secondary)),
               ),
 
               8.margin,
@@ -54,10 +46,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                       width: 300,
                       height: 50,
                       decoration: BoxDecoration(
-                        border: Border.all(
-                          color: ColorsManager.primary,
-                          width: 2,
-                        ),
+                        border: Border.all(color: ColorsManager.primary, width: 2),
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Row(
@@ -67,10 +56,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                           5.margin,
                           Text(
                             AppStrings.searchHere,
-                            style: TextStyles.font12.copyWith(
-                              fontWeight: FontWeight.w300,
-                              color: ColorsManager.lightGray17,
-                            ),
+                            style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w300, color: ColorsManager.lightGray17),
                           ),
                         ],
                       ),
@@ -88,8 +74,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                   return state.when(
                     initial: () => const SizedBox(),
 
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
+                    loading: () => const Center(child: CircularProgressIndicator()),
 
                     error: (message) => Center(child: Text(message)),
 
@@ -117,11 +102,7 @@ class ExploreCoursesScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: CustomButton(
-                  width: 360,
-                  title: AppStrings.saveandpay,
-                  background: ColorsManager.lightGray16,
-                ),
+                child: CustomButton(width: 360, title: AppStrings.saveandpay, background: ColorsManager.lightGray16),
               ),
 
               15.margin,

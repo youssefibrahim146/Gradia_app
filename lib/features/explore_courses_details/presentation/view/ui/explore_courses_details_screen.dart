@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/bottom_linear_gradient.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';

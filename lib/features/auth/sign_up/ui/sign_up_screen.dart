@@ -4,7 +4,7 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
@@ -46,9 +46,9 @@ class SignUpScreen extends StatelessWidget {
                       child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
                     ),
                     10.verticalGap,
-                    Text(AppStrings.createGradiaAccount, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.createGradiaAccount, style: AppTextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     4.verticalGap,
-                    Text(AppStrings.pleaseCreateAccountByFillingRequiredData, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.pleaseCreateAccountByFillingRequiredData, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     16.verticalGap,
                     BlocBuilder<SignUpStepCubit, SignUpStepState>(
                       builder: (context, state) {

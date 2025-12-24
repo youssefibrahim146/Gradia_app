@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/helpers/extensions.dart';
-
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class ProfileWidgets extends StatelessWidget {
-  const ProfileWidgets({Key? key, required this.icon, required this.text})
-    : super(key: key);
+  const ProfileWidgets({Key? key, required this.icon, required this.text}) : super(key: key);
   final String icon;
   final String text;
 
@@ -18,11 +16,7 @@ class ProfileWidgets extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [ColorsManager.primary, ColorsManager.secondary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(60),
         ),
         child: Row(
@@ -30,13 +24,7 @@ class ProfileWidgets extends StatelessWidget {
             SvgPicture.asset(icon),
             6.margin,
             Expanded(
-              child: Text(
-                text,
-                style: TextStyles.font10regular.copyWith(
-                  fontSize: 8,
-                  color: ColorsManager.white,
-                ),
-              ),
+              child: Text(text, style: AppTextStyles.font10Regular.copyWith(fontSize: 8, color: ColorsManager.white)),
             ),
           ],
         ),

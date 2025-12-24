@@ -3,7 +3,7 @@ import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/center_error_show_courses.dart';
@@ -31,10 +31,7 @@ class ErrorShowCoursesScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 16),
                 child: Text(
                   AppStrings.myCourses,
-                  style: TextStyles.font15semiBold.copyWith(
-                    color: ColorsManager.black,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
                 ),
               ),
               CenterErrorShowCourses(),

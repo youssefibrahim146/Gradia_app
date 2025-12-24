@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/widgets/text_form_field_with_title_widget.dart';
 
 class SignUpStepTwoFieldWidget extends StatelessWidget {
@@ -20,21 +21,10 @@ class SignUpStepTwoFieldWidget extends StatelessWidget {
       suffixIcon: suffixIcon,
       keyboardType: TextInputType.text,
       initValue: initValue.isEmpty ? null : initValue,
+      validator: (value) => AppValidators.text(value, label: label),
       onChanged: (value) {
         onChanged(value);
         if (isTaped) formKey.currentState?.validate();
-      },
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return "$label is required";
-        } else if (value.length < 3) {
-          return "$label must be at least 2 characters";
-        } else if (value.length > 50) {
-          return "$label must not exceed 50 characters";
-        } else if (!RegExp(r'^[a-zA-Z ]+$').hasMatch(value)) {
-          return "$label must contain letters only";
-        }
-        return null;
       },
     );
   }

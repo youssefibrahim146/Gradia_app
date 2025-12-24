@@ -3,7 +3,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class CenterErrorShowCourses extends StatelessWidget {
   const CenterErrorShowCourses({super.key});
@@ -18,28 +18,19 @@ class CenterErrorShowCourses extends StatelessWidget {
         Center(
           child: Text(
             AppStrings.noCoursesFound,
-            style: TextStyles.font15semiBold.copyWith(
-              color: ColorsManager.black,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
         Center(
           child: Text(
             AppStrings.pleaseAddCourseOrContactSupport,
-            style: TextStyles.font14.copyWith(
-              color: ColorsManager.black,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTextStyles.font14Regular.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
         Center(
           child: Text(
             AppStrings.youAlreadyAdded,
-            style: TextStyles.font15semiBold.copyWith(
-              color: ColorsManager.black,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
           ),
         ),
       ],

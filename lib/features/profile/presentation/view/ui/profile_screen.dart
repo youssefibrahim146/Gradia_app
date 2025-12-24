@@ -4,7 +4,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_profile.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
 import 'package:gradia/core/widgets/profile_widget.dart';
@@ -44,7 +44,7 @@ class ProfileScreen extends StatelessWidget {
                           child: const CircleAvatar(radius: 45, backgroundImage: AssetImage("assets/images/profile.jpg")),
                         ),
                         10.margin,
-                        Text("rawan diaa", style: TextStyles.font18Bold.copyWith(color: ColorsManager.secondary)),
+                        Text("rawan diaa", style: AppTextStyles.font18Bold.copyWith(color: ColorsManager.secondary)),
                         80.margin,
                         BottomProfile(
                           ontap: () {
@@ -85,7 +85,7 @@ class ProfileScreen extends StatelessWidget {
                               Image.asset(AssetManager.aou),
                               8.margin,
                               Expanded(
-                                child: Text("Arab Open University | الجامعة العربية المفتوحة (AOU)", style: TextStyles.font14Bold.copyWith(color: ColorsManager.white)),
+                                child: Text("Arab Open University | الجامعة العربية المفتوحة (AOU)", style: AppTextStyles.font14Bold.copyWith(color: ColorsManager.white)),
                               ),
                             ],
                           ),
@@ -110,7 +110,7 @@ class ProfileScreen extends StatelessWidget {
                                         border: Border.all(color: ColorsManager.secondary),
                                         borderRadius: BorderRadius.circular(60),
                                       ),
-                                      child: Text("Computer science & information technology", style: TextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 8)),
+                                      child: Text("Computer science & information technology", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 8)),
                                     ),
                                   ],
                                 ),
@@ -142,7 +142,7 @@ class ProfileScreen extends StatelessWidget {
 
                                       child: Padding(
                                         padding: const EdgeInsets.only(left: 20, right: 20),
-                                        child: Text("Level 4", style: TextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
+                                        child: Text("Level 4", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
                                       ),
                                     ),
                                   ],
@@ -175,7 +175,7 @@ class ProfileScreen extends StatelessWidget {
 
                                       child: Padding(
                                         padding: const EdgeInsets.only(left: 20),
-                                        child: Text("5", style: TextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
+                                        child: Text("5", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
                                       ),
                                     ),
                                   ],

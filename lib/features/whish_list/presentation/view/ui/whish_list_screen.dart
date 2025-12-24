@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
@@ -28,7 +28,7 @@ class WhishListScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.wishlistedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 

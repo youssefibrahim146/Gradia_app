@@ -1,18 +1,10 @@
-
 import 'package:flutter/material.dart';
-
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class FeatureCard extends StatelessWidget {
-  const FeatureCard({
-    Key? key,
-    required this.icon,
-    required this.label,
-    this.addMargin = false,
-    required this.ontap,
-  }) : super(key: key);
+  const FeatureCard({Key? key, required this.icon, required this.label, this.addMargin = false, required this.ontap}) : super(key: key);
 
   final String icon;
   final String label;
@@ -41,10 +33,7 @@ class FeatureCard extends StatelessWidget {
                 if (addMargin) 8.margin,
                 Text(
                   label,
-                  style: TextStyles.font15semiBold.copyWith(
-                    color: ColorsManager.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.white, fontWeight: FontWeight.bold),
                 ),
               ],
             ),

@@ -6,12 +6,11 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 
 class ExploreCoursesWidgets extends StatelessWidget {
-  const ExploreCoursesWidgets({Key? key, required this.course})
-    : super(key: key);
+  const ExploreCoursesWidgets({Key? key, required this.course}) : super(key: key);
 
   final CourseModel course;
 

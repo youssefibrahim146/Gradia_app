@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class OnboardingButtonWidget extends StatelessWidget {
@@ -27,7 +27,7 @@ class OnboardingButtonWidget extends StatelessWidget {
           child: Container(
             height: 50,
             alignment: Alignment.center,
-            child: Text(title, style: TextStyles.font25semiBold.copyWith(color: context.theme.textTheme.bodyMedium?.color)),
+            child: Text(title, style: AppTextStyles.font20SemiBold.copyWith(color: context.theme.textTheme.bodyMedium?.color)),
           ),
         ),
       ),

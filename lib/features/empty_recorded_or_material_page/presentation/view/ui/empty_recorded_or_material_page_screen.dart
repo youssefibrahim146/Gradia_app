@@ -4,7 +4,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/widgets/header_empty_recorded_or_material_page_widget.dart';
 
 class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
@@ -28,11 +28,7 @@ class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.noMaterialsFound,
-                  style: TextStyles.font20Medium.copyWith(
-                    color: ColorsManager.primary,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: 'Righteous',
-                  ),
+                  style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               16.margin,
@@ -43,28 +39,17 @@ class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.bePreparedandkeepaneyeoutforany,
-                  style: TextStyles.font18Medium.copyWith(
-                    color: ColorsManager.primary,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: 'Righteous',
-                  ),
+                  style: AppTextStyles.font18Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               Center(
                 child: Text(
                   AppStrings.newrecordingsormaterials,
-                  style: TextStyles.font20Medium.copyWith(
-                    color: ColorsManager.primary,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: 'Righteous',
-                  ),
+                  style: AppTextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               60.margin,
-              Align(
-                alignment: Alignment.bottomRight,
-                child: SvgPicture.asset(AssetManager.helpCenter),
-              ),
+              Align(alignment: Alignment.bottomRight, child: SvgPicture.asset(AssetManager.helpCenter)),
             ],
           ),
         ),

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 
 class PriceBoxWidget extends StatelessWidget {
   const PriceBoxWidget({super.key, required this.text, required this.title});
+
   final String text;
   final String title;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -15,11 +17,7 @@ class PriceBoxWidget extends StatelessWidget {
 
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [ColorsManager.primary, ColorsManager.secondary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: ColorsManager.primary, width: 1),
         ),
@@ -28,15 +26,11 @@ class PriceBoxWidget extends StatelessWidget {
           child: RichText(
             text: TextSpan(
               text: title,
-              style: TextStyles.font12Bold.copyWith(
-                color: ColorsManager.primary,
-              ),
+              style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary),
               children: [
                 TextSpan(
                   text: text,
-                  style: TextStyles.font12Bold.copyWith(
-                    color: ColorsManager.white,
-                  ),
+                  style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.white),
                 ),
               ],
             ),

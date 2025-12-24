@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
@@ -33,11 +33,11 @@ class AuthBackgroundWidget extends StatelessWidget {
                 child: RichText(
                   text: TextSpan(
                     text: "Developed By ",
-                    style: TextStyles.font12regular.copyWith(color: ColorsManager.primary),
+                    style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.primary),
                     children: [
                       TextSpan(
                         text: "Heda Firm",
-                        style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary),
+                        style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.primary),
                       ),
                     ],
                   ),

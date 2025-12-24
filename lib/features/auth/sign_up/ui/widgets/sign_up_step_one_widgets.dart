@@ -3,7 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/widgets/auth_password_field_widget.dart';
@@ -87,7 +88,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                         child: RichText(
                           text: TextSpan(
                             text: AppStrings.phoneNumber,
-                            style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                            style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
                             children: [
                               TextSpan(
                                 text: " *",
@@ -107,20 +108,11 @@ class SignUpStepOneWidgets extends StatelessWidget {
                             hintText: "+20",
                             textAlign: TextAlign.center,
                             keyboardType: TextInputType.phone,
+                            validator: AppValidators.phoneNumberCode,
                             initValue: cubit.phoneNumberCode.isEmpty ? null : cubit.phoneNumberCode,
                             onChanged: (value) {
                               cubit.phoneNumberCode = value ?? "";
                               if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
-                            },
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Country code is required";
-                              } else if (value.length > 4) {
-                                return "Country code must not exceed 4 characters";
-                              } else if (!RegExp(r'^\+\d{1,3}$').hasMatch(value)) {
-                                return "Enter a valid country code (e.g. +1, +20, +971)";
-                              }
-                              return null;
                             },
                           ),
                         ),
@@ -130,22 +122,11 @@ class SignUpStepOneWidgets extends StatelessWidget {
                           child: TextFormFieldWidget(
                             hintText: "123 456 7890",
                             keyboardType: TextInputType.phone,
+                            validator: AppValidators.phoneNumber,
                             initValue: cubit.phoneNumber.isEmpty ? null : cubit.phoneNumber,
                             onChanged: (value) {
                               cubit.phoneNumber = value ?? "";
                               if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
-                            },
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Phone number is required";
-                              } else if (!RegExp(r'^\d+$').hasMatch(value)) {
-                                return "Phone number must contain digits only";
-                              } else if (value.length < 6) {
-                                return "Phone number is too short";
-                              } else if (value.length > 12) {
-                                return "Phone number is too long";
-                              }
-                              return null;
                             },
                           ),
                         ),
@@ -162,7 +143,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                   child: RichText(
                     text: TextSpan(
                       text: AppStrings.gender,
-                      style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                      style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
                       children: [
                         TextSpan(
                           text: " *",

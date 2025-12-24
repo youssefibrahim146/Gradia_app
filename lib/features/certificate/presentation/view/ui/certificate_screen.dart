@@ -3,7 +3,7 @@ import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_course.dart';
 import 'package:gradia/core/widgets/header_gradia_app.dart';
 import 'package:gradia/features/certificate/presentation/view/widgets/course_card_widget.dart';
@@ -28,7 +28,7 @@ class CertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: AppTextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                 ),
               ),
 
@@ -72,7 +72,7 @@ class CertificateScreen extends StatelessWidget {
                       gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
                     ),
                     child: Center(
-                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: ColorsManager.white)),
+                      child: Text(AppStrings.viewCertificate, style: AppTextStyles.font18Bold.copyWith(color: ColorsManager.white)),
                     ),
                   ),
                 ),

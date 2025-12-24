@@ -6,7 +6,7 @@ import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/widgets/bottom_profile.dart';
 
 import 'package:gradia/core/widgets/profile_widget.dart';
@@ -45,20 +45,10 @@ class EditProfileScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(shape: BoxShape.circle),
-                          child: const CircleAvatar(
-                            radius: 45,
-                            backgroundImage: AssetImage(
-                              "assets/images/profile.jpg",
-                            ),
-                          ),
+                          child: const CircleAvatar(radius: 45, backgroundImage: AssetImage("assets/images/profile.jpg")),
                         ),
                         10.margin,
-                        Text(
-                          "rawan diaa",
-                          style: TextStyles.font18Bold.copyWith(
-                            color: ColorsManager.secondary,
-                          ),
-                        ),
+                        Text("rawan diaa", style: AppTextStyles.font18Bold.copyWith(color: ColorsManager.secondary)),
                         80.margin,
                         BottomProfile(
                           ontap: () {
@@ -72,42 +62,20 @@ class EditProfileScreen extends StatelessWidget {
                   ),
 
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 30,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorsManager.secondary,
-                          ColorsManager.primary,
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(110),
-                        topRight: Radius.circular(35),
-                        bottomLeft: Radius.circular(35),
-                        bottomRight: Radius.circular(35),
-                      ),
+                      gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary], begin: Alignment.topCenter, end: Alignment.bottomRight),
+                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(110), topRight: Radius.circular(35), bottomLeft: Radius.circular(35), bottomRight: Radius.circular(35)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         50.margin,
 
-                        ProfileWidgets(
-                          icon: AssetManager.faculty,
-                          text:
-                              "Faculty of Computers & Artificial Intelligence",
-                        ),
+                        ProfileWidgets(icon: AssetManager.faculty, text: "Faculty of Computers & Artificial Intelligence"),
                         10.margin,
 
-                        ProfileWidgets(
-                          icon: AssetManager.id,
-                          text: "Student ID: SA21QB4",
-                        ),
+                        ProfileWidgets(icon: AssetManager.id, text: "Student ID: SA21QB4"),
 
                         35.margin,
 
@@ -119,12 +87,7 @@ class EditProfileScreen extends StatelessWidget {
                               Image.asset(AssetManager.aou),
                               8.margin,
                               Expanded(
-                                child: Text(
-                                  "Arab Open University | الجامعة العربية المفتوحة (AOU)",
-                                  style: TextStyles.font14Bold.copyWith(
-                                    color: ColorsManager.white,
-                                  ),
-                                ),
+                                child: Text("Arab Open University | الجامعة العربية المفتوحة (AOU)", style: AppTextStyles.font14Bold.copyWith(color: ColorsManager.white)),
                               ),
                               SvgPicture.asset(AssetManager.arrowTop),
                             ],
@@ -150,21 +113,10 @@ class EditProfileScreen extends StatelessWidget {
 
                                         decoration: BoxDecoration(
                                           color: ColorsManager.secondary,
-                                          border: Border.all(
-                                            color: ColorsManager.secondary,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            60,
-                                          ),
+                                          border: Border.all(color: ColorsManager.secondary),
+                                          borderRadius: BorderRadius.circular(60),
                                         ),
-                                        child: Text(
-                                          "Computer science & information technology",
-                                          style: TextStyles.font18SemiBold
-                                              .copyWith(
-                                                color: ColorsManager.primary,
-                                                fontSize: 8,
-                                              ),
-                                        ),
+                                        child: Text("Computer science & information technology", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 8)),
                                       ),
                                     ],
                                   ),
@@ -194,27 +146,13 @@ class EditProfileScreen extends StatelessWidget {
 
                                         decoration: BoxDecoration(
                                           color: ColorsManager.secondary,
-                                          border: Border.all(
-                                            color: ColorsManager.secondary,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            60,
-                                          ),
+                                          border: Border.all(color: ColorsManager.secondary),
+                                          borderRadius: BorderRadius.circular(60),
                                         ),
 
                                         child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 20,
-                                            right: 20,
-                                          ),
-                                          child: Text(
-                                            "Level 4",
-                                            style: TextStyles.font18SemiBold
-                                                .copyWith(
-                                                  color: ColorsManager.primary,
-                                                  fontSize: 10,
-                                                ),
-                                          ),
+                                          padding: const EdgeInsets.only(left: 20, right: 20),
+                                          child: Text("Level 4", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
                                         ),
                                       ),
                                     ],
@@ -246,26 +184,13 @@ class EditProfileScreen extends StatelessWidget {
                                         width: 67,
                                         decoration: BoxDecoration(
                                           color: ColorsManager.secondary,
-                                          border: Border.all(
-                                            color: ColorsManager.secondary,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            60,
-                                          ),
+                                          border: Border.all(color: ColorsManager.secondary),
+                                          borderRadius: BorderRadius.circular(60),
                                         ),
 
                                         child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 20,
-                                          ),
-                                          child: Text(
-                                            "5",
-                                            style: TextStyles.font18SemiBold
-                                                .copyWith(
-                                                  color: ColorsManager.primary,
-                                                  fontSize: 10,
-                                                ),
-                                          ),
+                                          padding: const EdgeInsets.only(left: 20),
+                                          child: Text("5", style: AppTextStyles.font18SemiBold.copyWith(color: ColorsManager.primary, fontSize: 10)),
                                         ),
                                       ),
                                     ],

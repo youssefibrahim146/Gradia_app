@@ -4,9 +4,9 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/route_string.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_string.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/core/widgets/auth_background_widget.dart';
@@ -44,11 +44,11 @@ class LoginScreen extends StatelessWidget {
                       child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
                     ),
                     10.verticalGap,
-                    Text(AppStrings.welcometoGradia, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.welcometoGradia, style: AppTextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     4.verticalGap,
-                    Text(AppStrings.pleaseLogInUsingTheBelowForm, style: TextStyles.font12regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.pleaseLogInUsingTheBelowForm, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     16.verticalGap,
-                    Text(AppStrings.loginAsStudent, style: TextStyles.font15semiBold.copyWith(color: ColorsManager.primary)),
+                    Text(AppStrings.loginAsStudent, style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.primary)),
                     16.verticalGap,
                     AuthEmailFieldWidget(isTaped: cubit.isTaped, formKey: cubit.formKey, initValue: cubit.email, onChanged: (value) => cubit.email = value ?? ""),
                     16.verticalGap,
@@ -60,7 +60,7 @@ class LoginScreen extends StatelessWidget {
                         alignment: AlignmentGeometry.centerRight,
                         child: InkWell(
                           onTap: () => context.pushNamed(StringRoute.forgetPassword),
-                          child: Text(AppStrings.forgetYourPassword, style: TextStyles.font10regular.copyWith(color: ColorsManager.orange)),
+                          child: Text(AppStrings.forgetYourPassword, style: AppTextStyles.font10Regular.copyWith(color: ColorsManager.orange)),
                         ),
                       ),
                     ),

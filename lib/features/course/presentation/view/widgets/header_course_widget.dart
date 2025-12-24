@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/styles.dart';
+import 'package:gradia/core/utils/constants/app_text_styles.dart';
 import 'package:gradia/core/constants/app_string.dart';
 import 'package:gradia/core/constants/asset_manager.dart';
 
@@ -22,25 +22,14 @@ class HeaderCourseWidget extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.only(left: 16, right: 16, top: 1, bottom: 1),
               backgroundColor: ColorsManager.primary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () {},
             child: Row(
               children: [
-                Icon(
-                  Icons.arrow_back_ios_outlined,
-                  color: theme.textTheme.bodySmall?.color,
-                  size: 10,
-                ),
+                Icon(Icons.arrow_back_ios_outlined, color: theme.textTheme.bodySmall?.color, size: 10),
                 4.margin,
-                Text(
-                  AppStrings.back,
-                  style: TextStyles.font16Bold.copyWith(
-                    color: ColorsManager.black,
-                  ),
-                ),
+                Text(AppStrings.back, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
               ],
             ),
           ),
