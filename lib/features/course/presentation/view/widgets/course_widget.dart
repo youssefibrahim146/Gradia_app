@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
 
 class CourseWidget extends StatelessWidget {
   const CourseWidget({super.key});
@@ -14,13 +14,13 @@ class CourseWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppStrings.caseAddSpecificCourse, style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
-        12.margin,
+        Text(AppStrings.caseAddSpecificCourse, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+        12.verticalGap,
         Center(
           child: CustomButton(width: 340, title: AppStrings.addCourse, textColor: ColorsManager.secondary),
         ),
 
-        30.margin,
+        30.verticalGap,
 
         Center(
           child: Container(
@@ -30,12 +30,12 @@ class CourseWidget extends StatelessWidget {
             decoration: BoxDecoration(color: ColorsManager.primaryTransparent, borderRadius: BorderRadius.circular(2)),
           ),
         ),
-        30.margin,
+        30.verticalGap,
         Padding(
           padding: const EdgeInsets.only(left: 8),
           child: Text(
             AppStrings.previousCompletedCourses,
-            style: AppTextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
+            style: TextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
           ),
         ),
       ],

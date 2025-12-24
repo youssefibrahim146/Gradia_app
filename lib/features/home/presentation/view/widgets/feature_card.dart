@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 
 class FeatureCard extends StatelessWidget {
   const FeatureCard({Key? key, required this.icon, required this.label, this.addMargin = false, required this.ontap}) : super(key: key);
@@ -30,10 +30,10 @@ class FeatureCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(icon),
-                if (addMargin) 8.margin,
+                if (addMargin) 8.verticalGap,
                 Text(
                   label,
-                  style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.white, fontWeight: FontWeight.bold),
+                  style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.white, fontWeight: FontWeight.bold),
                 ),
               ],
             ),

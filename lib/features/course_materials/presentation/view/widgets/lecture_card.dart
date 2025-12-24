@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
 
 class LectureCard extends StatelessWidget {
   final String title;
@@ -34,45 +34,45 @@ class LectureCard extends StatelessWidget {
               ),
             ),
 
-            4.margin,
+            4.horizontalGap,
 
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  16.margin,
-                  Text(title, style: AppTextStyles.font10Bold.copyWith(color: ColorsManager.black)),
-                  2.margin,
+                  16.verticalGap,
+                  Text(title, style: TextStyles.font10Bold.copyWith(color: ColorsManager.black)),
+                  2.verticalGap,
 
-                  Text(duration, style: AppTextStyles.font10Regular.copyWith(color: ColorsManager.lightGray9, fontSize: 8)),
+                  Text(duration, style: TextStyles.font8Regular.copyWith(color: ColorsManager.lightGray9)),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Include", style: AppTextStyles.font10Bold.copyWith(color: ColorsManager.black, fontSize: 8)),
-                      Padding(padding: const EdgeInsets.only(top: 4, right: 4), child: SvgPicture.asset(AssetManager.lockOpen)),
+                      Text("Include", style: TextStyles.font8Bold.copyWith(color: ColorsManager.black)),
+                      Padding(padding: const EdgeInsets.only(top: 4, right: 4), child: SvgPicture.asset(AppAssets.lockOpen)),
                     ],
                   ),
 
-                  2.margin,
+                  2.verticalGap,
 
                   Row(
                     children: [
                       Row(
                         children: [
-                          SvgPicture.asset(AssetManager.docs),
-                          4.margin,
-                          Text("3 Doc.", style: AppTextStyles.font10Regular.copyWith(fontSize: 6, color: ColorsManager.lightGray10)),
+                          SvgPicture.asset(AppAssets.docs),
+                          4.horizontalGap,
+                          Text("3 Doc.", style: TextStyles.font6Regular.copyWith(color: ColorsManager.lightGray10)),
                         ],
                       ),
 
-                      2.margin,
+                      2.horizontalGap,
 
                       Row(
                         children: [
-                          SvgPicture.asset(AssetManager.linkk),
-                          4.margin,
-                          Text("5 external links", style: AppTextStyles.font10Regular.copyWith(fontSize: 6, color: ColorsManager.lightGray10)),
+                          SvgPicture.asset(AppAssets.linkk),
+                          4.horizontalGap,
+                          Text("5 external links", style: TextStyles.font6Regular.copyWith(color: ColorsManager.lightGray10)),
                         ],
                       ),
                     ],

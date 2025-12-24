@@ -1,0 +1,51 @@
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+import 'package:gradia/core/network/api_consumer.dart';
+import 'package:gradia/core/network/dio_consumer.dart';
+import 'package:gradia/features/auth/forget_password/data/repos/forget_password_repo.dart';
+import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
+import 'package:gradia/features/auth/login/data/repos/login_repo.dart';
+import 'package:gradia/features/auth/login/logic/login_cubit/login_cubit.dart';
+import 'package:gradia/features/auth/new_password/data/repo/new_password_repo.dart';
+import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
+import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
+import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
+import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
+import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
+import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
+import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
+
+class DependencyInjection {
+  static GetIt getIt = GetIt.instance;
+
+  static Future<void> init() async {
+    getIt.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: Dio()));
+
+    // repositories
+    getIt.registerLazySingleton(() => LoginRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
+
+    // cubits
+    getIt.registerFactory(() => LoginCubit(getIt()));
+    getIt.registerFactory(() => SignUpCubit(getIt()));
+    getIt.registerFactory(() => SignUpStepCubit());
+    getIt.registerFactory(() => SignUpGenderCubit());
+    getIt.registerFactory(() => SignUpSelectFileCubit());
+    getIt.registerFactory(() => ForgetPasswordCubit(getIt()));
+    getIt.registerFactory(() => SignUpSpecializationCubit());
+    getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt()));
+    getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt(), email: params[0]));
+    getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
+      (verificationCodeRequest, _) => NewPasswordCubit(getIt(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
+    );
+  }
+}

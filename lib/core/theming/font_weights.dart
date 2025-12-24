@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-class AppFontWeight {
+class FontWeights {
+  FontWeights._();
+
   static const FontWeight bold = FontWeight.w700;
   static const FontWeight thin = FontWeight.w100;
   static const FontWeight light = FontWeight.w300;

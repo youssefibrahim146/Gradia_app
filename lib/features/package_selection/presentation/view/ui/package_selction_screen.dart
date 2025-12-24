@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
-import 'package:gradia/core/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/package_selection/presentation/view/widgets/package_selction_widget.dart';
-
 import 'package:gradia/features/package_selection/presentation/view/widgets/section_card_widget.dart';
 import 'package:gradia/features/package_selection/presentation/view/widgets/select_all_widget.dart';
 import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
@@ -35,15 +32,15 @@ class PackageSelctionScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  16.margin,
+                  16.verticalGap,
                   HeaderGradiaApp(),
-                  16.margin,
+                  16.verticalGap,
 
                   Center(
-                    child: Text("M269 Payment Details", style: AppTextStyles.font18Bold.copyWith(fontSize: 20, color: ColorsManager.secondary)),
+                    child: Text("M269 Payment Details", style: TextStyles.font20Bold.copyWith(color: ColorsManager.secondary)),
                   ),
 
-                  16.margin,
+                  16.verticalGap,
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     decoration: BoxDecoration(
@@ -53,20 +50,20 @@ class PackageSelctionScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         PackageSelctionWidget(),
-                        20.margin,
+                        20.verticalGap,
 
                         SelectAllWidget(),
-                        15.margin,
+                        15.verticalGap,
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Checkbox(value: state.selectAll, activeColor: ColorsManager.primary, onChanged: (v) => cubit.toggleSelectAll(v!)),
-                            Text("Select all", style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.black, fontSize: 13)),
+                            Text("Select all", style: TextStyles.font12Medium.copyWith(color: ColorsManager.black)),
                           ],
                         ),
 
-                        10.margin,
+                        10.verticalGap,
 
                         SectionCardWidget(title: AppStrings.section1, isSelected: state.sections[0], onTap: () => cubit.toggleSection(0)),
 
@@ -77,7 +74,7 @@ class PackageSelctionScreen extends StatelessWidget {
                     ),
                   ),
 
-                  40.margin,
+                  40.verticalGap,
 
                   Container(
                     width: double.infinity,
@@ -93,30 +90,30 @@ class PackageSelctionScreen extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(AppStrings.checkout, style: AppTextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.white)),
-                          4.margin,
-                          SvgPicture.asset(AssetManager.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
-                          4.margin,
-                          SvgPicture.asset(AssetManager.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
-                          4.margin,
-                          SvgPicture.asset(AssetManager.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
-                          4.margin,
-                          SvgPicture.asset(AssetManager.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
-                          4.margin,
-                          SvgPicture.asset(AssetManager.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
-                          2.margin,
+                          Text(AppStrings.checkout, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.white)),
+                          4.horizontalGap,
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          4.horizontalGap,
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          4.horizontalGap,
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          4.horizontalGap,
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          4.horizontalGap,
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          2.horizontalGap,
 
-                          Text('${state.total} ', style: AppTextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.black)),
-                          Text(AppStrings.kWD, style: AppTextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray14 : ColorsManager.white)),
+                          Text('${state.total} ', style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.black)),
+                          Text(AppStrings.kWD, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray14 : ColorsManager.white)),
                         ],
                       ),
                     ),
                   ),
 
-                  15.margin,
+                  15.verticalGap,
                   BottomCourse(),
 
-                  40.margin,
+                  40.verticalGap,
                 ],
               ),
             );

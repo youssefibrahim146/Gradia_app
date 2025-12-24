@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 
 class PriceBoxWidget extends StatelessWidget {
   const PriceBoxWidget({super.key, required this.text, required this.title});
@@ -26,11 +26,11 @@ class PriceBoxWidget extends StatelessWidget {
           child: RichText(
             text: TextSpan(
               text: title,
-              style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.primary),
+              style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary),
               children: [
                 TextSpan(
                   text: text,
-                  style: AppTextStyles.font12Bold.copyWith(color: ColorsManager.white),
+                  style: TextStyles.font12Bold.copyWith(color: ColorsManager.white),
                 ),
               ],
             ),

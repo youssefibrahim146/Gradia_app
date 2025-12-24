@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
-import 'package:gradia/core/widgets/text_form_field_with_title_widget.dart';
+import 'package:gradia/core/shared/widgets/text_form_field_with_title_widget.dart';
 
 class SignUpStepTwoFieldWidget extends StatelessWidget {
   final String hint;

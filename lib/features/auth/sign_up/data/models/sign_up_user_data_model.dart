@@ -1,4 +1,4 @@
-import "package:gradia/core/widgets/localized_text.dart";
+import "package:gradia/core/shared/models/localized_text_model.dart";
 
 class SignUpUserDataModel {
   final String id;
@@ -16,9 +16,9 @@ class SignUpUserDataModel {
   final String updatedAt;
   final String university;
   final String profilePic;
-  final LocalizedText lastname;
-  final LocalizedText username;
-  final LocalizedText firstname;
+  final LocalizedTextModel lastname;
+  final LocalizedTextModel username;
+  final LocalizedTextModel firstname;
   final List<String> specializations;
 
   SignUpUserDataModel({
@@ -60,9 +60,9 @@ class SignUpUserDataModel {
       university: json["university"],
       profilePic: json["profilePic"],
       isConfirmed: json["isConfirmed"],
-      lastname: LocalizedText.fromJson(json["lastname"]),
-      username: LocalizedText.fromJson(json["username"]),
-      firstname: LocalizedText.fromJson(json["firstname"]),
+      lastname: LocalizedTextModel.fromJson(json["lastname"]),
+      username: LocalizedTextModel.fromJson(json["username"]),
+      firstname: LocalizedTextModel.fromJson(json["firstname"]),
       specializations: List<String>.from(json["Specializations"]),
     );
   }

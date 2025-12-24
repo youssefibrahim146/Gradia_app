@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/widgets/bottom_course.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/features/course/presentation/view/widgets/completed_course_card.dart';
 import 'package:gradia/features/course/presentation/view/widgets/course_card.dart';
 import 'package:gradia/features/course/presentation/view/widgets/course_widget.dart';
@@ -26,31 +26,31 @@ class CourseScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              16.margin,
+              16.verticalGap,
               const HeaderCourseWidget(),
 
               Padding(
                 padding: const EdgeInsets.only(left: 4),
                 child: Text(
                   AppStrings.courses,
-                  style: AppTextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
+                  style: TextStyles.font14SemiBold.copyWith(color: theme.textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
                 ),
               ),
-              6.margin,
+              6.verticalGap,
 
               Column(
                 children: [
                   CourseCard(title: 'M269', subtitle: 'Data Structure', imagePath: sampleImagePath, showBadge: false),
-                  12.margin,
+                  12.verticalGap,
                   CourseCard(title: 'TT284', subtitle: 'Web Technologies', imagePath: sampleImagePath, showBadge: false),
-                  12.margin,
+                  12.verticalGap,
                   CourseCard(title: 'TM240', subtitle: 'Computer Graphical', imagePath: sampleImagePath, showBadge: false),
                 ],
               ),
 
-              10.margin,
+              10.verticalGap,
               const CourseWidget(),
-              14.margin,
+              14.verticalGap,
 
               Container(
                 decoration: BoxDecoration(color: ColorsManager.lightGray6, borderRadius: BorderRadius.circular(19)),
@@ -58,16 +58,16 @@ class CourseScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     CompletedCourseCard(title: 'M269', subtitle: 'Data Structure', scoreLeft: 4, scoreRight: 4, imagePath: sampleImagePath),
-                    12.margin,
+                    12.verticalGap,
                     CompletedCourseCard(title: 'M269', subtitle: 'Data Structure', scoreLeft: 7, scoreRight: 7, imagePath: sampleImagePath),
-                    10.margin,
-                    Text(AppStrings.loadMore, style: AppTextStyles.font12Medium.copyWith(color: ColorsManager.primary)),
+                    10.verticalGap,
+                    Text(AppStrings.loadMore, style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary)),
                   ],
                 ),
               ),
-              16.margin,
+              16.verticalGap,
               const BottomCourse(),
-              16.margin,
+              16.verticalGap,
             ],
           ),
         ),

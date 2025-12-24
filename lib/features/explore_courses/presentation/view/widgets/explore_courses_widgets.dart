@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/Router/route_string.dart';
-
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 
 class ExploreCoursesWidgets extends StatelessWidget {
@@ -18,7 +18,7 @@ class ExploreCoursesWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(StringRoute.exploreCoursesDetails, arguments: course);
+        context.toNamed(Routes.exploreCoursesDetails, args: course);
       },
       child: Column(
         children: [
@@ -43,52 +43,35 @@ class ExploreCoursesWidgets extends StatelessWidget {
                     child: Text(
                       "${course.code}\nImage",
                       textAlign: TextAlign.center,
-                      style: TextStyles.font15semiBold.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: ColorsManager.black,
-                      ),
+                      style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
                     ),
                   ),
 
-                  8.margin,
+                  8.verticalGap,
 
-                  Text(
-                    AppStrings.courseCode,
-                    style: TextStyles.font5Medium.copyWith(
-                      color: ColorsManager.primary,
-                    ),
-                  ),
-                  2.margin,
+                  Text(AppStrings.courseCode, style: TextStyles.font6Medium.copyWith(color: ColorsManager.primary)),
+                  2.verticalGap,
 
                   Text(
                     course.code,
-                    style: TextStyles.font12.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: ColorsManager.secondary,
-                    ),
+                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                   ),
-                  2.margin,
+                  2.verticalGap,
 
                   Text(
                     course.name.en,
-                    style: TextStyles.font12.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: ColorsManager.secondary,
-                    ),
+                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                   ),
 
-                  15.margin,
+                  15.verticalGap,
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      SvgPicture.asset(AssetManager.add),
+                      SvgPicture.asset(AppAssets.add),
                       Text(
                         "${course.finalPrice} KWD",
-                        style: TextStyles.font20SemiBold.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: ColorsManager.secondary,
-                        ),
+                        style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
                       ),
                     ],
                   ),

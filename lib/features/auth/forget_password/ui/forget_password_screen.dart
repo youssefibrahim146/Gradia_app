@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/Router/route_string.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
-import 'package:gradia/core/widgets/auth_background_widget.dart';
-import 'package:gradia/core/widgets/auth_bottom_hint.dart';
-import 'package:gradia/core/widgets/auth_email_field_widget.dart';
-import 'package:gradia/core/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
+import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
+import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
@@ -35,7 +35,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
             listener: (context, state) => state.whenOrNull(
               failure: (message) => message.showToast,
-              success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.newPassword]),
+              success: (_) => context.replaceWithNamed(Routes.verification, args: [cubit.email, Routes.newPassword]),
             ),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
@@ -48,9 +48,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
                     ),
                     10.verticalGap,
-                    Text(AppStrings.forgetPassword, style: AppTextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.forgetPassword, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     4.verticalGap,
-                    Text(AppStrings.pleasefollownextstepsforPasswordReset, style: AppTextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                    Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     16.verticalGap,
                     AuthEmailFieldWidget(isTaped: cubit.isTaped, formKey: cubit.formKey, initValue: cubit.email, onChanged: (value) => cubit.email = value ?? ""),
                     12.verticalGap,
@@ -71,7 +71,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       },
                     ),
                     16.verticalGap,
-                    AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.pop()),
+                    AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.back()),
                   ],
                 ),
               ),

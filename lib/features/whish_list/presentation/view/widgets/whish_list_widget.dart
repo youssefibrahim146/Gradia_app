@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 
 class WhishListWidget extends StatelessWidget {
   const WhishListWidget({Key? key, required this.code, required this.image, required this.title, required this.courseCode, required this.progress}) : super(key: key);
@@ -40,33 +40,33 @@ class WhishListWidget extends StatelessWidget {
                   child: Text(
                     image,
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
+                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
                   ),
                 ),
               ),
 
-              12.margin,
+              12.verticalGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: AppTextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                     ),
-                    4.margin,
+                    4.verticalGap,
                     Text(
                       title,
-                      style: AppTextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
+                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
                     ),
-                    8.margin,
+                    8.verticalGap,
                     Row(
                       children: [
-                        SvgPicture.asset(AssetManager.idbadge4),
-                        4.margin,
+                        SvgPicture.asset(AppAssets.idbadge4),
+                        4.horizontalGap,
                         Text(
                           courseCode,
-                          style: AppTextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
                         ),
                       ],
                     ),
@@ -78,16 +78,16 @@ class WhishListWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SvgPicture.asset(AssetManager.delete),
-                  40.margin,
+                  SvgPicture.asset(AppAssets.delete),
+                  40.verticalGap,
                   RichText(
                     text: TextSpan(
                       text: '100 ',
-                      style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.black),
+                      style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black),
                       children: [
                         TextSpan(
                           text: 'KWD',
-                          style: AppTextStyles.font14SemiBold.copyWith(color: ColorsManager.primary),
+                          style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.primary),
                         ),
                       ],
                     ),

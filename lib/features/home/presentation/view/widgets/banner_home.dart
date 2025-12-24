@@ -1,20 +1,15 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
 
 class BannerHome extends StatelessWidget {
   BannerHome({super.key});
 
-  final List<String> bannerImages = [
-    AssetManager.banner,
-    AssetManager.banner,
-    AssetManager.banner,
-    AssetManager.banner,
-  ];
+  final List<String> bannerImages = [AppAssets.banner, AppAssets.banner, AppAssets.banner, AppAssets.banner];
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +25,7 @@ class BannerHome extends StatelessWidget {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(22),
-                      image: DecorationImage(
-                        image: AssetImage(img),
-                        fit: BoxFit.cover,
-                      ),
+                      image: DecorationImage(image: AssetImage(img), fit: BoxFit.cover),
                     ),
                   ),
                 )
@@ -52,7 +44,7 @@ class BannerHome extends StatelessWidget {
           ),
         ),
 
-        8.margin,
+        8.verticalGap,
 
         BlocBuilder<BannerCubit, int>(
           builder: (context, currentIndex) {
@@ -65,12 +57,7 @@ class BannerHome extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   width: currentIndex == index ? 16 : 8,
                   height: 8,
-                  decoration: BoxDecoration(
-                    color: currentIndex == index
-                        ? ColorsManager.primary
-                        : ColorsManager.secondary,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  decoration: BoxDecoration(color: currentIndex == index ? ColorsManager.primary : ColorsManager.secondary, borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             );
@@ -80,10 +67,7 @@ class BannerHome extends StatelessWidget {
           margin: const EdgeInsets.only(top: 12),
           width: 235,
           height: 3,
-          decoration: BoxDecoration(
-            color: ColorsManager.primaryTransparent,
-            borderRadius: BorderRadius.circular(2),
-          ),
+          decoration: BoxDecoration(color: ColorsManager.primaryTransparent, borderRadius: BorderRadius.circular(2)),
         ),
       ],
     );

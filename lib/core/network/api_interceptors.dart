@@ -7,8 +7,7 @@ class ApiInterceptor extends Interceptor {
     String token = HiveHelper.token?.accessToken ?? "";
 
     if (token.isNotEmpty) {
-      //   options.headers['Authorization'] = 'Bearer $token';
-      options.headers['token'] = 'Bearer $token';
+      options.headers["token"] = "Bearer $token";
     }
 
     super.onRequest(options, handler);

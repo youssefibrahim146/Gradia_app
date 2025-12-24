@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 
 class MaterialItemWidget extends StatelessWidget {
   const MaterialItemWidget({Key? key, required this.icon, required this.title}) : super(key: key);
@@ -20,9 +20,9 @@ class MaterialItemWidget extends StatelessWidget {
           child: Row(
             children: [
               SvgPicture.asset(icon),
-              15.margin,
+              15.horizontalGap,
               Expanded(
-                child: Text(title, style: AppTextStyles.font12Regular.copyWith(color: ColorsManager.black)),
+                child: Text(title, style: TextStyles.font12Regular.copyWith(color: ColorsManager.black)),
               ),
             ],
           ),

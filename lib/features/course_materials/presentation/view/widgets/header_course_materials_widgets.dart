@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/helpers/extensions.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/utils/constants/app_text_styles.dart';
-import 'package:gradia/core/constants/app_string.dart';
-import 'package:gradia/core/constants/asset_manager.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 
 class HeaderCourseMaterialsWidgets extends StatelessWidget {
   const HeaderCourseMaterialsWidgets({super.key});
@@ -14,7 +14,7 @@ class HeaderCourseMaterialsWidgets extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Image.asset(AssetManager.splash, height: 80, width: 110),
+        Image.asset(AppAssets.splash, height: 80, width: 110),
         SizedBox(
           height: 33,
           //  width: 83,
@@ -28,8 +28,8 @@ class HeaderCourseMaterialsWidgets extends StatelessWidget {
             child: Row(
               children: [
                 Icon(Icons.arrow_back_ios_outlined, color: theme.textTheme.bodySmall?.color, size: 10),
-                4.margin,
-                Text(AppStrings.back, style: AppTextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+                4.horizontalGap,
+                Text(AppStrings.back, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
               ],
             ),
           ),
