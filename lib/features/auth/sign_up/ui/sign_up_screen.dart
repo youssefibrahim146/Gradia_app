@@ -7,6 +7,7 @@ import 'package:gradia/core/helpers/extensions.dart';
 import 'package:gradia/core/theming/styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
+import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/core/widgets/auth_background_widget.dart';
 import 'package:gradia/core/widgets/auth_bottom_hint.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
@@ -26,7 +27,10 @@ class SignUpScreen extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       backgroundColor: context.theme.scaffoldBackgroundColor,
       body: BlocListener<SignUpCubit, SignUpState>(
-        listener: (context, state) => state.whenOrNull(success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.login])),
+        listener: (context, state) => state.whenOrNull(
+          failure: (message) => message.showToast,
+          success: (_) => context.pushReplacementNamed(StringRoute.verification, arguments: [cubit.email, StringRoute.login]),
+        ),
         child: PopScope(
           canPop: false,
           onPopInvokedWithResult: (_, __) => stepCubit.checkForPop(context),

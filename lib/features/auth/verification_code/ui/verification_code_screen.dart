@@ -7,6 +7,7 @@ import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
+import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/core/widgets/auth_background_widget.dart';
 import 'package:gradia/core/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/widgets/custom_button.dart';
@@ -29,6 +30,7 @@ class VerificationCodeScreen extends StatelessWidget {
           AuthBackgroundWidget(),
           BlocListener<VerificationCodeCubit, VerificationCodeState>(
             listener: (context, state) => state.whenOrNull(
+              failure: (message) => message.showToast,
               success: (_) => context.pushReplacementNamed(
                 nextScreen,
                 arguments: VerificationCodeRequestModel(otp: cubit.otp, email: cubit.email),
