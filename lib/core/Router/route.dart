@@ -26,6 +26,7 @@ import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/cours
 import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
+import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
@@ -51,33 +52,50 @@ class AppRoutes {
     switch (settings.name) {
       case StringRoute.splash:
         return BaseRoute(
-          page: BlocProvider(create: (context) => SplashCubit(), child: SplashScreen()),
+          page: BlocProvider(
+            create: (context) => SplashCubit(),
+            child: SplashScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.onBoarding:
         return PageRouteBuilder(
           settings: settings,
-          pageBuilder: (_, __, ___) => BlocProvider(create: (context) => OnboardingCubit(), child: OnboardingScreen()),
+          pageBuilder: (_, __, ___) => BlocProvider(
+            create: (context) => OnboardingCubit(),
+            child: OnboardingScreen(),
+          ),
           transitionsBuilder: (_, animation, ___, child) {
-            CurvedAnimation curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+            CurvedAnimation curved = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeInOut,
+            );
             return FadeTransition(opacity: curved, child: child);
           },
           transitionDuration: 2000.milSec,
         );
       case StringRoute.login:
         return BaseRoute(
-          page: BlocProvider(create: (context) => sl<LoginCubit>(), child: LoginScreen()),
+          page: BlocProvider(
+            create: (context) => sl<LoginCubit>(),
+            child: LoginScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.forgetPassword:
         return BaseRoute(
-          page: BlocProvider(create: (context) => sl<ForgetPasswordCubit>(), child: ForgetPasswordScreen()),
+          page: BlocProvider(
+            create: (context) => sl<ForgetPasswordCubit>(),
+            child: ForgetPasswordScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.newPassword:
         return BaseRoute(
           page: BlocProvider(
-            create: (context) => sl<NewPasswordCubit>(param1: settings.arguments as VerificationCodeRequestModel),
+            create: (context) => sl<NewPasswordCubit>(
+              param1: settings.arguments as VerificationCodeRequestModel,
+            ),
             child: NewPasswordScreen(),
           ),
           transitionType: RouteTransitionType.fade,
@@ -85,8 +103,12 @@ class AppRoutes {
       case StringRoute.verification:
         return BaseRoute(
           page: BlocProvider(
-            create: (context) => sl<VerificationCodeCubit>(param1: settings.arguments as List<String>),
-            child: VerificationCodeScreen(nextScreen: (settings.arguments as List<String>)[1]),
+            create: (context) => sl<VerificationCodeCubit>(
+              param1: settings.arguments as List<String>,
+            ),
+            child: VerificationCodeScreen(
+              nextScreen: (settings.arguments as List<String>)[1],
+            ),
           ),
           transitionType: RouteTransitionType.fade,
         );
@@ -98,7 +120,9 @@ class AppRoutes {
               BlocProvider(create: (context) => sl<SignUpStepCubit>()),
               BlocProvider(create: (context) => sl<SignUpGenderCubit>()),
               BlocProvider(create: (context) => sl<SignUpSelectFileCubit>()),
-              BlocProvider(create: (context) => sl<SignUpSpecializationCubit>()),
+              BlocProvider(
+                create: (context) => sl<SignUpSpecializationCubit>(),
+              ),
             ],
             child: SignUpScreen(),
           ),
@@ -107,31 +131,67 @@ class AppRoutes {
 
       case StringRoute.home:
         return BaseRoute(
-          page: BlocProvider(create: (context) => BannerCubit(), child: const HomeScreen()),
+          page: BlocProvider(
+            create: (context) => BannerCubit(),
+            child: const HomeScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.errorShowCoursesScreen:
-        return BaseRoute(page: const ErrorShowCoursesScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: const ErrorShowCoursesScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.course:
-        return BaseRoute(page: const CourseScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: const CourseScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.emptyRecordedOrMaterialPageScreen:
-        return BaseRoute(page: const EmptyRecordedOrMaterialPageScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: const EmptyRecordedOrMaterialPageScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.assignment:
-        return BaseRoute(page: const AssignmentScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: const AssignmentScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.courseMaterials:
-        return BaseRoute(page: CourseMaterialsScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: CourseMaterialsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.settings:
-        return BaseRoute(page: SettingsScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: SettingsScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.profile:
-        return BaseRoute(page: ProfileScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: ProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.profileEdit:
-        return BaseRoute(page: EditProfileScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: EditProfileScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.courseRecordedVideoScreen:
-        return BaseRoute(page: CourseRecordedVedioScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: CourseRecordedVedioScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.certificate:
-        return BaseRoute(page: CertificateScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: CertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.viewCertificate:
-        return BaseRoute(page: ViewCertificateScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: ViewCertificateScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.exploreCourses:
         return BaseRoute(
           page: BlocProvider(
@@ -143,13 +203,27 @@ class AppRoutes {
           transitionType: RouteTransitionType.fade,
         );
       case StringRoute.exploreCoursesDetails:
-        return BaseRoute(page: ExploreCoursesDetailsScreen(), transitionType: RouteTransitionType.fade);
+        final course = settings.arguments as CourseModel;
+
+        return BaseRoute(
+          page: ExploreCoursesDetailsScreen(course: course),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.about:
-        return BaseRoute(page: AboutGradiaScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: AboutGradiaScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.wishList:
-        return BaseRoute(page: WhishListScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: WhishListScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       case StringRoute.paymentMethod:
-        return BaseRoute(page: PaymentMethodScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: PaymentMethodScreen(),
+          transitionType: RouteTransitionType.fade,
+        );
       //   return BaseRoute(
       //     page: CourseVedioScreen(),
       //     transitionType: RouteTransitionType.fade,
@@ -157,7 +231,10 @@ class AppRoutes {
 
       case StringRoute.packageSelection:
         return BaseRoute(
-          page: BlocProvider(create: (context) => PackegeSelectionCubit(), child: PackageSelctionScreen()),
+          page: BlocProvider(
+            create: (context) => PackegeSelectionCubit(),
+            child: PackageSelctionScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       // case StringRoute.signUpProfile:
