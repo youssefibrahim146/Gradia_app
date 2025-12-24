@@ -22,7 +22,7 @@ class HiveHelper {
   static UserTokenModel? get token => _userDataBox.get(_token);
 
   // Write
-  static Future<void> addToken(UserTokenModel model) async => await _userDataBox.put(_token, model);
+  static Future<void> saveToken(UserTokenModel model) async => await _userDataBox.put(_token, model);
 
   // Delete
   static Future<void> clearToken() async => await _userDataBox.delete(_token);

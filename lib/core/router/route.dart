@@ -30,8 +30,8 @@ import 'package:gradia/features/explore_courses/data/model/explore_courses_model
 import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
-import 'package:gradia/features/home/presentation/view/ui/home_screen.dart';
-import 'package:gradia/features/home/presentation/view_model/banner_state.dart';
+import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
+import 'package:gradia/features/home/ui/home_screen.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
 import 'package:gradia/features/onboarding/ui/onboarding_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
@@ -39,7 +39,7 @@ import 'package:gradia/features/package_selection/presentation/view_model/cubit/
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
-import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
+import 'package:gradia/features/splash/logic/refresh_token_cubit/refresh_token_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
 import 'package:gradia/features/whish_list/presentation/view/ui/whish_list_screen.dart';
@@ -52,13 +52,13 @@ class AppRoutes {
     switch (settings.name) {
       case Routes.splash:
         return BaseRoute(
-          page: BlocProvider(create: (context) => SplashCubit(), child: SplashScreen()),
+          page: BlocProvider(create: (context) => DependencyInjection.getIt<RefreshTokenCubit>(), child: SplashScreen()),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.onBoarding:
         return PageRouteBuilder(
           settings: settings,
-          pageBuilder: (_, __, ___) => BlocProvider(create: (context) => OnboardingCubit(), child: OnboardingScreen()),
+          pageBuilder: (_, __, ___) => BlocProvider(create: (context) => DependencyInjection.getIt<OnboardingCubit>(), child: OnboardingScreen()),
           transitionsBuilder: (_, animation, ___, child) {
             CurvedAnimation curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
             return FadeTransition(opacity: curved, child: child);
@@ -108,7 +108,7 @@ class AppRoutes {
 
       case Routes.home:
         return BaseRoute(
-          page: BlocProvider(create: (context) => BannerCubit(), child: const HomeScreen()),
+          page: BlocProvider(create: (context) => DependencyInjection.getIt<BannersCubit>(), child: const HomeScreen()),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.errorShowCoursesScreen:

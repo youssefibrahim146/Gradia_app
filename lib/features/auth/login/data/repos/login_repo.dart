@@ -16,7 +16,7 @@ class LoginRepo {
     try {
       final response = await _api.put(EndPoint.login, data: request.toJson());
       UserTokenModel userToken = UserTokenModel.fromJson(response);
-      HiveHelper.addToken(userToken);
+      HiveHelper.saveToken(userToken);
       LoginResponseModel loginResponse = LoginResponseModel.fromJson(response);
       return ApiResult.success(loginResponse);
     } on ServerException catch (e, s) {
