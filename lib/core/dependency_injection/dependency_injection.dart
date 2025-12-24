@@ -56,7 +56,8 @@ class DependencyInjection {
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
     getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: params[0]));
-    getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>((verificationCodeRequest, _) => NewPasswordCubit(getIt<NewPasswordRepo>(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
-
+    getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
+      (verificationCodeRequest, _) => NewPasswordCubit(getIt<NewPasswordRepo>(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
+    );
   }
 }
