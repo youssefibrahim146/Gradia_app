@@ -57,7 +57,7 @@ class HomeScreen extends StatelessWidget {
 
                   FeatureCard(
                     ontap: () {
-                      context.pushNamed(StringRoute.course);
+                      context.pushNamed(StringRoute.errorShowCoursesScreen);
                     },
                     icon: AssetManager.onlineLearning,
                     label: AppStrings.myCourses,
@@ -65,13 +65,17 @@ class HomeScreen extends StatelessWidget {
                   ),
                   10.margin,
                   FeatureCard(
-                    ontap: () { context.pushNamed(StringRoute.exploreCourses);},
+                    ontap: () {
+                      context.pushNamed(StringRoute.exploreCourses);
+                    },
                     icon: AssetManager.book,
                     label: AppStrings.exploreCourses,
                   ),
                   10.margin,
                   FeatureCard(
-                    ontap: () { context.pushNamed(StringRoute.certificate);},
+                    ontap: () {
+                      context.pushNamed(StringRoute.certificate);
+                    },
                     icon: AssetManager.certificate,
                     label: AppStrings.certificates,
                   ),
