@@ -12,8 +12,7 @@ part of 'splash_cubit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$SplashState {
@@ -21,42 +20,47 @@ mixin _$SplashState {
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
     required TResult Function() navigate,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
     TResult? Function()? navigate,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
     TResult Function()? navigate,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(loading value) loading,
     required TResult Function(navigate value) navigate,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(loading value)? loading,
     TResult? Function(navigate value)? navigate,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(loading value)? loading,
     TResult Function(navigate value)? navigate,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $SplashStateCopyWith<$Res> {
   factory $SplashStateCopyWith(
-    SplashState value,
-    $Res Function(SplashState) then,
-  ) = _$SplashStateCopyWithImpl<$Res, SplashState>;
+          SplashState value, $Res Function(SplashState) then) =
+      _$SplashStateCopyWithImpl<$Res, SplashState>;
 }
 
 /// @nodoc
@@ -68,17 +72,13 @@ class _$SplashStateCopyWithImpl<$Res, $Val extends SplashState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of SplashState
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 abstract class _$$loadingImplCopyWith<$Res> {
   factory _$$loadingImplCopyWith(
-    _$loadingImpl value,
-    $Res Function(_$loadingImpl) then,
-  ) = __$$loadingImplCopyWithImpl<$Res>;
+          _$loadingImpl value, $Res Function(_$loadingImpl) then) =
+      __$$loadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -86,12 +86,8 @@ class __$$loadingImplCopyWithImpl<$Res>
     extends _$SplashStateCopyWithImpl<$Res, _$loadingImpl>
     implements _$$loadingImplCopyWith<$Res> {
   __$$loadingImplCopyWithImpl(
-    _$loadingImpl _value,
-    $Res Function(_$loadingImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of SplashState
-  /// with the given fields replaced by the non-null parameter values.
+      _$loadingImpl _value, $Res Function(_$loadingImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -183,9 +179,8 @@ abstract class loading implements SplashState {
 /// @nodoc
 abstract class _$$navigateImplCopyWith<$Res> {
   factory _$$navigateImplCopyWith(
-    _$navigateImpl value,
-    $Res Function(_$navigateImpl) then,
-  ) = __$$navigateImplCopyWithImpl<$Res>;
+          _$navigateImpl value, $Res Function(_$navigateImpl) then) =
+      __$$navigateImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -193,12 +188,8 @@ class __$$navigateImplCopyWithImpl<$Res>
     extends _$SplashStateCopyWithImpl<$Res, _$navigateImpl>
     implements _$$navigateImplCopyWith<$Res> {
   __$$navigateImplCopyWithImpl(
-    _$navigateImpl _value,
-    $Res Function(_$navigateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of SplashState
-  /// with the given fields replaced by the non-null parameter values.
+      _$navigateImpl _value, $Res Function(_$navigateImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc

@@ -12,8 +12,7 @@ part of 'api_result.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ApiResult<T> {
@@ -21,42 +20,47 @@ mixin _$ApiResult<T> {
   TResult when<TResult extends Object?>({
     required TResult Function(T data) success,
     required TResult Function(String message) failure,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(T data)? success,
     TResult? Function(String message)? failure,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(T data)? success,
     TResult Function(String message)? failure,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(success<T> value) success,
     required TResult Function(failure<T> value) failure,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(success<T> value)? success,
     TResult? Function(failure<T> value)? failure,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(success<T> value)? success,
     TResult Function(failure<T> value)? failure,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ApiResultCopyWith<T, $Res> {
   factory $ApiResultCopyWith(
-    ApiResult<T> value,
-    $Res Function(ApiResult<T>) then,
-  ) = _$ApiResultCopyWithImpl<T, $Res, ApiResult<T>>;
+          ApiResult<T> value, $Res Function(ApiResult<T>) then) =
+      _$ApiResultCopyWithImpl<T, $Res, ApiResult<T>>;
 }
 
 /// @nodoc
@@ -68,17 +72,13 @@ class _$ApiResultCopyWithImpl<T, $Res, $Val extends ApiResult<T>>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 abstract class _$$successImplCopyWith<T, $Res> {
   factory _$$successImplCopyWith(
-    _$successImpl<T> value,
-    $Res Function(_$successImpl<T>) then,
-  ) = __$$successImplCopyWithImpl<T, $Res>;
+          _$successImpl<T> value, $Res Function(_$successImpl<T>) then) =
+      __$$successImplCopyWithImpl<T, $Res>;
   @useResult
   $Res call({T data});
 }
@@ -88,23 +88,20 @@ class __$$successImplCopyWithImpl<T, $Res>
     extends _$ApiResultCopyWithImpl<T, $Res, _$successImpl<T>>
     implements _$$successImplCopyWith<T, $Res> {
   __$$successImplCopyWithImpl(
-    _$successImpl<T> _value,
-    $Res Function(_$successImpl<T>) _then,
-  ) : super(_value, _then);
+      _$successImpl<T> _value, $Res Function(_$successImpl<T>) _then)
+      : super(_value, _then);
 
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? data = freezed}) {
-    return _then(
-      _$successImpl<T>(
-        freezed == data
-            ? _value.data
-            : data // ignore: cast_nullable_to_non_nullable
-                  as T,
-      ),
-    );
+  $Res call({
+    Object? data = freezed,
+  }) {
+    return _then(_$successImpl<T>(
+      freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as T,
+    ));
   }
 }
 
@@ -133,9 +130,7 @@ class _$successImpl<T> implements success<T> {
   int get hashCode =>
       Object.hash(runtimeType, const DeepCollectionEquality().hash(data));
 
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$successImplCopyWith<T, _$successImpl<T>> get copyWith =>
@@ -208,10 +203,7 @@ abstract class success<T> implements ApiResult<T> {
   const factory success(final T data) = _$successImpl<T>;
 
   T get data;
-
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$successImplCopyWith<T, _$successImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -219,9 +211,8 @@ abstract class success<T> implements ApiResult<T> {
 /// @nodoc
 abstract class _$$failureImplCopyWith<T, $Res> {
   factory _$$failureImplCopyWith(
-    _$failureImpl<T> value,
-    $Res Function(_$failureImpl<T>) then,
-  ) = __$$failureImplCopyWithImpl<T, $Res>;
+          _$failureImpl<T> value, $Res Function(_$failureImpl<T>) then) =
+      __$$failureImplCopyWithImpl<T, $Res>;
   @useResult
   $Res call({String message});
 }
@@ -231,23 +222,20 @@ class __$$failureImplCopyWithImpl<T, $Res>
     extends _$ApiResultCopyWithImpl<T, $Res, _$failureImpl<T>>
     implements _$$failureImplCopyWith<T, $Res> {
   __$$failureImplCopyWithImpl(
-    _$failureImpl<T> _value,
-    $Res Function(_$failureImpl<T>) _then,
-  ) : super(_value, _then);
+      _$failureImpl<T> _value, $Res Function(_$failureImpl<T>) _then)
+      : super(_value, _then);
 
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? message = null}) {
-    return _then(
-      _$failureImpl<T>(
-        null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$failureImpl<T>(
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
@@ -275,9 +263,7 @@ class _$failureImpl<T> implements failure<T> {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$failureImplCopyWith<T, _$failureImpl<T>> get copyWith =>
@@ -350,10 +336,7 @@ abstract class failure<T> implements ApiResult<T> {
   const factory failure(final String message) = _$failureImpl<T>;
 
   String get message;
-
-  /// Create a copy of ApiResult
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$failureImplCopyWith<T, _$failureImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;
 }
