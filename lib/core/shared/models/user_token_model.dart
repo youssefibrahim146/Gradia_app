@@ -11,5 +11,5 @@ class UserTokenModel {
 
   UserTokenModel({required this.accessToken, required this.refreshToken});
 
-  factory UserTokenModel.fromJson(Map<String, dynamic> json) => UserTokenModel(accessToken: json['access_token'], refreshToken: json['refresh_token']);
+  factory UserTokenModel.fromJson(Map<String, dynamic> json) => UserTokenModel(accessToken: json["access_token"], refreshToken: json["refresh_token"]);
 }

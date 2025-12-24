@@ -10,31 +10,22 @@ class SignUpRequestModel {
   final String? faculty;
   final String? password;
   final File? civilIdPic;
+  final String? deviceId;
   final String? university;
   final LocalizedTextModel? lastname;
   final LocalizedTextModel? firstname;
   final List<String>? specializations;
 
-  SignUpRequestModel({this.email, this.phone, this.gender, this.faculty, this.lastname, this.password, this.firstname, this.university, this.civilIdPic, this.specializations});
+  SignUpRequestModel({this.email, this.phone, this.gender, this.faculty, this.lastname, this.password, this.firstname, this.deviceId, this.university, this.civilIdPic, this.specializations});
 
   Map<String, dynamic> toFormData() {
-    print({
-      "email": email,
-      "phone": phone,
-      "gender": gender,
-      "faculty": faculty,
-      "password": password,
-      "university": university,
-      "lastname": jsonEncode(lastname!.toJson()),
-      "firstname": jsonEncode(firstname!.toJson()),
-      "Specializations": jsonEncode(specializations),
-    });
     final Map<String, dynamic> data = {
       "email": email,
       "phone": phone,
       "gender": gender,
       "faculty": faculty,
       "password": password,
+      "deviceId": deviceId,
       "university": university,
       "lastname": jsonEncode(lastname!.toJson()),
       "firstname": jsonEncode(firstname!.toJson()),

@@ -19,9 +19,13 @@ import 'package:gradia/features/auth/verification_code/data/repos/verification_c
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
+import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
+import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
+import 'package:gradia/features/splash/data/repos/refresh_token_repo.dart';
+import 'package:gradia/features/splash/logic/refresh_token_cubit/refresh_token_cubit.dart';
 
 class DependencyInjection {
-  static GetIt getIt = GetIt.instance;
+  static final GetIt getIt = GetIt.instance;
 
   static Future<void> init() async {
     getIt.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: Dio()));
@@ -30,22 +34,26 @@ class DependencyInjection {
     getIt.registerLazySingleton(() => LoginRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => RefreshTokenRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
 
     // cubits
-    getIt.registerFactory(() => LoginCubit(getIt()));
-    getIt.registerFactory(() => SignUpCubit(getIt()));
+    getIt.registerFactory(() => BannersCubit());
+    getIt.registerFactory(() => OnboardingCubit());
     getIt.registerFactory(() => SignUpStepCubit());
     getIt.registerFactory(() => SignUpGenderCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
-    getIt.registerFactory(() => ForgetPasswordCubit(getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
-    getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt()));
-    getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt(), email: params[0]));
+    getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
+    getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
+    getIt.registerFactory(() => RefreshTokenCubit(getIt<RefreshTokenRepo>()));
+    getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
+    getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
+    getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: params[0]));
     getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
-      (verificationCodeRequest, _) => NewPasswordCubit(getIt(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
+      (verificationCodeRequest, _) => NewPasswordCubit(getIt<NewPasswordRepo>(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
     );
   }
 }

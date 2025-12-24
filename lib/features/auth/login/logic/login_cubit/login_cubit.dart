@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:gradia/core/helpers/device_fingerprint_healper.dart';
 import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/features/auth/login/data/models/login_request_model.dart';
 import 'package:gradia/features/auth/login/data/models/login_response_model.dart';
@@ -21,8 +22,8 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> login() async {
     emit(LoginState.loading());
-
-    LoginRequestModel request = LoginRequestModel(email: email, password: password);
+    String deviceId = await DeviceFingerprintHelper.getDeviceFingerprint();
+    LoginRequestModel request = LoginRequestModel(email: email, password: password, deviceId: deviceId);
     ApiResult<LoginResponseModel> response = await _repo.login(request);
     response.when(
       success: (data) {

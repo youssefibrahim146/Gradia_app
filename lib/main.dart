@@ -6,13 +6,10 @@ import 'package:gradia/core/theming/cubit/theme_cubit.dart';
 import 'package:gradia/core/utils/observers/states_observer.dart';
 import 'package:gradia/gradia_app.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await HiveHelper.init();
+  await DependencyInjection.init();
+  Bloc.observer = StatesObserver();
   runApp(BlocProvider(create: (context) => ThemeCubit(), child: const GradiaApp()));
-
-  Future.microtask(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    await HiveHelper.init();
-    await DependencyInjection.init();
-    Bloc.observer = StatesObserver();
-  });
 }
