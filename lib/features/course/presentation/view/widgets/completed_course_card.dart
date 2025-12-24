@@ -1,5 +1,3 @@
-import 'dart:io' show File;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
@@ -8,15 +6,12 @@ import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/features/course/data/model/course_model.dart';
 
 class CompletedCourseCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final int scoreLeft;
-  final int scoreRight;
-  final String imagePath;
+  const CompletedCourseCard({Key? key, required this.course}) : super(key: key);
 
-  const CompletedCourseCard({Key? key, required this.title, required this.subtitle, required this.scoreLeft, required this.scoreRight, required this.imagePath}) : super(key: key);
+  final Course course;
 
   @override
   Widget build(BuildContext context) {
@@ -26,20 +21,27 @@ class CompletedCourseCard extends StatelessWidget {
       },
       child: Container(
         height: 61,
-        decoration: BoxDecoration(color: ColorsManager.secondary, borderRadius: BorderRadius.circular(10)),
-        padding: EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: ColorsManager.secondary,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
             Container(
-              height: 61,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                borderRadius: BorderRadius.circular(8),
+                gradient: LinearGradient(
+                  colors: [ColorsManager.primary, ColorsManager.secondary],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(5),
               ),
-              child: ClipRRect(borderRadius: BorderRadius.circular(8), child: buildImage()),
+              alignment: Alignment.center,
             ),
             12.horizontalGap,
-
             Expanded(
               child: Row(
                 children: [
@@ -48,29 +50,45 @@ class CompletedCourseCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
-                        6.verticalGap,
-                        Text(subtitle, style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                        Text(
+                          course.code,
+                          style: TextStyles.font12Medium.copyWith(
+                            color: ColorsManager.white,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          course.name['en'] ?? '',
+                          style: TextStyles.font12Medium.copyWith(
+                            color: ColorsManager.white,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  8.horizontalGap,
+                  const SizedBox(width: 8),
                   Text(
                     'View Certificate',
-                    style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.primary),
+                    style: TextStyles.font12Bold.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: ColorsManager.primary,
+                    ),
                   ),
                 ],
               ),
             ),
-
-            12.horizontalGap,
-
+            const SizedBox(width: 12),
             Stack(
               alignment: Alignment.center,
               children: [
                 SvgPicture.asset(AppAssets.ellipse),
                 Center(
-                  child: Text('$scoreLeft/$scoreRight', style: TextStyles.font12Medium.copyWith(color: ColorsManager.white)),
+                  child: Text(
+                    '${course.courseStudentCount}/${course.sectionStudentCount}',
+                    style: TextStyles.font12Medium.copyWith(
+                      color: ColorsManager.white,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -78,15 +96,5 @@ class CompletedCourseCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget buildImage() {
-    try {
-      final file = File(imagePath);
-      if (file.existsSync()) {
-        return Image.file(file, fit: BoxFit.cover);
-      }
-    } catch (e) {}
-    return Container();
   }
 }

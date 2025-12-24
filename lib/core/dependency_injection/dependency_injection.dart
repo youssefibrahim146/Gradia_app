@@ -17,6 +17,8 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_st
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
+import 'package:gradia/features/course/data/repo/course_repo.dart';
+import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
@@ -33,6 +35,7 @@ class DependencyInjection {
     // repositories
     getIt.registerLazySingleton(() => LoginRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => CourseRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => RefreshTokenRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
@@ -45,6 +48,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpStepCubit());
     getIt.registerFactory(() => SignUpGenderCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
+    getIt.registerFactory(() => CourseCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
     getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
@@ -52,8 +56,7 @@ class DependencyInjection {
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
     getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: params[0]));
-    getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>(
-      (verificationCodeRequest, _) => NewPasswordCubit(getIt<NewPasswordRepo>(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
-    );
+    getIt.registerFactoryParam<NewPasswordCubit, VerificationCodeRequestModel, void>((verificationCodeRequest, _) => NewPasswordCubit(getIt<NewPasswordRepo>(), otp: verificationCodeRequest.otp, email: verificationCodeRequest.email),
+
   }
 }

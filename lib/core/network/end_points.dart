@@ -7,6 +7,7 @@ class EndPoint {
   static String verification = "auth/verify-account";
   static String newPassword = "auth/change-password";
   static String forgetPassword = "auth/forget-password";
+  static String payedCourses = "course/payed/all";
 }
 
 class ApiKey {

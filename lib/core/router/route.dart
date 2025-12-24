@@ -20,6 +20,7 @@ import 'package:gradia/features/auth/verification_code/data/models/verification_
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/auth/verification_code/ui/verification_code_screen.dart';
 import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
+import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
 import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
@@ -114,7 +115,24 @@ class AppRoutes {
       case Routes.errorShowCoursesScreen:
         return BaseRoute(page: const ErrorShowCoursesScreen(), transitionType: RouteTransitionType.fade);
       case Routes.course:
-        return BaseRoute(page: const CourseScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    ExploreCoursesCubit(repo: DependencyInjection.getIt())
+                      ..getCourses(),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    CourseCubit(repo: DependencyInjection.getIt())
+                      ..getCourses(),
+              ),
+            ],
+            child: const CourseScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
       case Routes.emptyRecordedOrMaterialPageScreen:
         return BaseRoute(page: const EmptyRecordedOrMaterialPageScreen(), transitionType: RouteTransitionType.fade);
       case Routes.assignment:
