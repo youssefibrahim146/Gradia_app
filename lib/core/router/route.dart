@@ -40,7 +40,7 @@ import 'package:gradia/features/package_selection/presentation/view_model/cubit/
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
 import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
-import 'package:gradia/features/splash/logic/refresh_token_cubit/refresh_token_cubit.dart';
+import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
 import 'package:gradia/features/whish_list/presentation/view/ui/whish_list_screen.dart';
@@ -53,7 +53,7 @@ class AppRoutes {
     switch (settings.name) {
       case Routes.splash:
         return BaseRoute(
-          page: BlocProvider(create: (context) => DependencyInjection.getIt<RefreshTokenCubit>(), child: SplashScreen()),
+          page: BlocProvider(create: (context) => DependencyInjection.getIt<SplashCubit>(), child: SplashScreen()),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.onBoarding:
@@ -118,16 +118,8 @@ class AppRoutes {
         return BaseRoute(
           page: MultiBlocProvider(
             providers: [
-              BlocProvider(
-                create: (context) =>
-                    ExploreCoursesCubit(repo: DependencyInjection.getIt())
-                      ..getCourses(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    CourseCubit(repo: DependencyInjection.getIt())
-                      ..getCourses(),
-              ),
+              BlocProvider(create: (context) => ExploreCoursesCubit(repo: DependencyInjection.getIt())..getCourses()),
+              BlocProvider(create: (context) => CourseCubit(repo: DependencyInjection.getIt())..getCourses()),
             ],
             child: const CourseScreen(),
           ),

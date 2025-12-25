@@ -14,8 +14,8 @@ class SignUpRepo {
     try {
       final response = await _api.post(EndPoint.signUp, data: request.toFormData(), isFromData: true);
 
-      SignUpResponseModel verificationCodeResponse = SignUpResponseModel.fromJson(response);
-      return ApiResult.success(verificationCodeResponse);
+      SignUpResponseModel signUpResponse = SignUpResponseModel.fromJson(response);
+      return ApiResult.success(signUpResponse);
     } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
     } catch (e) {

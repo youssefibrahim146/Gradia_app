@@ -14,7 +14,7 @@ class AuthBackgroundWidget extends StatelessWidget {
       height: context.screenHeight,
       child: Column(
         children: [
-          Spacer(),
+          1.spacer,
           Stack(
             alignment: Alignment.bottomCenter,
             children: [

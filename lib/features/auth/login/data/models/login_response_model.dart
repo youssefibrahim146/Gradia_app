@@ -1,15 +1,16 @@
+import 'package:gradia/features/auth/login/data/models/login_response_data_model.dart';
+
 class LoginResponseModel {
   final String message;
-  final String accessToken;
-  final String refreshToken;
+  final LoginResponseDataModel data;
 
-  LoginResponseModel({required this.message, required this.accessToken, required this.refreshToken});
+  LoginResponseModel({required this.message, required this.data});
 
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
-    return LoginResponseModel(message: json["message"] ?? "", accessToken: json["access_token"] ?? "", refreshToken: json["refresh_token"] ?? "");
+    return LoginResponseModel(message: json["message"] ?? "", data: LoginResponseDataModel.fromJson(json["data"]));
   }
 
   Map<String, dynamic> toJson() {
-    return {"message": message, "access_token": accessToken, "refresh_token": refreshToken};
+    return {"data": data.toJson(), "message": message};
   }
 }

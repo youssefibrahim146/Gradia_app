@@ -35,18 +35,20 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                   AppStrings.university,
                   hint: "Stanford University",
                   initValue: cubit.university,
-                  isTaped: cubit.stepTwoIsTaped,
-                  formKey: cubit.stepTwoFormKey,
-                  onChanged: (value) => cubit.university = value ?? "",
+                  onChanged: (value) {
+                    cubit.university = value ?? "";
+                    if (cubit.stepTwoIsTaped) cubit.stepTwoFormKey.currentState?.validate();
+                  },
                 ),
                 16.verticalGap,
                 SignUpStepTwoFieldWidget(
                   AppStrings.faculty,
                   hint: "School of Engineering",
                   initValue: cubit.faculty,
-                  isTaped: cubit.stepTwoIsTaped,
-                  formKey: cubit.stepTwoFormKey,
-                  onChanged: (value) => cubit.faculty = value ?? "",
+                  onChanged: (value) {
+                    cubit.faculty = value ?? "";
+                    if (cubit.stepTwoIsTaped) cubit.stepTwoFormKey.currentState?.validate();
+                  },
                 ),
                 16.verticalGap,
                 SizedBox(
@@ -61,13 +63,12 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                         itemBuilder: (_, index) {
                           return SignUpStepTwoFieldWidget(
                             "${AppStrings.specialization} ${index + 1}",
-                            isTaped: cubit.stepTwoIsTaped,
-                            formKey: cubit.stepTwoFormKey,
                             initValue: specializations[index],
                             hint: specializationCubit.specializationHints[Random().nextInt(specializationCubit.specializationHints.length)],
                             onChanged: (value) {
                               specializations[index] = value ?? "";
                               cubit.specializations = specializations;
+                              if (cubit.stepTwoIsTaped) cubit.stepTwoFormKey.currentState?.validate();
                             },
                             suffixIcon: ((index == specializations.length - 1) && (index != 0))
                                 ? InkWell(

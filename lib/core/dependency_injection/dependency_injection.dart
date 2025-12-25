@@ -23,8 +23,8 @@ import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.d
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
-import 'package:gradia/features/splash/data/repos/refresh_token_repo.dart';
-import 'package:gradia/features/splash/logic/refresh_token_cubit/refresh_token_cubit.dart';
+import 'package:gradia/features/splash/data/repos/splash_repo.dart';
+import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 
 class DependencyInjection {
   static final GetIt getIt = GetIt.instance;
@@ -37,7 +37,7 @@ class DependencyInjection {
     getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => CourseRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(() => RefreshTokenRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => SplashRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
@@ -52,7 +52,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpSpecializationCubit());
     getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
-    getIt.registerFactory(() => RefreshTokenCubit(getIt<RefreshTokenRepo>()));
+    getIt.registerFactory(() => SplashCubit(getIt<SplashRepo>()));
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
     getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: params[0]));

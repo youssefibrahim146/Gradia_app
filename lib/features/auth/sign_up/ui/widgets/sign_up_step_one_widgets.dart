@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
+import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
+import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
-import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
-import 'package:gradia/core/shared/widgets/custom_button.dart';
-import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -36,18 +36,20 @@ class SignUpStepOneWidgets extends StatelessWidget {
                     AppStrings.firstNameEn,
                     hint: "John",
                     initValue: cubit.firstNameEn,
-                    formKey: cubit.stepOneFormKey,
-                    isTaped: cubit.stepOneIsTaped,
-                    onChanged: (value) => cubit.firstNameEn = value ?? "",
+                    onChanged: (value) {
+                      cubit.firstNameEn = value ?? "";
+                      if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                    },
                   ),
                   8.horizontalGap,
                   SignUpNameFieldWidget(
                     AppStrings.lastNameEn,
                     hint: "Doe",
                     initValue: cubit.lastNameEn,
-                    formKey: cubit.stepOneFormKey,
-                    isTaped: cubit.stepOneIsTaped,
-                    onChanged: (value) => cubit.lastNameEn = value ?? "",
+                    onChanged: (value) {
+                      cubit.lastNameEn = value ?? "";
+                      if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                    },
                   ),
                 ],
               ),
@@ -60,9 +62,10 @@ class SignUpStepOneWidgets extends StatelessWidget {
                     hint: "دو",
                     isArabic: true,
                     initValue: cubit.lastNameAr,
-                    formKey: cubit.stepOneFormKey,
-                    isTaped: cubit.stepOneIsTaped,
-                    onChanged: (value) => cubit.lastNameAr = value ?? "",
+                    onChanged: (value) {
+                      cubit.lastNameAr = value ?? "";
+                      if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                    },
                   ),
                   8.horizontalGap,
                   SignUpNameFieldWidget(
@@ -70,9 +73,10 @@ class SignUpStepOneWidgets extends StatelessWidget {
                     hint: "جون",
                     isArabic: true,
                     initValue: cubit.firstNameAr,
-                    formKey: cubit.stepOneFormKey,
-                    isTaped: cubit.stepOneIsTaped,
-                    onChanged: (value) => cubit.firstNameAr = value ?? "",
+                    onChanged: (value) {
+                      cubit.firstNameAr = value ?? "";
+                      if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                    },
                   ),
                 ],
               ),
@@ -171,17 +175,31 @@ class SignUpStepOneWidgets extends StatelessWidget {
                 ),
               ),
               16.verticalGap,
-              AuthEmailFieldWidget(isTaped: cubit.stepOneIsTaped, formKey: cubit.stepOneFormKey, initValue: cubit.email, onChanged: (value) => cubit.email = value ?? ""),
+              AuthEmailFieldWidget(
+                initValue: cubit.email,
+                onChanged: (value) {
+                  cubit.email = value ?? "";
+                  if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                },
+              ),
               16.verticalGap,
-              AuthPasswordFieldWidget(AppStrings.password, initValue: cubit.password, isTaped: cubit.stepOneIsTaped, formKey: cubit.stepOneFormKey, onChanged: (value) => cubit.password = value ?? ""),
+              AuthPasswordFieldWidget(
+                AppStrings.password,
+                initValue: cubit.password,
+                onChanged: (value) {
+                  cubit.password = value ?? "";
+                  if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                },
+              ),
               16.verticalGap,
               AuthPasswordFieldWidget(
                 AppStrings.confirmPassword,
                 initValue: cubit.repassword,
-                formKey: cubit.stepOneFormKey,
-                isTaped: cubit.stepOneIsTaped,
                 confirmCondition: (value) => value != cubit.password,
-                onChanged: (value) => cubit.repassword = value ?? "",
+                onChanged: (value) {
+                  cubit.repassword = value ?? "";
+                  if (cubit.stepOneIsTaped) cubit.stepOneFormKey.currentState?.validate();
+                },
               ),
             ],
           ),
