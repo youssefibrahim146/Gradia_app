@@ -29,7 +29,7 @@ class LoginScreen extends StatelessWidget {
         children: [
           AuthBackgroundWidget(),
           BlocListener<LoginCubit, LoginState>(
-            listener: (context, state) => state.whenOrNull(failure: (message) => message.showToast, success: (_) => context.toNamedAndRemoveAll(Routes.home)),
+            listener: (context, state) => state.whenOrNull(failure: (message) => message.showToast, success: (_) => context.toNamedAndRemoveAll(Routes.splash)),
             child: SingleChildScrollView(
               padding: 16.allEdgeInsets,
               child: Form(
@@ -47,9 +47,22 @@ class LoginScreen extends StatelessWidget {
                     16.verticalGap,
                     Text(AppStrings.loginAsStudent, style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.primary)),
                     16.verticalGap,
-                    AuthEmailFieldWidget(isTaped: cubit.isTaped, formKey: cubit.formKey, initValue: cubit.email, onChanged: (value) => cubit.email = value ?? ""),
+                    AuthEmailFieldWidget(
+                      initValue: cubit.email,
+                      onChanged: (value) {
+                        cubit.email = value ?? "";
+                        if (cubit.isTaped) cubit.formKey.currentState?.validate();
+                      },
+                    ),
                     16.verticalGap,
-                    AuthPasswordFieldWidget(AppStrings.password, formKey: cubit.formKey, isTaped: cubit.isTaped, initValue: cubit.password, onChanged: (value) => cubit.password = value ?? ""),
+                    AuthPasswordFieldWidget(
+                      AppStrings.password,
+                      initValue: cubit.password,
+                      onChanged: (value) {
+                        cubit.password = value ?? "";
+                        if (cubit.isTaped) cubit.formKey.currentState?.validate();
+                      },
+                    ),
                     5.verticalGap,
                     SizedBox(
                       width: 80.percentOf(context.screenWidth),

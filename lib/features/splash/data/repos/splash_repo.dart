@@ -4,11 +4,12 @@ import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/core/network/end_points.dart';
 import 'package:gradia/features/splash/data/models/refresh_token_request_model.dart';
 import 'package:gradia/features/splash/data/models/refresh_token_response_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_model.dart';
 
-class RefreshTokenRepo {
+class SplashRepo {
   final ApiConsumer _api;
 
-  RefreshTokenRepo(this._api);
+  SplashRepo(this._api);
 
   Future<ApiResult<RefreshTokenResponseModel>> refreshToken(RefreshTokenRequestModel request) async {
     try {
@@ -19,6 +20,21 @@ class RefreshTokenRepo {
     } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
     } catch (e) {
+      return ApiResult.failure("An unexpected error occurred: $e");
+    }
+  }
+
+  Future<ApiResult<UserProfileResponseModel>> userProfile() async {
+    try {
+      final response = await _api.get(EndPoint.userProfile);
+
+      UserProfileResponseModel userProfileResponse = UserProfileResponseModel.fromJson(response);
+      return ApiResult.success(userProfileResponse);
+    } on ServerException catch (e, s) {
+      print(s);
+      return ApiResult.failure(e.errModel.message);
+    } catch (e, s) {
+      print(s);
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }

@@ -6,7 +6,7 @@ import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/helpers/hive_helper.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/features/splash/logic/refresh_token_cubit/refresh_token_cubit.dart';
+import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -15,7 +15,7 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
-      body: BlocListener<RefreshTokenCubit, RefreshTokenState>(
+      body: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) {
           state.whenOrNull(success: () => HiveHelper.token == null ? context.replaceWithNamed(Routes.onBoarding) : context.replaceWithNamed(Routes.home));
         },

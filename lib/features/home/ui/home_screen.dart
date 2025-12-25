@@ -3,6 +3,7 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/Router/routes.dart';
+import 'package:gradia/core/helpers/hive_helper.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
@@ -17,6 +18,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(HiveHelper.token?.accessToken);
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
@@ -30,7 +32,7 @@ class HomeScreen extends StatelessWidget {
                     onTap: () {
                       context.toNamed(Routes.profile);
                     },
-                    // child: const CircleAvatar(radius: 22, backgroundImage: AssetImage("assets/images/user.png")),
+                    child: const CircleAvatar(radius: 22, backgroundImage: AssetImage("assets/images/user.png")),
                   ),
                   12.horizontalGap,
                   Column(
@@ -53,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Spacer(),
+                  1.spacer,
                   InkWell(
                     onTap: () {
                       context.toNamed(Routes.exploreCourses);

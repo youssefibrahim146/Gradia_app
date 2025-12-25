@@ -3,6 +3,7 @@ class EndPoint {
   static String login = "auth/login";
   static String signUp = "auth/signup";
   static String exploreCourse = "course";
+  static String userProfile = "user/profile";
   static String payedCourses = "course/payed/all";
   static String refreshToken = "auth/refresh-token";
   static String verification = "auth/verify-account";

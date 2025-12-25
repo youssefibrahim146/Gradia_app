@@ -3,16 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
+import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
+import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
+import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
+import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
-import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
-import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
-import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
-import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
@@ -52,7 +52,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     4.verticalGap,
                     Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                     16.verticalGap,
-                    AuthEmailFieldWidget(isTaped: cubit.isTaped, formKey: cubit.formKey, initValue: cubit.email, onChanged: (value) => cubit.email = value ?? ""),
+                    AuthEmailFieldWidget(
+                      initValue: cubit.email,
+                      onChanged: (value) {
+                        cubit.email = value ?? "";
+                        if (cubit.isTaped) cubit.formKey.currentState?.validate();
+                      },
+                    ),
                     12.verticalGap,
                     BlocBuilder<ForgetPasswordCubit, ForgetPasswordState>(
                       builder: (context, state) {

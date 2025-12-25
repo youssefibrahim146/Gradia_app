@@ -1,14 +1,12 @@
-class RefreshTokenResponseModel {
-  final bool success;
-  final String accessToken;
+import 'package:gradia/features/splash/data/models/refresh_token_response_data_model.dart';
 
-  RefreshTokenResponseModel({required this.success, required this.accessToken});
+class RefreshTokenResponseModel {
+  final String message;
+  final RefreshTokenResponseDataModel data;
+
+  RefreshTokenResponseModel({required this.data, required this.message});
 
   factory RefreshTokenResponseModel.fromJson(Map<String, dynamic> json) {
-    return RefreshTokenResponseModel(success: json["success"] as bool, accessToken: json["access_token"] as String);
-  }
-
-  Map<String, dynamic> toJson() {
-    return {"success": success, "access_token": accessToken};
+    return RefreshTokenResponseModel(message: json["message"] ?? "", data: RefreshTokenResponseDataModel.fromJson(json["data"]));
   }
 }

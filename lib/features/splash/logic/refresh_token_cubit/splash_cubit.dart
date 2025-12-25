@@ -7,15 +7,16 @@ import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/core/shared/models/user_token_model.dart';
 import 'package:gradia/features/splash/data/models/refresh_token_request_model.dart';
 import 'package:gradia/features/splash/data/models/refresh_token_response_model.dart';
-import 'package:gradia/features/splash/data/repos/refresh_token_repo.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_model.dart';
+import 'package:gradia/features/splash/data/repos/splash_repo.dart';
 
-part 'refresh_token_cubit.freezed.dart';
-part 'refresh_token_state.dart';
+part 'splash_cubit.freezed.dart';
+part 'splash_state.dart';
 
-class RefreshTokenCubit extends Cubit<RefreshTokenState> {
-  final RefreshTokenRepo _repo;
+class SplashCubit extends Cubit<SplashState> {
+  final SplashRepo _repo;
 
-  RefreshTokenCubit(this._repo) : super(RefreshTokenState.loading()) {
+  SplashCubit(this._repo) : super(SplashState.loading()) {
     checkForRefreshToken();
   }
 
@@ -24,16 +25,29 @@ class RefreshTokenCubit extends Cubit<RefreshTokenState> {
     String deviceId = await DeviceFingerprintHelper.getDeviceFingerprint();
 
     if (token == null) {
-      Future.delayed(1.sec, () => emit(RefreshTokenState.success()));
+      Future.delayed(1.sec, () => emit(SplashState.success()));
     } else {
       RefreshTokenRequestModel request = RefreshTokenRequestModel(deviceId: deviceId, refreshToken: token.refreshToken);
       ApiResult<RefreshTokenResponseModel> response = await _repo.refreshToken(request);
       response.when(
         success: (data) {
-          HiveHelper.saveToken(UserTokenModel(refreshToken: token.refreshToken, accessToken: data.accessToken)).then((_) => Future.delayed(1.sec, () => emit(RefreshTokenState.success())));
+          print(data.data.accessToken);
+          HiveHelper.saveToken(UserTokenModel(refreshToken: token.refreshToken, accessToken: data.data.accessToken)).then((_) async {
+            ApiResult<UserProfileResponseModel> response = await _repo.userProfile();
+            response.when(
+              success: (data) {
+                HiveHelper.saveUser(data.data).then((value) {
+                  emit(SplashState.success());
+                });
+              },
+              failure: (message) {
+                emit(SplashState.failure(message.toString()));
+              },
+            );
+          });
         },
         failure: (message) {
-          emit(RefreshTokenState.failure(message.toString()));
+          emit(SplashState.failure(message.toString()));
         },
       );
     }

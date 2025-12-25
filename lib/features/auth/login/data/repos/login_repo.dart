@@ -15,15 +15,14 @@ class LoginRepo {
   Future<ApiResult<LoginResponseModel>> login(LoginRequestModel request) async {
     try {
       final response = await _api.put(EndPoint.login, data: request.toJson());
-      UserTokenModel userToken = UserTokenModel.fromJson(response);
+
+      UserTokenModel userToken = UserTokenModel.fromJson(response["data"]);
       HiveHelper.saveToken(userToken);
       LoginResponseModel loginResponse = LoginResponseModel.fromJson(response);
       return ApiResult.success(loginResponse);
-    } on ServerException catch (e, s) {
-      print(s);
+    } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
-    } catch (e, s) {
-      print(s);
+    } catch (e) {
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }
