@@ -38,7 +38,8 @@ import 'package:gradia/features/onboarding/ui/onboarding_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
-import 'package:gradia/features/profile/presentation/view/ui/profile_screen.dart';
+import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
+import 'package:gradia/features/profile/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
@@ -134,7 +135,13 @@ class AppRoutes {
       case Routes.settings:
         return BaseRoute(page: SettingsScreen(), transitionType: RouteTransitionType.fade);
       case Routes.profile:
-        return BaseRoute(page: ProfileScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<ProfileEditModeCubit>())],
+            child: ProfileScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
       case Routes.profileEdit:
         return BaseRoute(page: EditProfileScreen(), transitionType: RouteTransitionType.fade);
       case Routes.courseRecordedVideoScreen:

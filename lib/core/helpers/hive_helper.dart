@@ -22,8 +22,8 @@ class HiveHelper {
     Hive.registerAdapter(UserProfileResponseDataLocalizedNameModelAdapter());
 
     /// Open Boxes
-    await Hive.openBox<UserTokenModel>(_userData);
     await Hive.openBox<UserTokenModel>(_userToken);
+    await Hive.openBox<UserProfileResponseDataModel>(_userData);
   }
 
   /// User Token Handle
