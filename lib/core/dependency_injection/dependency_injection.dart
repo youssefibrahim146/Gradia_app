@@ -23,6 +23,7 @@ import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.d
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
+import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
 import 'package:gradia/features/splash/data/repos/splash_repo.dart';
 import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 
@@ -47,6 +48,7 @@ class DependencyInjection {
     getIt.registerFactory(() => OnboardingCubit());
     getIt.registerFactory(() => SignUpStepCubit());
     getIt.registerFactory(() => SignUpGenderCubit());
+    getIt.registerFactory(() => ProfileEditModeCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
     getIt.registerFactory(() => CourseCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());

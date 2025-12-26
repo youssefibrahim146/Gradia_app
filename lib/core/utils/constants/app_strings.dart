@@ -101,7 +101,7 @@ class AppStrings {
   static const String dark = 'Dark';
   static const String light = 'Light';
   static const String edit = 'Edit';
-  static const String save = ' Section 2 : All Process Types';
+  static const String save = 'Save';
   static const String section1 = 'Section 1 : what is Ds ?';
   static const String selectall = 'Select all';
   static const String courseCode = 'Course Code';
