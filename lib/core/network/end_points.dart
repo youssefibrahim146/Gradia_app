@@ -1,16 +1,17 @@
 class EndPoint {
   static String baseUrl = "https://gradia-u6l4a.ondigitalocean.app/";
+  static String banner = "banner";
   static String login = "auth/login";
   static String signUp = "auth/signup";
   static String exploreCourse = "course";
   static String userProfile = "user/profile";
   static String profilePic = "user/profile-pic";
   static String payedCourses = "course/payed/all";
+  static String certificate = "course/certificate";
   static String refreshToken = "auth/refresh-token";
   static String verification = "auth/verify-account";
   static String newPassword = "auth/change-password";
   static String forgetPassword = "auth/forget-password";
-  static String certificate = "course/certificate";
 }
 
 class ApiKey {

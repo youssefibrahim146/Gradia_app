@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/helpers/image_cash_helper.dart';
 import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/num_extension.dart';
 
 class CachedNetworkImageWidget extends StatelessWidget {
@@ -25,7 +26,7 @@ class CachedNetworkImageWidget extends StatelessWidget {
         return SizedBox(
           width: 50.percentOf(size),
           height: 50.percentOf(size),
-          child: SizedBox(width: size, height: size, child: (50.percentOf(size)).whiteLoading),
+          child: SizedBox(width: size, height: size, child: context.isDark ? (50.percentOf(size)).darkLoading : (50.percentOf(size)).lightLoading),
         );
       },
       errorWidget: (context, url, error) {

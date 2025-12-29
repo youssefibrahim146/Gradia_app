@@ -24,7 +24,9 @@ import 'package:gradia/features/course/data/repo/course_repo.dart';
 import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
-import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
+import 'package:gradia/features/home/data/repos/home_repo.dart';
+import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
+import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
 import 'package:gradia/features/profile/data/repos/profile_repo.dart';
 import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cubit.dart';
@@ -40,6 +42,7 @@ class DependencyInjection {
     getIt.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: Dio()));
 
     // repositories
+    getIt.registerLazySingleton(() => HomeRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => LoginRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => SplashRepo(getIt<ApiConsumer>()));
@@ -48,17 +51,17 @@ class DependencyInjection {
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => CertificatiesRepo(api: getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
 
     // cubits
-    getIt.registerFactory(() => BannersCubit());
     getIt.registerFactory(() => OnboardingCubit());
     getIt.registerFactory(() => SignUpStepCubit());
     getIt.registerFactory(() => SignUpGenderCubit());
     getIt.registerFactory(() => SignUpPoliciesCubit());
     getIt.registerFactory(() => ProfileEditModeCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
+    getIt.registerFactory(() => HomeBannersIndexCubit());
     getIt.registerFactory(() => ProfileUpdateImageCubit());
     getIt.registerFactory(() => CourseCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
@@ -66,6 +69,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
     getIt.registerFactory(() => SplashCubit(getIt<SplashRepo>()));
     getIt.registerFactory(() => CertificatiesCubit(repo: getIt()));
+    getIt.registerFactory(() => HomeBannerCubit(getIt<HomeRepo>()));
     getIt.registerFactory(() => ProfileEditCubit(getIt<ProfileRepo>()));
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));

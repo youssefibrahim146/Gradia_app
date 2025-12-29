@@ -33,7 +33,8 @@ import 'package:gradia/features/explore_courses/data/model/explore_courses_model
 import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
-import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
+import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
+import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
 import 'package:gradia/features/home/ui/home_screen.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
 import 'package:gradia/features/onboarding/ui/onboarding_screen.dart';
@@ -112,10 +113,15 @@ class AppRoutes {
           ),
           transitionType: RouteTransitionType.fade,
         );
-
       case Routes.home:
         return BaseRoute(
-          page: BlocProvider(create: (context) => DependencyInjection.getIt<BannersCubit>(), child: const HomeScreen()),
+          page: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => DependencyInjection.getIt<HomeBannerCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<HomeBannersIndexCubit>()),
+            ],
+            child: HomeScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.errorShowCoursesScreen:
