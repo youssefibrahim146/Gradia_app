@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 import 'package:gradia/features/view_certificate/presentation/view/widgets/view_certificate_widget.dart';
 
 class ViewCertificateScreen extends StatelessWidget {
   const ViewCertificateScreen({super.key, required this.certificate});
+
   final CertificateModel certificate;
 
   @override
@@ -26,10 +30,7 @@ class ViewCertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
               ),
 
@@ -42,10 +43,7 @@ class ViewCertificateScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.68,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: ColorsManager.lightGray15,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  decoration: BoxDecoration(color: AppColors.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: ViewCertificateWidget(certificate: certificate),
                 ),
               ),

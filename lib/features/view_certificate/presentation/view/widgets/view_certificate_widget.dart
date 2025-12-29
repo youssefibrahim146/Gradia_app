@@ -9,7 +9,9 @@ import 'package:gradia/features/certificate/data/model/certificaties_model.dart'
 
 class ViewCertificateWidget extends StatelessWidget {
   const ViewCertificateWidget({super.key, required this.certificate});
+
   final CertificateModel certificate;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -35,12 +37,9 @@ class ViewCertificateWidget extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    certificate.courseName.en,
+                    certificate.courseName.en!,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font14SemiBold.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                    ),
+                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: Colors.black),
                   ),
                 ),
               ),
@@ -52,18 +51,12 @@ class ViewCertificateWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: ColorsManager.primary,
-                      ),
+                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
                     ),
                     4.verticalGap,
                     Text(
-                      certificate.courseName.en,
-                      style: TextStyles.font12Regular.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: ColorsManager.lightGray15,
-                      ),
+                      certificate.courseName.en!,
+                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: AppColors.lightGray15),
                     ),
                     4.verticalGap,
                     Row(
@@ -72,10 +65,7 @@ class ViewCertificateWidget extends StatelessWidget {
                         4.horizontalGap,
                         Text(
                           certificate.instructor.code,
-                          style: TextStyles.font10Regular.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: ColorsManager.primary,
-                          ),
+                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -109,29 +99,13 @@ class ViewCertificateWidget extends StatelessWidget {
                   SvgPicture.asset(AppAssets.pdfs, width: 22),
                   8.horizontalGap,
                   Expanded(
-                    child: Text(
-                      certificate.certificate.split('/').last,
-                      style: TextStyles.font12Regular.copyWith(
-                        color: ColorsManager.black,
-                      ),
-                    ),
+                    child: Text(certificate.certificate.split('/').last, style: TextStyles.font12Regular.copyWith(color: AppColors.black)),
                   ),
 
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 7,
-                      horizontal: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: ColorsManager.primary,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      AppStrings.download,
-                      style: TextStyles.font12Bold.copyWith(
-                        color: ColorsManager.lightGray15,
-                      ),
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
+                    decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(8)),
+                    child: Text(AppStrings.download, style: TextStyles.font12Bold.copyWith(color: AppColors.lightGray15)),
                   ),
                 ],
               ),
