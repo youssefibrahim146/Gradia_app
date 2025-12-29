@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/app_colors.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
+import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 
 class CourseCardWidget extends StatelessWidget {
-  final String code;
-  final String image;
-  final String title;
-  final String courseCode;
-  final int progress;
+  final CertificateModel certificate;
 
-  const CourseCardWidget({super.key, required this.code, required this.image, required this.title, required this.courseCode, required this.progress});
+  const CourseCardWidget({super.key, required this.certificate});
 
   @override
   Widget build(BuildContext context) {
@@ -39,26 +36,33 @@ class CourseCardWidget extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    image,
+                    certificate.courseName.en,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: AppColors.black),
+                    style: TextStyles.font14SemiBold.copyWith(
+                      color: ColorsManager.black,
+                    ),
                   ),
                 ),
               ),
 
               12.horizontalGap,
+
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
+                      style: TextStyles.font8Light.copyWith(
+                        color: ColorsManager.primary,
+                      ),
                     ),
                     4.verticalGap,
                     Text(
-                      title,
-                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: AppColors.secondary),
+                      certificate.courseName.en,
+                      style: TextStyles.font12Regular.copyWith(
+                        color: ColorsManager.secondary,
+                      ),
                     ),
                     4.verticalGap,
                     Row(
@@ -66,8 +70,10 @@ class CourseCardWidget extends StatelessWidget {
                         SvgPicture.asset(AppAssets.coursecode),
                         4.horizontalGap,
                         Text(
-                          courseCode,
-                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
+                          certificate.instructor.code,
+                          style: TextStyles.font10Regular.copyWith(
+                            color: ColorsManager.primary,
+                          ),
                         ),
                       ],
                     ),
@@ -81,15 +87,15 @@ class CourseCardWidget extends StatelessWidget {
                     alignment: Alignment.center,
                     children: [
                       SvgPicture.asset(AppAssets.ellipse),
-                      Center(
-                        child: Text("$progress/4", style: TextStyles.font12Medium.copyWith(color: AppColors.black)),
-                      ),
+                      const Text("4/4"),
                     ],
                   ),
                   4.verticalGap,
                   Text(
                     AppStrings.viewCertificate,
-                    style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: AppColors.primary),
+                    style: TextStyles.font12Bold.copyWith(
+                      color: ColorsManager.primary,
+                    ),
                   ),
                 ],
               ),

@@ -18,6 +18,8 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_st
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
+import 'package:gradia/features/certificate/data/repo/certificaties_repo.dart';
+import 'package:gradia/features/certificate/logic/certificaties_cubit.dart';
 import 'package:gradia/features/course/data/repo/course_repo.dart';
 import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
@@ -45,8 +47,15 @@ class DependencyInjection {
     getIt.registerLazySingleton(() => CourseRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(
+      () => VerificationCodeRepo(getIt<ApiConsumer>()),
+    );
+    getIt.registerLazySingleton(
+      () => ExploreCoursesRepo(api: getIt<ApiConsumer>()),
+    );
+    getIt.registerLazySingleton(
+      () => CertificatiesRepo(api: getIt<ApiConsumer>()),
+    );
 
     // cubits
     getIt.registerFactory(() => BannersCubit());
@@ -58,6 +67,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpSelectFileCubit());
     getIt.registerFactory(() => ProfileUpdateImageCubit());
     getIt.registerFactory(() => CourseCubit(repo: getIt()));
+    getIt.registerFactory(() => CertificatiesCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
     getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));

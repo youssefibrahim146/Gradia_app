@@ -17,7 +17,11 @@ class SplashScreen extends StatelessWidget {
       backgroundColor: context.theme.scaffoldBackgroundColor,
       body: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) {
-          state.whenOrNull(success: () => HiveHelper.token == null ? context.replaceWithNamed(Routes.onBoarding) : context.replaceWithNamed(Routes.home));
+          state.whenOrNull(
+            success: () => HiveHelper.token == null
+                ? context.replaceWithNamed(Routes.onBoarding)
+                : context.replaceWithNamed(Routes.home),
+          );
         },
         child: Center(
           child: Hero(
