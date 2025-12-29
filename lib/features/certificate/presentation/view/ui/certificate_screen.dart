@@ -143,6 +143,9 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 import 'package:gradia/features/certificate/logic/certificaties_cubit.dart';
 import 'package:gradia/features/certificate/logic/certificaties_state.dart';
@@ -168,10 +171,7 @@ class CertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ColorsManager.secondary,
-                  ),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
               ),
 
@@ -183,42 +183,27 @@ class CertificateScreen extends StatelessWidget {
                   width: double.infinity,
                   height: MediaQuery.of(context).size.height * 0.57,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: ColorsManager.lightGray15,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  decoration: BoxDecoration(color: AppColors.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: BlocBuilder<CertificatiesCubit, CertificatiesState>(
                     builder: (context, state) {
                       return state.when(
                         initial: () => const SizedBox(),
-                        loading: () =>
-                            const Center(child: CircularProgressIndicator()),
+                        loading: () => const Center(child: CircularProgressIndicator()),
                         error: (message) => Center(
-                          child: Text(
-                            message,
-                            style: TextStyles.font16Bold.copyWith(
-                              color: ColorsManager.primary,
-                            ),
-                          ),
+                          child: Text(message, style: TextStyles.font16Bold.copyWith(color: AppColors.primary)),
                         ),
                         success: (data) {
                           return ListView.separated(
                             itemCount: data.data.length,
                             separatorBuilder: (_, __) => 12.verticalGap,
                             itemBuilder: (context, index) {
-                              final CertificateModel certificate =
-                                  data.data[index];
+                              final CertificateModel certificate = data.data[index];
 
                               return GestureDetector(
                                 onTap: () {
-                                  context.toNamed(
-                                    Routes.viewCertificate,
-                                    args: certificate,
-                                  );
+                                  context.toNamed(Routes.viewCertificate, args: certificate);
                                 },
-                                child: CourseCardWidget(
-                                  certificate: certificate,
-                                ),
+                                child: CourseCardWidget(certificate: certificate),
                               );
                             },
                           );
@@ -236,16 +221,11 @@ class CertificateScreen extends StatelessWidget {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   onPressed: () {
                     final cubit = context.read<CertificatiesCubit>();
-                    final data = cubit.state.maybeWhen(
-                      success: (certs) => certs.data,
-                      orElse: () => <CertificateModel>[],
-                    );
+                    final data = cubit.state.maybeWhen(success: (certs) => certs.data, orElse: () => <CertificateModel>[]);
                     if (data.isNotEmpty) {
                       context.toNamed(Routes.viewCertificate, args: data);
                     }
@@ -253,20 +233,10 @@ class CertificateScreen extends StatelessWidget {
                   child: Ink(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorsManager.secondary,
-                          ColorsManager.primary,
-                        ],
-                      ),
+                      gradient: const LinearGradient(colors: [AppColors.secondary, AppColors.primary]),
                     ),
                     child: Center(
-                      child: Text(
-                        AppStrings.viewCertificate,
-                        style: TextStyles.font18Bold.copyWith(
-                          color: ColorsManager.white,
-                        ),
-                      ),
+                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: AppColors.white)),
                     ),
                   ),
                 ),

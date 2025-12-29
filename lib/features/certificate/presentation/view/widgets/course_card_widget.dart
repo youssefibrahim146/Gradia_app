@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -36,11 +36,9 @@ class CourseCardWidget extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    certificate.courseName.en,
+                    certificate.courseName.en!,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font14SemiBold.copyWith(
-                      color: ColorsManager.black,
-                    ),
+                    style: TextStyles.font14SemiBold.copyWith(color: AppColors.black),
                   ),
                 ),
               ),
@@ -51,30 +49,15 @@ class CourseCardWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(
-                        color: ColorsManager.primary,
-                      ),
-                    ),
+                    Text(AppStrings.coursename, style: TextStyles.font8Light.copyWith(color: AppColors.primary)),
                     4.verticalGap,
-                    Text(
-                      certificate.courseName.en,
-                      style: TextStyles.font12Regular.copyWith(
-                        color: ColorsManager.secondary,
-                      ),
-                    ),
+                    Text(certificate.courseName.en!, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
                     4.verticalGap,
                     Row(
                       children: [
                         SvgPicture.asset(AppAssets.coursecode),
                         4.horizontalGap,
-                        Text(
-                          certificate.instructor.code,
-                          style: TextStyles.font10Regular.copyWith(
-                            color: ColorsManager.primary,
-                          ),
-                        ),
+                        Text(certificate.instructor.code, style: TextStyles.font10Regular.copyWith(color: AppColors.primary)),
                       ],
                     ),
                   ],
@@ -83,20 +66,9 @@ class CourseCardWidget extends StatelessWidget {
 
               Column(
                 children: [
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      SvgPicture.asset(AppAssets.ellipse),
-                      const Text("4/4"),
-                    ],
-                  ),
+                  Stack(alignment: Alignment.center, children: [SvgPicture.asset(AppAssets.ellipse), const Text("4/4")]),
                   4.verticalGap,
-                  Text(
-                    AppStrings.viewCertificate,
-                    style: TextStyles.font12Bold.copyWith(
-                      color: ColorsManager.primary,
-                    ),
-                  ),
+                  Text(AppStrings.viewCertificate, style: TextStyles.font12Bold.copyWith(color: AppColors.primary)),
                 ],
               ),
             ],

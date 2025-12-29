@@ -31,7 +31,7 @@ import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cu
 import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_update_image_cubit/profile_update_image_cubit.dart';
 import 'package:gradia/features/splash/data/repos/splash_repo.dart';
-import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
+import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
 
 class DependencyInjection {
   static final GetIt getIt = GetIt.instance;
@@ -47,15 +47,9 @@ class DependencyInjection {
     getIt.registerLazySingleton(() => CourseRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(
-      () => VerificationCodeRepo(getIt<ApiConsumer>()),
-    );
-    getIt.registerLazySingleton(
-      () => ExploreCoursesRepo(api: getIt<ApiConsumer>()),
-    );
-    getIt.registerLazySingleton(
-      () => CertificatiesRepo(api: getIt<ApiConsumer>()),
-    );
+    getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => CertificatiesRepo(api: getIt<ApiConsumer>()));
 
     // cubits
     getIt.registerFactory(() => BannersCubit());
@@ -67,11 +61,11 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpSelectFileCubit());
     getIt.registerFactory(() => ProfileUpdateImageCubit());
     getIt.registerFactory(() => CourseCubit(repo: getIt()));
-    getIt.registerFactory(() => CertificatiesCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
     getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
     getIt.registerFactory(() => SplashCubit(getIt<SplashRepo>()));
+    getIt.registerFactory(() => CertificatiesCubit(repo: getIt()));
     getIt.registerFactory(() => ProfileEditCubit(getIt<ProfileRepo>()));
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
