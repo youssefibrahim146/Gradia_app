@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -24,12 +24,12 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: ColorsManager.primary, width: 5),
+            border: Border.all(color: AppColors.primary, width: 5),
           ),
           child: Center(
             child: Text(
               course.code,
-              style: TextStyles.font20ExtraBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+              style: TextStyles.font20ExtraBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
             ),
           ),
         ),
@@ -38,7 +38,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
 
         Text(
           AppStrings.courseCode,
-          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
         ),
         8.verticalGap,
 
@@ -48,11 +48,11 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
             RichText(
               text: TextSpan(
                 text: '# ',
-                style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
+                style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary),
                 children: [
                   TextSpan(
                     text: course.code,
-                    style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+                    style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
                   ),
                 ],
               ),
@@ -74,12 +74,12 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
             8.horizontalGap,
             Text(
               AppStrings.teacherID,
-              style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+              style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
             ),
             12.horizontalGap,
             SvgPicture.asset(AppAssets.idbadge3),
             6.horizontalGap,
-            Text(course.instructor.code, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+            Text(course.instructor.code, style: TextStyles.font12Bold.copyWith(color: AppColors.primary)),
           ],
         ),
 
@@ -92,15 +92,15 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
         10.verticalGap,
         Text(
           AppStrings.courseDescription,
-          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
         ),
         10.verticalGap,
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
-            course.name.en,
-            style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
+            course.name.en!,
+            style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary),
           ),
         ),
 
@@ -108,7 +108,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(course.description.en, style: TextStyles.font10Medium.copyWith(color: ColorsManager.lightGray18)),
+          child: Text(course.description.en!, style: TextStyles.font10Medium.copyWith(color: AppColors.lightGray18)),
         ),
 
         8.verticalGap,
@@ -133,7 +133,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
                   Center(
                     child: Text(
                       'Free Preview Session ',
-                      style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary, decoration: TextDecoration.underline, decorationColor: ColorsManager.primary, decorationThickness: 1.8),
+                      style: TextStyles.font12Bold.copyWith(color: AppColors.primary, decoration: TextDecoration.underline, decorationColor: AppColors.primary, decorationThickness: 1.8),
                     ),
                   ),
                 ],
@@ -151,7 +151,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
         14.verticalGap,
         Text(
           AppStrings.coursePrice,
-          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+          style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
         ),
 
         10.verticalGap,
@@ -159,11 +159,11 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
           child: RichText(
             text: TextSpan(
               text: '100 ',
-              style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.primary),
+              style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary),
               children: [
                 TextSpan(
                   text: 'KWD',
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
                 ),
               ],
             ),

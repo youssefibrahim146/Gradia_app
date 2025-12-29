@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 
@@ -11,16 +11,16 @@ class PackageSelctionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(AppStrings.courseCode, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+        Text(AppStrings.courseCode, style: TextStyles.font16Bold.copyWith(color: AppColors.black)),
         8.verticalGap,
         RichText(
           text: TextSpan(
             text: '# ',
-            style: TextStyles.font24Bold.copyWith(color: ColorsManager.primary),
+            style: TextStyles.font24Bold.copyWith(color: AppColors.primary),
             children: [
               TextSpan(
                 text: 'M269',
-                style: TextStyles.font24Bold.copyWith(color: ColorsManager.black),
+                style: TextStyles.font24Bold.copyWith(color: AppColors.black),
               ),
             ],
           ),

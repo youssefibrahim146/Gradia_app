@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 
@@ -16,7 +16,7 @@ class LectureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 100,
-      decoration: BoxDecoration(color: ColorsManager.lightGray8, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: AppColors.lightGray8, borderRadius: BorderRadius.circular(22)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
@@ -29,7 +29,7 @@ class LectureCard extends StatelessWidget {
                 height: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
-                  gradient: const LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  gradient: const LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 ),
               ),
             ),
@@ -41,15 +41,15 @@ class LectureCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   16.verticalGap,
-                  Text(title, style: TextStyles.font10Bold.copyWith(color: ColorsManager.black)),
+                  Text(title, style: TextStyles.font10Bold.copyWith(color: AppColors.black)),
                   2.verticalGap,
 
-                  Text(duration, style: TextStyles.font8Regular.copyWith(color: ColorsManager.lightGray9)),
+                  Text(duration, style: TextStyles.font8Regular.copyWith(color: AppColors.lightGray9)),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Include", style: TextStyles.font8Bold.copyWith(color: ColorsManager.black)),
+                      Text("Include", style: TextStyles.font8Bold.copyWith(color: AppColors.black)),
                       Padding(padding: const EdgeInsets.only(top: 4, right: 4), child: SvgPicture.asset(AppAssets.lockOpen)),
                     ],
                   ),
@@ -62,7 +62,7 @@ class LectureCard extends StatelessWidget {
                         children: [
                           SvgPicture.asset(AppAssets.docs),
                           4.horizontalGap,
-                          Text("3 Doc.", style: TextStyles.font6Regular.copyWith(color: ColorsManager.lightGray10)),
+                          Text("3 Doc.", style: TextStyles.font6Regular.copyWith(color: AppColors.lightGray10)),
                         ],
                       ),
 
@@ -72,7 +72,7 @@ class LectureCard extends StatelessWidget {
                         children: [
                           SvgPicture.asset(AppAssets.linkk),
                           4.horizontalGap,
-                          Text("5 external links", style: TextStyles.font6Regular.copyWith(color: ColorsManager.lightGray10)),
+                          Text("5 external links", style: TextStyles.font6Regular.copyWith(color: AppColors.lightGray10)),
                         ],
                       ),
                     ],

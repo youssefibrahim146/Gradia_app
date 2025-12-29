@@ -16,7 +16,6 @@ class Routes {
   static const String cartEmpty = "/cartEmpty";
   static const String onBoarding = "/onBoarding";
   static const String assignment = "/assignment";
-  static const String profileEdit = "/profileEdit";
   static const String newPassword = "/newPassword";
   static const String certificate = "/certificate";
   static const String verification = "/verification";

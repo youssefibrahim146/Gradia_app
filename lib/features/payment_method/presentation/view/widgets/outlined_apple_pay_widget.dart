@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/theming/colors.dart';
 
 class OutlinedApplePayWidget extends StatelessWidget {
   const OutlinedApplePayWidget({super.key});
@@ -14,7 +14,7 @@ class OutlinedApplePayWidget extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: ColorsManager.black),
+        border: Border.all(color: AppColors.black),
         color: Colors.white,
       ),
       child: Center(child: Image.asset(AppAssets.applepay)),

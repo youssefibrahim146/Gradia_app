@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class OnboardingButtonWidget extends StatelessWidget {
+  final bool isLeft;
   final String title;
   final VoidCallback onPressed;
 
-  const OnboardingButtonWidget(this.title, {required this.onPressed, super.key});
+  const OnboardingButtonWidget(this.title, {this.isLeft = false, required this.onPressed, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +20,14 @@ class OnboardingButtonWidget extends StatelessWidget {
         ),
         child: Ink(
           decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
+            gradient: LinearGradient(colors: [isLeft ? context.mainDark : context.mainOrange, isLeft ? context.mainOrange : context.mainDark]),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: context.theme.colorScheme.primary),
+            border: Border.all(color: context.secondaryPrimary),
           ),
           child: Container(
             height: 50,
             alignment: Alignment.center,
-            child: Text(title, style: TextStyles.font20SemiBold.copyWith(color: context.theme.textTheme.bodyMedium?.color)),
+            child: Text(title, style: TextStyles.font20SemiBold.copyWith(color: context.mainWhite)),
           ),
         ),
       ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
 
 class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
   final String title;
@@ -41,11 +41,11 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
               child: RichText(
                 text: TextSpan(
                   text: title,
-                  style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                  style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                   children: [
                     TextSpan(
                       text: " *",
-                      style: TextStyle(color: ColorsManager.primary),
+                      style: TextStyle(color: AppColors.primary),
                     ),
                   ],
                 ),

@@ -1,6 +1,8 @@
 import 'package:gradia/core/shared/models/user_token_model.dart';
+import 'package:gradia/features/settings/data/setting_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class HiveHelper {
@@ -9,19 +11,24 @@ class HiveHelper {
   /// Boxes
   static const String _user = "user";
   static const String _token = "token";
+  static const String _setting = "setting";
   static const String _userData = "userData";
   static const String _userToken = "userToken";
+  static const String _userSetting = "userSetting";
 
   /// Initialization
   static Future<void> init() async {
     await Hive.initFlutter();
 
     /// Register Adapters
+    Hive.registerAdapter(SettingModelAdapter());
     Hive.registerAdapter(UserTokenModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataModelAdapter());
+    Hive.registerAdapter(UserProfileResponseDataProfilePicModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataLocalizedNameModelAdapter());
 
     /// Open Boxes
+    await Hive.openBox<SettingModel>(_userSetting);
     await Hive.openBox<UserTokenModel>(_userToken);
     await Hive.openBox<UserProfileResponseDataModel>(_userData);
   }
@@ -49,4 +56,16 @@ class HiveHelper {
 
   // Delete
   static Future<void> clearUser() async => await _userDataBox.delete(_user);
+
+  /// Setting Handle
+  static Box<SettingModel> get _userSettingBox => Hive.box<SettingModel>(_userSetting);
+
+  // Read
+  static SettingModel? get setting => _userSettingBox.get(_setting);
+
+  // Write
+  static Future<void> saveSetting(SettingModel model) async => await _userSettingBox.put(_setting, model);
+
+  // Delete
+  static Future<void> clearSetting() async => await _userSettingBox.delete(_setting);
 }

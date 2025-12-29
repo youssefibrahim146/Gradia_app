@@ -1,4 +1,5 @@
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
 import 'package:hive/hive.dart';
 
 part 'user_profile_response_data_model.g.dart';
@@ -20,11 +21,11 @@ class UserProfileResponseDataModel {
   @HiveField(6)
   String faculty;
   @HiveField(7)
-  String profilePic;
-  @HiveField(8)
   String university;
-  @HiveField(9)
+  @HiveField(8)
   List<String> specializations;
+  @HiveField(9)
+  UserProfileResponseDataProfilePicModel profilePic;
   @HiveField(10)
   final UserProfileResponseDataLocalizedNameModel username;
   @HiveField(11)
@@ -57,12 +58,12 @@ class UserProfileResponseDataModel {
       email: json["email"],
       gender: json["gender"],
       faculty: json["faculty"],
-      profilePic: json["profilePic"],
       university: json["university"],
       specializations: List<String>.from(json["Specializations"]),
       username: UserProfileResponseDataLocalizedNameModel.fromJson(json["username"]),
       lastname: UserProfileResponseDataLocalizedNameModel.fromJson(json["lastname"]),
       firstname: UserProfileResponseDataLocalizedNameModel.fromJson(json["firstname"]),
+      profilePic: UserProfileResponseDataProfilePicModel.fromJson(json["profilePic"] ?? {"key": "", "url": ""}),
     );
   }
 }

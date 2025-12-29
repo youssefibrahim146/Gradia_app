@@ -20,7 +20,7 @@ class CourseCardWidget extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: ColorsManager.primary, width: 1),
+            border: Border.all(color: AppColors.primary, width: 1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -30,8 +30,8 @@ class CourseCardWidget extends StatelessWidget {
                 height: 80,
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: ColorsManager.white,
-                  border: Border.all(color: ColorsManager.primary, width: 1),
+                  color: AppColors.white,
+                  border: Border.all(color: AppColors.primary, width: 1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(

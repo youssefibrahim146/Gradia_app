@@ -1,6 +1,6 @@
 class LocalizedTextModel {
-  final String ar;
-  final String en;
+  final String? ar;
+  final String? en;
 
   const LocalizedTextModel({required this.ar, required this.en});
 

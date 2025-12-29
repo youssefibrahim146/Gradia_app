@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/features/about/ui/widgets/about_widget.dart';
 import 'package:gradia/features/about/ui/widgets/simple_about.dart';
 
@@ -27,16 +27,16 @@ class AboutGradiaScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text('About Gradia App', style: TextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
+                    child: Text('About Gradia App', style: TextStyles.font16Bold.copyWith(color: AppColors.primary)),
                   ),
                   12.verticalGap,
-                  Text(maxLines: 1, 'Welcome to Gradia, Your Ultimate University Companion.', style: TextStyles.font12Bold.copyWith(color: ColorsManager.secondary)),
+                  Text(maxLines: 1, 'Welcome to Gradia, Your Ultimate University Companion.', style: TextStyles.font12Bold.copyWith(color: AppColors.secondary)),
 
                   10.verticalGap,
 
                   Text(
                     'Gradia is a smart, student-first platform designed to make university life easier, more connected, and more productive for students across Egypt. Whether you\'re at Gradia brings everything you need into one seamless experience.',
-                    style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary),
+                    style: TextStyles.font12Regular.copyWith(color: AppColors.secondary),
                   ),
 
                   16.verticalGap,
@@ -45,7 +45,7 @@ class AboutGradiaScreen extends StatelessWidget {
                   6.verticalGap,
                   Text(
                     'To empower university students by centralizing access to academic materials, collaboration tools, and personalized resources that support their academic success and personal growth.',
-                    style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary),
+                    style: TextStyles.font12Regular.copyWith(color: AppColors.secondary),
                   ),
 
                   18.verticalGap,
@@ -103,6 +103,6 @@ class AboutGradiaScreen extends StatelessWidget {
   }
 
   static Widget _sectionTitle(String title) {
-    return Text(title, style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary));
+    return Text(title, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary));
   }
 }

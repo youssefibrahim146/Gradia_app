@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class ProfileWidgets extends StatelessWidget {
@@ -16,7 +16,7 @@ class ProfileWidgets extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(60),
         ),
         child: Row(
@@ -24,7 +24,7 @@ class ProfileWidgets extends StatelessWidget {
             SvgPicture.asset(icon),
             6.horizontalGap,
             Expanded(
-              child: Text(text, style: TextStyles.font8Regular.copyWith(color: ColorsManager.white)),
+              child: Text(text, style: TextStyles.font8Regular.copyWith(color: AppColors.white)),
             ),
           ],
         ),

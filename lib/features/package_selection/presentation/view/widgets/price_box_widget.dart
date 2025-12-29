@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class PriceBoxWidget extends StatelessWidget {
@@ -17,20 +17,20 @@ class PriceBoxWidget extends StatelessWidget {
 
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: ColorsManager.primary, width: 1),
+          border: Border.all(color: AppColors.primary, width: 1),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: RichText(
             text: TextSpan(
               text: title,
-              style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary),
+              style: TextStyles.font12Bold.copyWith(color: AppColors.primary),
               children: [
                 TextSpan(
                   text: text,
-                  style: TextStyles.font12Bold.copyWith(color: ColorsManager.white),
+                  style: TextStyles.font12Bold.copyWith(color: AppColors.white),
                 ),
               ],
             ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -17,7 +17,7 @@ class ViewCertificateWidget extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: ColorsManager.primary, width: 1),
+        border: Border.all(color: AppColors.primary, width: 1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -30,7 +30,7 @@ class ViewCertificateWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  border: Border.all(color: ColorsManager.primary, width: 1),
+                  border: Border.all(color: AppColors.primary, width: 1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
@@ -99,7 +99,7 @@ class ViewCertificateWidget extends StatelessWidget {
           Container(
             height: 56,
             decoration: BoxDecoration(
-              border: Border.all(color: ColorsManager.lightGray15),
+              border: Border.all(color: AppColors.lightGray15),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Padding(

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
@@ -49,11 +48,11 @@ class TextFormFieldWidget extends StatelessWidget {
       initialValue: initValue,
       keyboardType: keyboardType,
       obscureText: obscureText ?? false,
-      cursorColor: ColorsManager.secondary,
+      cursorColor: context.whiteSecondary,
       textInputAction: TextInputAction.next,
       textAlign: textAlign ?? TextAlign.start,
       onTapOutside: (_) => context.hideKeyboard,
-      style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary),
+      style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
       decoration:
           decoration ??
           InputDecoration(
@@ -62,23 +61,31 @@ class TextFormFieldWidget extends StatelessWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             contentPadding: 12.horizontalEdgeInsets,
-            hintStyle: TextStyles.font12Regular.copyWith(color: ColorsManager.grey),
-            labelStyle: TextStyles.font12Regular.copyWith(color: ColorsManager.white),
+            hintStyle: TextStyles.font12Regular.copyWith(color: context.hint),
+            labelStyle: TextStyles.font12Regular.copyWith(color: context.mainWhite),
+            border: OutlineInputBorder(
+              borderRadius: 4.allBorderRadius,
+              borderSide: BorderSide(color: context.border),
+            ),
             enabledBorder: OutlineInputBorder(
               borderRadius: 4.allBorderRadius,
-              borderSide: BorderSide(color: ColorsManager.grey),
+              borderSide: BorderSide(color: context.border),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: 4.allBorderRadius,
-              borderSide: BorderSide(color: ColorsManager.secondary),
+              borderSide: BorderSide(color: context.border),
+            ),
+            disabledBorder: OutlineInputBorder(
+              borderRadius: 4.allBorderRadius,
+              borderSide: BorderSide(color: context.border),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: 4.allBorderRadius,
-              borderSide: BorderSide(color: Colors.red),
+              borderSide: BorderSide(color: context.mainRed),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: 4.allBorderRadius,
-              borderSide: BorderSide(color: Colors.red),
+              borderSide: BorderSide(color: context.mainRed),
             ),
           ),
     );

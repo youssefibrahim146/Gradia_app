@@ -5,7 +5,6 @@ import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
@@ -92,11 +91,11 @@ class SignUpStepOneWidgets extends StatelessWidget {
                         child: RichText(
                           text: TextSpan(
                             text: AppStrings.phoneNumber,
-                            style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                            style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                             children: [
                               TextSpan(
                                 text: " *",
-                                style: TextStyle(color: ColorsManager.primary),
+                                style: TextStyle(color: context.mainOrange),
                               ),
                             ],
                           ),
@@ -147,11 +146,11 @@ class SignUpStepOneWidgets extends StatelessWidget {
                   child: RichText(
                     text: TextSpan(
                       text: AppStrings.gender,
-                      style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                      style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                       children: [
                         TextSpan(
                           text: " *",
-                          style: TextStyle(color: ColorsManager.primary),
+                          style: TextStyle(color: context.mainOrange),
                         ),
                       ],
                     ),

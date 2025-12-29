@@ -1,10 +1,9 @@
 import "package:gradia/core/shared/models/localized_text_model.dart";
+import "package:gradia/features/auth/sign_up/data/models/sign_up_user_profile_pic_data_model.dart";
 
 class SignUpUserDataModel {
-  final String id;
   final String role;
   final String code;
-  final int version;
   final String phone;
   final String email;
   final String gender;
@@ -15,21 +14,19 @@ class SignUpUserDataModel {
   final String createdAt;
   final String updatedAt;
   final String university;
-  final String profilePic;
   final LocalizedTextModel lastname;
   final LocalizedTextModel username;
   final LocalizedTextModel firstname;
   final List<String> specializations;
+  final SignUpUserProfilePicDataModel profilePic;
 
   SignUpUserDataModel({
-    required this.id,
     required this.role,
     required this.code,
     required this.phone,
     required this.email,
     required this.gender,
     required this.faculty,
-    required this.version,
     required this.lastname,
     required this.username,
     required this.password,
@@ -45,11 +42,9 @@ class SignUpUserDataModel {
 
   factory SignUpUserDataModel.fromJson(Map<String, dynamic> json) {
     return SignUpUserDataModel(
-      id: json["_id"],
       code: json["code"],
       role: json["role"],
       phone: json["phone"],
-      version: json["__v"],
       email: json["email"],
       gender: json["gender"],
       faculty: json["faculty"],
@@ -58,12 +53,12 @@ class SignUpUserDataModel {
       createdAt: json["createdAt"],
       updatedAt: json["updatedAt"],
       university: json["university"],
-      profilePic: json["profilePic"],
       isConfirmed: json["isConfirmed"],
       lastname: LocalizedTextModel.fromJson(json["lastname"]),
       username: LocalizedTextModel.fromJson(json["username"]),
       firstname: LocalizedTextModel.fromJson(json["firstname"]),
       specializations: List<String>.from(json["Specializations"]),
+      profilePic: SignUpUserProfilePicDataModel.fromJson(json["profilePic"] ?? {"key": "", "url": ""}),
     );
   }
 }

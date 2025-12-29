@@ -12,6 +12,7 @@ import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_p
 import 'package:gradia/features/auth/new_password/ui/new_password_screen.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -26,7 +27,6 @@ import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
 import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
-import 'package:gradia/features/edit_profile/presentation/view/ui/edit_profile_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
@@ -40,7 +40,9 @@ import 'package:gradia/features/onboarding/ui/onboarding_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view/ui/package_selction_screen.dart';
 import 'package:gradia/features/package_selection/presentation/view_model/cubit/packege_selection_cubit.dart';
 import 'package:gradia/features/payment_method/presentation/view/ui/payment_method_screen.dart';
+import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
+import 'package:gradia/features/profile/logic/profile_update_image_cubit/profile_update_image_cubit.dart';
 import 'package:gradia/features/profile/ui/profile_screen.dart';
 import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
 import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
@@ -122,25 +124,12 @@ class AppRoutes {
         return BaseRoute(
           page: MultiBlocProvider(
             providers: [
-              BlocProvider(
-                create: (context) => DependencyInjection.getIt<SignUpCubit>(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    DependencyInjection.getIt<SignUpStepCubit>(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    DependencyInjection.getIt<SignUpGenderCubit>(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    DependencyInjection.getIt<SignUpSelectFileCubit>(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    DependencyInjection.getIt<SignUpSpecializationCubit>(),
-              ),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpStepCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpGenderCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpPoliciesCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSelectFileCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSpecializationCubit>()),
             ],
             child: SignUpScreen(),
           ),
@@ -203,18 +192,12 @@ class AppRoutes {
         return BaseRoute(
           page: MultiBlocProvider(
             providers: [
-              BlocProvider(
-                create: (context) =>
-                    DependencyInjection.getIt<ProfileEditModeCubit>(),
-              ),
+              BlocProvider(create: (context) => DependencyInjection.getIt<ProfileEditCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<ProfileEditModeCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<ProfileUpdateImageCubit>()),
             ],
             child: ProfileScreen(),
           ),
-          transitionType: RouteTransitionType.fade,
-        );
-      case Routes.profileEdit:
-        return BaseRoute(
-          page: EditProfileScreen(),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.courseRecordedVideoScreen:

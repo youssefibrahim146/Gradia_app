@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/helpers/image_cash_helper.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/utils/extensions/num_extension.dart';
 
 class CachedNetworkImageWidget extends StatelessWidget {
@@ -29,7 +29,7 @@ class CachedNetworkImageWidget extends StatelessWidget {
         );
       },
       errorWidget: (context, url, error) {
-        return Icon(Icons.error_outline_rounded, color: ColorsManager.white, size: 50.percentOf(size));
+        return Icon(Icons.error_outline_rounded, color: AppColors.white, size: 50.percentOf(size));
       },
     );
   }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -89,15 +89,15 @@ class CustomTextField extends StatelessWidget {
             obscureText: isPassword ?? false,
             decoration: InputDecoration(
               hintText: hintText ?? "",
-              hintStyle: TextStyles.font12Regular.copyWith(color: ColorsManager.grey),
+              hintStyle: TextStyles.font12Regular.copyWith(color: AppColors.grey),
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4),
-                borderSide: const BorderSide(color: ColorsManager.grey, width: 1),
+                borderSide: const BorderSide(color: AppColors.grey, width: 1),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4),
-                borderSide: BorderSide(color: ColorsManager.secondary, width: 1),
+                borderSide: BorderSide(color: AppColors.secondary, width: 1),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4),
@@ -108,7 +108,7 @@ class CustomTextField extends StatelessWidget {
                 borderSide: const BorderSide(color: Colors.red, width: 1),
               ),
               prefixIcon: prefixIcon,
-              suffixIcon: suffixIcon ?? (isSelect ? const Icon(Icons.arrow_drop_down, color: ColorsManager.lightGray2) : null),
+              suffixIcon: suffixIcon ?? (isSelect ? const Icon(Icons.arrow_drop_down, color: AppColors.lightGray2) : null),
             ),
           ),
         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -22,7 +22,7 @@ class WhishListWidget extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: ColorsManager.primary, width: 1),
+            border: Border.all(color: AppColors.primary, width: 1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -32,15 +32,15 @@ class WhishListWidget extends StatelessWidget {
                 height: 80,
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: ColorsManager.white,
-                  border: Border.all(color: ColorsManager.primary, width: 1),
+                  color: AppColors.white,
+                  border: Border.all(color: AppColors.primary, width: 1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
                   child: Text(
                     image,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
+                    style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: AppColors.black),
                   ),
                 ),
               ),
@@ -52,12 +52,12 @@ class WhishListWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.coursename,
-                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                      style: TextStyles.font8Light.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
                     ),
                     4.verticalGap,
                     Text(
                       title,
-                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
+                      style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: AppColors.secondary),
                     ),
                     8.verticalGap,
                     Row(
@@ -66,7 +66,7 @@ class WhishListWidget extends StatelessWidget {
                         4.horizontalGap,
                         Text(
                           courseCode,
-                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.primary),
+                          style: TextStyles.font10Regular.copyWith(fontWeight: FontWeight.w500, color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -83,11 +83,11 @@ class WhishListWidget extends StatelessWidget {
                   RichText(
                     text: TextSpan(
                       text: '100 ',
-                      style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black),
+                      style: TextStyles.font14SemiBold.copyWith(color: AppColors.black),
                       children: [
                         TextSpan(
                           text: 'KWD',
-                          style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.primary),
+                          style: TextStyles.font14SemiBold.copyWith(color: AppColors.primary),
                         ),
                       ],
                     ),

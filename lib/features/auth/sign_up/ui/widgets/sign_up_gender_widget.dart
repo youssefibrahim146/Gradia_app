@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 
@@ -30,17 +30,17 @@ class SignUpGenderWidget extends StatelessWidget {
             padding: 4.allEdgeInsets,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: isSelected ? ColorsManager.primary : ColorsManager.grey),
+              border: Border.all(color: isSelected ? context.mainOrange : context.border),
             ),
             child: AnimatedContainer(
               width: 12,
               height: 12,
               duration: 300.milSec,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: isSelected ? ColorsManager.primary : ColorsManager.grey),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: isSelected ? context.mainOrange : context.border),
             ),
           ),
           8.horizontalGap,
-          Text(title, style: TextStyles.font12Regular.copyWith(color: isSelected ? ColorsManager.primary : ColorsManager.grey)),
+          Text(title, style: TextStyles.font12Regular.copyWith(color: isSelected ? context.mainOrange : context.border)),
         ],
       ),
     );

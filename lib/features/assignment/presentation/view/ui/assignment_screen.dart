@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -30,7 +30,7 @@ class AssignmentScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: 16),
               child: Text(
                 AppStrings.myCourses,
-                style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+                style: TextStyles.font14SemiBold.copyWith(color: AppColors.black, fontWeight: FontWeight.bold),
               ),
             ),
 
@@ -59,7 +59,7 @@ class AssignmentScreen extends StatelessWidget {
                 margin: const EdgeInsets.only(top: 4),
                 width: 235,
                 height: 1,
-                decoration: BoxDecoration(color: ColorsManager.primary),
+                decoration: BoxDecoration(color: AppColors.primary),
               ),
             ),
 

@@ -5,6 +5,8 @@ class AppAssets {
   static const imagePath = 'assets/images';
 
   ///images
+  static const logoDark = "$imagePath/logoDark.png";
+  static const logoLight = "$imagePath/logoLight.png";
   static const aou = '$imagePath/aou.png';
   static const pdf = '$imagePath/pdf.png';
   static const logo = '$imagePath/logo.png';

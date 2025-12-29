@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 
@@ -18,11 +18,11 @@ class PaymentMethodWidget extends StatelessWidget {
             children: [
               TextSpan(
                 text: AppStrings.presshere,
-                style: TextStyles.font10Bold.copyWith(color: ColorsManager.primary),
+                style: TextStyles.font10Bold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
-          style: TextStyles.font10Bold.copyWith(color: ColorsManager.black),
+          style: TextStyles.font10Bold.copyWith(color: AppColors.black),
         ),
       ),
     );

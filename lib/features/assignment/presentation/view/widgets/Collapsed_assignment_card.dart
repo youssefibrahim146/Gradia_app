@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 
@@ -19,7 +19,7 @@ class CollapsedAssignmentCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: ColorsManager.secondary,
+              color: AppColors.secondary,
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(5), topRight: Radius.circular(5)),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -30,7 +30,7 @@ class CollapsedAssignmentCard extends StatelessWidget {
                   height: 66,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    gradient: const LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    gradient: const LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                   ),
                 ),
                 12.horizontalGap,
@@ -38,9 +38,9 @@ class CollapsedAssignmentCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(code, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(code, style: TextStyles.font20Medium.copyWith(color: AppColors.lightGray7)),
 
-                      Text(title, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(title, style: TextStyles.font20Medium.copyWith(color: AppColors.lightGray7)),
                     ],
                   ),
                 ),

@@ -3,7 +3,7 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/features/course/data/model/course_model.dart';
@@ -21,10 +21,7 @@ class CompletedCourseCard extends StatelessWidget {
       },
       child: Container(
         height: 61,
-        decoration: BoxDecoration(
-          color: ColorsManager.secondary,
-          borderRadius: BorderRadius.circular(10),
-        ),
+        decoration: BoxDecoration(color: AppColors.secondary, borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
@@ -32,11 +29,7 @@ class CompletedCourseCard extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [ColorsManager.primary, ColorsManager.secondary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 borderRadius: BorderRadius.circular(5),
               ),
               alignment: Alignment.center,
@@ -50,29 +43,16 @@ class CompletedCourseCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          course.code,
-                          style: TextStyles.font12Medium.copyWith(
-                            color: ColorsManager.white,
-                          ),
-                        ),
+                        Text(course.code, style: TextStyles.font12Medium.copyWith(color: AppColors.white)),
                         const SizedBox(height: 6),
-                        Text(
-                          course.name['en'] ?? '',
-                          style: TextStyles.font12Medium.copyWith(
-                            color: ColorsManager.white,
-                          ),
-                        ),
+                        Text(course.name['en'] ?? '', style: TextStyles.font12Medium.copyWith(color: AppColors.white)),
                       ],
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'View Certificate',
-                    style: TextStyles.font12Bold.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: ColorsManager.primary,
-                    ),
+                    style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.w600, color: AppColors.primary),
                   ),
                 ],
               ),
@@ -83,12 +63,7 @@ class CompletedCourseCard extends StatelessWidget {
               children: [
                 SvgPicture.asset(AppAssets.ellipse),
                 Center(
-                  child: Text(
-                    '${course.courseStudentCount}/${course.sectionStudentCount}',
-                    style: TextStyles.font12Medium.copyWith(
-                      color: ColorsManager.white,
-                    ),
-                  ),
+                  child: Text('${course.courseStudentCount}/${course.sectionStudentCount}', style: TextStyles.font12Medium.copyWith(color: AppColors.white)),
                 ),
               ],
             ),

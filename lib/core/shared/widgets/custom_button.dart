@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class CustomButton extends StatelessWidget {
   final dynamic title;
@@ -22,7 +22,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          backgroundColor: background ?? ColorsManager.primary,
+          backgroundColor: background ?? context.mainOrange,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {
@@ -35,7 +35,7 @@ class CustomButton extends StatelessWidget {
             }
           }
         },
-        child: title is Widget ? title : Text(title, style: TextStyles.font16Bold.copyWith(color: textColor ?? ColorsManager.white)),
+        child: title is Widget ? title : Text(title, style: TextStyles.font16Bold.copyWith(color: textColor ?? context.mainWhite)),
       ),
     );
   }
