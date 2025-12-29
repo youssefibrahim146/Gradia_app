@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class ActionCardWidgets extends StatelessWidget {
@@ -16,7 +16,7 @@ class ActionCardWidgets extends StatelessWidget {
           height: 145,
           width: 175,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(color: ColorsManager.lightGray8, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(color: AppColors.lightGray8, borderRadius: BorderRadius.circular(10)),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -24,7 +24,7 @@ class ActionCardWidgets extends StatelessWidget {
               4.verticalGap,
               Text(
                 text,
-                style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.w500),
+                style: TextStyles.font14SemiBold.copyWith(color: AppColors.black, fontWeight: FontWeight.w500),
               ),
             ],
           ),

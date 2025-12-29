@@ -2,7 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
 
@@ -57,7 +57,7 @@ class BannerHome extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   width: currentIndex == index ? 16 : 8,
                   height: 8,
-                  decoration: BoxDecoration(color: currentIndex == index ? ColorsManager.primary : ColorsManager.secondary, borderRadius: BorderRadius.circular(10)),
+                  decoration: BoxDecoration(color: currentIndex == index ? AppColors.primary : AppColors.secondary, borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             );
@@ -67,7 +67,7 @@ class BannerHome extends StatelessWidget {
           margin: const EdgeInsets.only(top: 12),
           width: 235,
           height: 3,
-          decoration: BoxDecoration(color: ColorsManager.primaryTransparent, borderRadius: BorderRadius.circular(2)),
+          decoration: BoxDecoration(color: AppColors.primaryTransparent, borderRadius: BorderRadius.circular(2)),
         ),
       ],
     );

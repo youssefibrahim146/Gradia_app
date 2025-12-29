@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class BottomProfile extends StatelessWidget {
@@ -20,7 +20,7 @@ class BottomProfile extends StatelessWidget {
         child: Container(
           height: 35,
           decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topCenter, end: Alignment.bottomRight),
+            gradient: LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topCenter, end: Alignment.bottomRight),
             borderRadius: BorderRadius.circular(60),
           ),
           child: ElevatedButton(
@@ -35,7 +35,7 @@ class BottomProfile extends StatelessWidget {
               children: [
                 SvgPicture.asset(icon),
                 6.horizontalGap,
-                Text(text, style: TextStyles.font10Regular.copyWith(color: ColorsManager.secondary)),
+                Text(text, style: TextStyles.font10Regular.copyWith(color: AppColors.secondary)),
               ],
             ),
           ),

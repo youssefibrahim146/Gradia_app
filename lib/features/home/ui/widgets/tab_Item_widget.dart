@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class TabItemWidget extends StatelessWidget {
@@ -15,9 +15,9 @@ class TabItemWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        border: Border.all(color: ColorsManager.primary),
+        border: Border.all(color: AppColors.primary),
 
-        gradient: isActive ? LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight) : null,
+        gradient: isActive ? LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight) : null,
 
         color: isActive ? null : Colors.white,
       ),

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/text_styles.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/center_error_show_courses.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/widgets/header_error_show_courses_widget.dart';
 
@@ -32,7 +32,7 @@ class ErrorShowCoursesScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 16),
                 child: Text(
                   AppStrings.myCourses,
-                  style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.black, fontWeight: FontWeight.bold),
+                  style: TextStyles.font14SemiBold.copyWith(color: AppColors.black, fontWeight: FontWeight.bold),
                 ),
               ),
               CenterErrorShowCourses(),
@@ -40,7 +40,7 @@ class ErrorShowCoursesScreen extends StatelessWidget {
               Center(
                 child: CustomButton(
                   title: AppStrings.addCourse,
-                  textColor: ColorsManager.secondary,
+                  textColor: AppColors.secondary,
                   onValid: () {
                     context.toNamed(Routes.course);
                   },

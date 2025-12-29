@@ -2,11 +2,11 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
-import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/widgets/action_card_widgets.dart';
 import 'package:gradia/features/course_recorded_vedio/presentation/view/widgets/material_item_widget.dart';
 import 'package:video_player/video_player.dart';
@@ -63,7 +63,7 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
               HeaderGradiaApp(),
               15.verticalGap,
 
-              Text(AppStrings.lecture1IntrotoDS, style: TextStyles.font16Bold.copyWith(color: ColorsManager.primary)),
+              Text(AppStrings.lecture1IntrotoDS, style: TextStyles.font16Bold.copyWith(color: AppColors.primary)),
 
               18.verticalGap,
 
@@ -73,7 +73,7 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
                       height: 155,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
-                        color: ColorsManager.black,
+                        color: AppColors.black,
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
@@ -90,7 +90,7 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(AppStrings.relatedMaterials, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+                child: Text(AppStrings.relatedMaterials, style: TextStyles.font12Bold.copyWith(color: AppColors.primary)),
               ),
               15.verticalGap,
 
@@ -101,7 +101,7 @@ class _CourseRecordedVedioScreenState extends State<CourseRecordedVedioScreen> {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(AppStrings.courseReviewQuestions, style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary)),
+                child: Text(AppStrings.courseReviewQuestions, style: TextStyles.font12Bold.copyWith(color: AppColors.primary)),
               ),
 
               15.verticalGap,

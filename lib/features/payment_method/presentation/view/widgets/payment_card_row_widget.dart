@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class PaymentCardRowWidget extends StatelessWidget {
@@ -24,7 +24,7 @@ class PaymentCardRowWidget extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: ColorsManager.black),
+            border: Border.all(color: AppColors.black),
             color: Colors.white,
           ),
           child: Row(
@@ -36,9 +36,9 @@ class PaymentCardRowWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     16.verticalGap,
-                    Text(title, style: TextStyles.font12Medium.copyWith(color: ColorsManager.black)),
+                    Text(title, style: TextStyles.font12Medium.copyWith(color: AppColors.black)),
                     2.verticalGap,
-                    Text(subtitle, style: TextStyles.font10Medium.copyWith(color: ColorsManager.primary)),
+                    Text(subtitle, style: TextStyles.font10Medium.copyWith(color: AppColors.primary)),
                   ],
                 ),
               ),
@@ -46,11 +46,11 @@ class PaymentCardRowWidget extends StatelessWidget {
               RichText(
                 text: TextSpan(
                   text: '....',
-                  style: TextStyles.font20Medium.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.black),
+                  style: TextStyles.font20Medium.copyWith(fontWeight: FontWeight.bold, color: AppColors.black),
                   children: [
                     TextSpan(
                       text: '1234',
-                      style: TextStyles.font12Medium.copyWith(color: ColorsManager.black),
+                      style: TextStyles.font12Medium.copyWith(color: AppColors.black),
                     ),
                   ],
                 ),

@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gradia/core/helpers/device_fingerprint_healper.dart';
 import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/core/shared/models/localized_text_model.dart';
+import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/auth/sign_up/data/models/sign_up_request_model.dart';
 import 'package:gradia/features/auth/sign_up/data/models/sign_up_response_model.dart';
 import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
@@ -22,6 +23,7 @@ class SignUpCubit extends Cubit<SignUpState> {
   String email = "";
   String faculty = "";
   String password = "";
+  bool policies = false;
   String gender = "male";
   String repassword = "";
   String lastNameAr = "";
@@ -38,34 +40,34 @@ class SignUpCubit extends Cubit<SignUpState> {
   final GlobalKey<FormState> stepTwoFormKey = GlobalKey<FormState>();
 
   Future<void> signUp() async {
-    emit(SignUpState.loading());
-    String deviceId = await DeviceFingerprintHelper.getDeviceFingerprint();
+    if (policies) {
+      emit(SignUpState.loading());
+      String deviceId = await DeviceFingerprintHelper.getDeviceFingerprint();
 
-    SignUpRequestModel request = SignUpRequestModel(
-      email: email,
-      gender: gender,
-      faculty: faculty,
-      password: password,
-      deviceId: deviceId,
-      civilIdPic: civilIdPic,
-      university: university,
-      specializations: specializations,
-      phone: phoneNumberCode + phoneNumber,
-      lastname: LocalizedTextModel(ar: lastNameAr, en: lastNameEn),
-      firstname: LocalizedTextModel(ar: firstNameAr, en: firstNameEn),
-    );
-    ApiResult<SignUpResponseModel> response = await _repo.signUp(request);
-    response.when(
-      success: (data) {
-        emit(SignUpState.success(data));
-      },
-      failure: (message) {
-        emit(SignUpState.failure(message.toString()));
-      },
-    );
-  }
-
-  void refresh() {
-    emit(state);
+      SignUpRequestModel request = SignUpRequestModel(
+        email: email,
+        gender: gender,
+        faculty: faculty,
+        password: password,
+        deviceId: deviceId,
+        civilIdPic: civilIdPic,
+        university: university,
+        specializations: specializations,
+        phone: phoneNumberCode + phoneNumber,
+        lastname: LocalizedTextModel(ar: lastNameAr, en: lastNameEn),
+        firstname: LocalizedTextModel(ar: firstNameAr, en: firstNameEn),
+      );
+      ApiResult<SignUpResponseModel> response = await _repo.signUp(request);
+      response.when(
+        success: (data) {
+          emit(SignUpState.success(data));
+        },
+        failure: (message) {
+          emit(SignUpState.failure(message.toString()));
+        },
+      );
+    } else {
+      "PLease make sure that you agree to out terms first".showToast;
+    }
   }
 }

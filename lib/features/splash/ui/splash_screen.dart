@@ -21,8 +21,8 @@ class SplashScreen extends StatelessWidget {
         },
         child: Center(
           child: Hero(
-            tag: "splashLogo",
-            child: Image.asset(AppAssets.splash, width: 85.percentOf(context.screenWidth)),
+            tag: "logo",
+            child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
           ),
         ),
       ),

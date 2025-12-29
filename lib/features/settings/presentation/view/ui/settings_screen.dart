@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/cubit/theme_cubit.dart';
-import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_gradia_app.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/utils/constants/app_assets.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/settings/presentation/view/widgets/item.dart';
 import 'package:gradia/features/settings/presentation/view/widgets/item_with_arrow.dart';
 
@@ -46,14 +44,14 @@ class SettingsScreen extends StatelessWidget {
                 child: Divider(color: theme.colorScheme.secondary),
               ),
 
-              ItemWithArrow(
-                icon: AppAssets.mode,
-                title: AppStrings.mode,
-                value: context.watch<ThemeCubit>().isDarkMode ? AppStrings.light : AppStrings.dark,
-                onTap: () {
-                  context.read<ThemeCubit>().toggleTheme();
-                },
-              ),
+              // ItemWithArrow(
+              //   icon: AppAssets.mode,
+              //   title: AppStrings.mode,
+              //   value: context.watch<ThemeCubit>().isDarkMode ? AppStrings.light : AppStrings.dark,
+              //   onTap: () {
+              //     context.read<ThemeCubit>().toggleTheme();
+              //   },
+              // ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 50),
                 child: Divider(color: theme.colorScheme.secondary),

@@ -30,11 +30,9 @@ class SplashRepo {
 
       UserProfileResponseModel userProfileResponse = UserProfileResponseModel.fromJson(response);
       return ApiResult.success(userProfileResponse);
-    } on ServerException catch (e, s) {
-      print(s);
+    } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
-    } catch (e, s) {
-      print(s);
+    } catch (e) {
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
@@ -11,19 +10,13 @@ import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cub
 import 'package:gradia/features/onboarding/ui/widgets/onboarding_button_widget.dart';
 import 'package:gradia/features/onboarding/ui/widgets/onboarding_page_indicator_widget.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
-
-class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     OnboardingCubit cubit = context.read<OnboardingCubit>();
     return Scaffold(
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -31,8 +24,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: 8.topEdgeInsets,
               child: Hero(
-                tag: "splashLogo",
-                child: Image.asset(AppAssets.splash, width: 85.percentOf(context.screenWidth)),
+                tag: "logo",
+                child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
               ),
             ),
             Expanded(
@@ -49,6 +42,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ? Alignment.center
                           : Alignment.centerLeft;
                       return Column(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Padding(
                             padding: 10.horizontalEdgeInsets,
@@ -65,17 +60,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-              decoration: BoxDecoration(color: context.theme.colorScheme.secondary, borderRadius: 0.onlyBorderRadius(topLeft: 30, topRight: 30)),
+              decoration: BoxDecoration(color: context.primarySecondary, borderRadius: 0.onlyBorderRadius(topLeft: 30, topRight: 30)),
               child: BlocBuilder<OnboardingCubit, int>(
                 builder: (context, index) {
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(cubit.pages[index].title, style: TextStyles.font20ExtraBold.copyWith(color: context.theme.colorScheme.primary)),
+                      Text(cubit.pages[index].title, style: TextStyles.font20ExtraBold.copyWith(color: context.secondaryPrimary)),
                       16.verticalGap,
                       Text(
                         cubit.pages[index].subTitle,
-                        style: TextStyles.font12Regular.copyWith(color: ColorsManager.white),
+                        style: TextStyles.font12Regular.copyWith(color: context.mainWhite),
                         textAlign: TextAlign.center,
                       ),
                       20.verticalGap,
@@ -87,6 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           if (index > 0)
                             OnboardingButtonWidget(
                               "Back",
+                              isLeft: true,
                               onPressed: () {
                                 cubit.pageController.previousPage(duration: 400.milSec, curve: Curves.easeInOut);
                                 cubit.navigateToPreviousPage();

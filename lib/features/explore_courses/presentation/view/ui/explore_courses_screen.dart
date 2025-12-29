@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -33,7 +33,7 @@ class ExploreCoursesScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(AppStrings.offeredCourses, style: TextStyles.font20Bold.copyWith(color: ColorsManager.secondary)),
+                child: Text(AppStrings.offeredCourses, style: TextStyles.font20Bold.copyWith(color: AppColors.secondary)),
               ),
 
               8.verticalGap,
@@ -46,7 +46,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                       width: 300,
                       height: 50,
                       decoration: BoxDecoration(
-                        border: Border.all(color: ColorsManager.primary, width: 2),
+                        border: Border.all(color: AppColors.primary, width: 2),
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Row(
@@ -56,7 +56,7 @@ class ExploreCoursesScreen extends StatelessWidget {
                           5.horizontalGap,
                           Text(
                             AppStrings.searchHere,
-                            style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w300, color: ColorsManager.lightGray17),
+                            style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w300, color: AppColors.lightGray17),
                           ),
                         ],
                       ),
@@ -102,7 +102,7 @@ class ExploreCoursesScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: CustomButton(width: 360, title: AppStrings.saveandpay, background: ColorsManager.lightGray16),
+                child: CustomButton(width: 360, title: AppStrings.saveandpay, background: AppColors.lightGray16),
               ),
 
               15.verticalGap,

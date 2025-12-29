@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/text_styles.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/whish_list/presentation/view/widgets/whish_list_widget.dart';
 
 class WhishListScreen extends StatelessWidget {
@@ -28,7 +28,7 @@ class WhishListScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.wishlistedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
               ),
 
@@ -41,7 +41,7 @@ class WhishListScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.57,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: ColorsManager.lightGray15, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(color: AppColors.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: ListView(
                     children: [
                       WhishListWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
@@ -58,7 +58,7 @@ class WhishListScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: CustomButton(width: 360, title: AppStrings.addtoPay, background: ColorsManager.lightGray16),
+                child: CustomButton(width: 360, title: AppStrings.addtoPay, background: AppColors.lightGray16),
               ),
 
               8.verticalGap,

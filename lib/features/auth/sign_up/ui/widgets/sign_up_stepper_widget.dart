@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
 
@@ -19,7 +18,7 @@ class SignUpStepperWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _stepperStartEndWidget(context, ColorsManager.primary),
+            _stepperStartEndWidget(context, context.mainOrange),
             AnimatedContainer(
               height: 2,
               duration: 1.sec,
@@ -27,13 +26,13 @@ class SignUpStepperWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    ColorsManager.primary,
-                    state.when(stepOne: () => ColorsManager.secondary, stepTwo: () => ColorsManager.primary),
+                    context.mainOrange,
+                    state.when(stepOne: () => context.whiteSecondary, stepTwo: () => context.mainOrange),
                   ],
                 ),
               ),
             ),
-            _stepperStartEndWidget(context, state.when(stepOne: () => ColorsManager.secondary, stepTwo: () => ColorsManager.primary)),
+            _stepperStartEndWidget(context, state.when(stepOne: () => context.whiteSecondary, stepTwo: () => context.mainOrange)),
           ],
         ),
         _stepperTextWidget(context, AppStrings.spec),
@@ -48,7 +47,7 @@ class SignUpStepperWidget extends StatelessWidget {
         child: Text(
           title,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: ColorsManager.primary),
+          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: context.mainOrange),
         ),
       ),
     );

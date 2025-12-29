@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
@@ -20,24 +20,18 @@ class AuthBackgroundWidget extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.bottomLeft,
-                child: Image.asset(
-                  AppAssets.frameAuth,
-                  fit: BoxFit.cover,
-                  width: 60.percentOf(context.screenWidth),
-                  color: context.theme.brightness == Brightness.dark ? Colors.black : null,
-                  colorBlendMode: context.theme.brightness == Brightness.dark ? BlendMode.saturation : null,
-                ),
+                child: Image.asset(AppAssets.frameAuth, fit: BoxFit.cover, width: 60.percentOf(context.screenWidth)),
               ),
               Padding(
                 padding: 12.bottomEdgeInsets,
                 child: RichText(
                   text: TextSpan(
                     text: "Developed By ",
-                    style: TextStyles.font12Regular.copyWith(color: ColorsManager.primary),
+                    style: TextStyles.font12Regular.copyWith(color: AppColors.primary),
                     children: [
                       TextSpan(
                         text: "Heda Firm",
-                        style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary),
+                        style: TextStyles.font12Medium.copyWith(color: AppColors.primary),
                       ),
                     ],
                   ),

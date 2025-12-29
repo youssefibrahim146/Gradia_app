@@ -8,7 +8,6 @@ import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
-import 'package:gradia/core/theming/colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -25,80 +24,84 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: context.theme.scaffoldBackgroundColor,
-      body: Stack(
-        children: [
-          AuthBackgroundWidget(),
-          BlocListener<LoginCubit, LoginState>(
-            listener: (context, state) => state.whenOrNull(failure: (message) => message.showToast, success: (_) => context.toNamedAndRemoveAll(Routes.splash)),
-            child: SingleChildScrollView(
-              padding: 16.allEdgeInsets,
-              child: Form(
-                key: cubit.formKey,
-                child: Column(
-                  children: [
-                    Hero(
-                      tag: "splashLogo",
-                      child: Image.asset(AppAssets.splash, width: 75.percentOf(context.screenWidth)),
-                    ),
-                    10.verticalGap,
-                    Text(AppStrings.welcometoGradia, style: TextStyles.font16Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                    4.verticalGap,
-                    Text(AppStrings.pleaseLogInUsingTheBelowForm, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                    16.verticalGap,
-                    Text(AppStrings.loginAsStudent, style: TextStyles.font14SemiBold.copyWith(color: ColorsManager.primary)),
-                    16.verticalGap,
-                    AuthEmailFieldWidget(
-                      initValue: cubit.email,
-                      onChanged: (value) {
-                        cubit.email = value ?? "";
-                        if (cubit.isTaped) cubit.formKey.currentState?.validate();
-                      },
-                    ),
-                    16.verticalGap,
-                    AuthPasswordFieldWidget(
-                      AppStrings.password,
-                      initValue: cubit.password,
-                      onChanged: (value) {
-                        cubit.password = value ?? "";
-                        if (cubit.isTaped) cubit.formKey.currentState?.validate();
-                      },
-                    ),
-                    5.verticalGap,
-                    SizedBox(
-                      width: 80.percentOf(context.screenWidth),
-                      child: Align(
-                        alignment: AlignmentGeometry.centerRight,
-                        child: InkWell(
-                          onTap: () => context.toNamed(Routes.forgetPassword),
-                          child: Text(AppStrings.forgetYourPassword, style: TextStyles.font10Regular.copyWith(color: ColorsManager.orange)),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            AuthBackgroundWidget(),
+            BlocListener<LoginCubit, LoginState>(
+              listener: (context, state) => state.whenOrNull(failure: (message) => message.showToast, success: (_) => context.toNamedAndRemoveAll(Routes.splash)),
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: 16.allEdgeInsets,
+                  child: Form(
+                    key: cubit.formKey,
+                    child: Column(
+                      children: [
+                        Hero(
+                          tag: "logo",
+                          child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 75.percentOf(context.screenWidth)),
                         ),
-                      ),
-                    ),
-                    12.verticalGap,
-                    BlocBuilder<LoginCubit, LoginState>(
-                      builder: (context, state) {
-                        return CustomButton(
-                          formKey: cubit.formKey,
-                          onValid: () => cubit.login(),
-                          onClick: () => cubit.isTaped = true,
-                          title: state.maybeWhen(
-                            orElse: () => AppStrings.login,
-                            loading: () => Padding(
-                              padding: 8.allEdgeInsets,
-                              child: CircularProgressIndicator(color: ColorsManager.white),
+                        16.verticalGap,
+                        Text(AppStrings.welcometoGradia, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                        4.verticalGap,
+                        Text(AppStrings.pleaseLogInUsingTheBelowForm, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                        16.verticalGap,
+                        Text(AppStrings.loginAsStudent, style: TextStyles.font14SemiBold.copyWith(color: context.mainOrange)),
+                        16.verticalGap,
+                        AuthEmailFieldWidget(
+                          initValue: cubit.email,
+                          onChanged: (value) {
+                            cubit.email = value ?? "";
+                            if (cubit.isTaped) cubit.formKey.currentState?.validate();
+                          },
+                        ),
+                        16.verticalGap,
+                        AuthPasswordFieldWidget(
+                          AppStrings.password,
+                          initValue: cubit.password,
+                          onChanged: (value) {
+                            cubit.password = value ?? "";
+                            if (cubit.isTaped) cubit.formKey.currentState?.validate();
+                          },
+                        ),
+                        5.verticalGap,
+                        SizedBox(
+                          width: 80.percentOf(context.screenWidth),
+                          child: Align(
+                            alignment: AlignmentGeometry.centerRight,
+                            child: InkWell(
+                              onTap: () => context.toNamed(Routes.forgetPassword),
+                              child: Text(AppStrings.forgetYourPassword, style: TextStyles.font10Regular.copyWith(color: context.mainOrange)),
                             ),
                           ),
-                        );
-                      },
+                        ),
+                        12.verticalGap,
+                        BlocBuilder<LoginCubit, LoginState>(
+                          builder: (context, state) {
+                            return CustomButton(
+                              formKey: cubit.formKey,
+                              onValid: () => cubit.login(),
+                              onClick: () => cubit.isTaped = true,
+                              title: state.maybeWhen(
+                                orElse: () => AppStrings.login,
+                                loading: () => Padding(
+                                  padding: 8.allEdgeInsets,
+                                  child: CircularProgressIndicator(color: context.mainWhite),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        16.verticalGap,
+                        AuthBottomHint(hint: AppStrings.dontHaveAccount, link: AppStrings.signUp, onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
+                      ],
                     ),
-                    16.verticalGap,
-                    AuthBottomHint(hint: AppStrings.dontHaveAccount, link: AppStrings.signUp, onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

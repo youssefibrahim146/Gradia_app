@@ -11,6 +11,7 @@ import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_p
 import 'package:gradia/features/auth/sign_up/data/repos/sign_up_repo.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
@@ -23,7 +24,10 @@ import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.d
 import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
 import 'package:gradia/features/home/logic/banners_cubit/banners_cubit.dart';
 import 'package:gradia/features/onboarding/logic/onboarding_cubit/onboarding_cubit.dart';
+import 'package:gradia/features/profile/data/repos/profile_repo.dart';
+import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
+import 'package:gradia/features/profile/logic/profile_update_image_cubit/profile_update_image_cubit.dart';
 import 'package:gradia/features/splash/data/repos/splash_repo.dart';
 import 'package:gradia/features/splash/logic/refresh_token_cubit/splash_cubit.dart';
 
@@ -36,9 +40,10 @@ class DependencyInjection {
     // repositories
     getIt.registerLazySingleton(() => LoginRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => SignUpRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => SplashRepo(getIt<ApiConsumer>()));
+    getIt.registerLazySingleton(() => ProfileRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => CourseRepo(api: getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => NewPasswordRepo(getIt<ApiConsumer>()));
-    getIt.registerLazySingleton(() => SplashRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ForgetPasswordRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => VerificationCodeRepo(getIt<ApiConsumer>()));
     getIt.registerLazySingleton(() => ExploreCoursesRepo(api: getIt<ApiConsumer>()));
@@ -48,13 +53,16 @@ class DependencyInjection {
     getIt.registerFactory(() => OnboardingCubit());
     getIt.registerFactory(() => SignUpStepCubit());
     getIt.registerFactory(() => SignUpGenderCubit());
+    getIt.registerFactory(() => SignUpPoliciesCubit());
     getIt.registerFactory(() => ProfileEditModeCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
+    getIt.registerFactory(() => ProfileUpdateImageCubit());
     getIt.registerFactory(() => CourseCubit(repo: getIt()));
     getIt.registerFactory(() => SignUpSpecializationCubit());
     getIt.registerFactory(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
     getIt.registerFactory(() => SplashCubit(getIt<SplashRepo>()));
+    getIt.registerFactory(() => ProfileEditCubit(getIt<ProfileRepo>()));
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => ExploreCoursesCubit(repo: getIt<ExploreCoursesRepo>()));
     getIt.registerFactoryParam<VerificationCodeCubit, List<String>, void>((params, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: params[0]));

@@ -4,7 +4,7 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -37,7 +37,7 @@ class PackageSelctionScreen extends StatelessWidget {
                   16.verticalGap,
 
                   Center(
-                    child: Text("M269 Payment Details", style: TextStyles.font20Bold.copyWith(color: ColorsManager.secondary)),
+                    child: Text("M269 Payment Details", style: TextStyles.font20Bold.copyWith(color: AppColors.secondary)),
                   ),
 
                   16.verticalGap,
@@ -45,7 +45,7 @@ class PackageSelctionScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      border: Border.all(color: ColorsManager.primary, width: 1),
+                      border: Border.all(color: AppColors.primary, width: 1),
                     ),
                     child: Column(
                       children: [
@@ -58,8 +58,8 @@ class PackageSelctionScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Checkbox(value: state.selectAll, activeColor: ColorsManager.primary, onChanged: (v) => cubit.toggleSelectAll(v!)),
-                            Text("Select all", style: TextStyles.font12Medium.copyWith(color: ColorsManager.black)),
+                            Checkbox(value: state.selectAll, activeColor: AppColors.primary, onChanged: (v) => cubit.toggleSelectAll(v!)),
+                            Text("Select all", style: TextStyles.font12Medium.copyWith(color: AppColors.black)),
                           ],
                         ),
 
@@ -81,30 +81,30 @@ class PackageSelctionScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                     decoration: BoxDecoration(
                       gradient: state.total == 0
-                          ? LinearGradient(colors: [ColorsManager.lightGray12, ColorsManager.lightGray12])
-                          : LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                      color: ColorsManager.lightGray12,
+                          ? LinearGradient(colors: [AppColors.lightGray12, AppColors.lightGray12])
+                          : LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                      color: AppColors.lightGray12,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(AppStrings.checkout, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.white)),
+                          Text(AppStrings.checkout, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? AppColors.lightGray13 : AppColors.white)),
                           4.horizontalGap,
-                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? AppColors.black : null),
                           4.horizontalGap,
-                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? AppColors.black : null),
                           4.horizontalGap,
-                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? AppColors.black : null),
                           4.horizontalGap,
-                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? AppColors.black : null),
                           4.horizontalGap,
-                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? ColorsManager.black : null),
+                          SvgPicture.asset(AppAssets.arrowbottompath, color: state.total != 0 ? AppColors.black : null),
                           2.horizontalGap,
 
-                          Text('${state.total} ', style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray13 : ColorsManager.black)),
-                          Text(AppStrings.kWD, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? ColorsManager.lightGray14 : ColorsManager.white)),
+                          Text('${state.total} ', style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? AppColors.lightGray13 : AppColors.black)),
+                          Text(AppStrings.kWD, style: TextStyles.font18Bold.copyWith(color: state.total == 0 ? AppColors.lightGray14 : AppColors.white)),
                         ],
                       ),
                     ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/theming/colors.dart';
 
 class BigKnetButtonWidget extends StatelessWidget {
   const BigKnetButtonWidget({super.key});
@@ -12,7 +12,7 @@ class BigKnetButtonWidget extends StatelessWidget {
       width: width,
       height: 86,
       margin: const EdgeInsets.symmetric(vertical: 18),
-      decoration: BoxDecoration(color: ColorsManager.blue, borderRadius: BorderRadius.circular(15)),
+      decoration: BoxDecoration(color: AppColors.blue, borderRadius: BorderRadius.circular(15)),
       alignment: Alignment.center,
       child: Image.asset(AppAssets.netpay),
     );

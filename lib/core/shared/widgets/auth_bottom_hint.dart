@@ -16,17 +16,12 @@ class AuthBottomHint extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(hint, style: TextStyles.font12Regular.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+            Text(hint, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
             InkWell(
               onTap: onLinkTap,
               child: Text(
                 link,
-                style: TextStyles.font12Bold.copyWith(
-                  decorationThickness: 1.5,
-                  decoration: TextDecoration.underline,
-                  color: context.theme.textTheme.bodySmall?.color,
-                  decorationColor: context.theme.textTheme.bodySmall?.color,
-                ),
+                style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, decoration: TextDecoration.underline, color: context.whiteSecondary, decorationColor: context.whiteSecondary),
               ),
             ),
           ],

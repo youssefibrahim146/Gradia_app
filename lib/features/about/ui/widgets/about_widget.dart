@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 
 class AboutWidget extends StatelessWidget {
@@ -16,7 +16,7 @@ class AboutWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('• ', style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary)),
+          Text('• ', style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
           4.verticalGap,
           Icon(icon, size: 20),
           4.verticalGap,
@@ -24,9 +24,9 @@ class AboutWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary)),
+                Text(title, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
                 4.verticalGap,
-                Text(description, style: TextStyles.font12Regular.copyWith(color: ColorsManager.secondary)),
+                Text(description, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
               ],
             ),
           ),

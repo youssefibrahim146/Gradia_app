@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 
@@ -17,16 +17,16 @@ class SectionCardWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
       decoration: BoxDecoration(
-        border: Border.all(color: ColorsManager.secondary, width: 1),
+        border: Border.all(color: AppColors.secondary, width: 1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+          Text(title, style: TextStyles.font16Bold.copyWith(color: AppColors.black)),
           Row(
             children: [
-              Checkbox(value: isSelected, activeColor: ColorsManager.primary, onChanged: (_) => onTap()),
+              Checkbox(value: isSelected, activeColor: AppColors.primary, onChanged: (_) => onTap()),
               SvgPicture.asset(AppAssets.arrowdown),
             ],
           ),

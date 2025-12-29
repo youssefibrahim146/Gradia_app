@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
-import 'package:gradia/core/theming/text_styles.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/theming/app_colors.dart';
+import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/features/certificate/presentation/view/widgets/course_card_widget.dart';
 
 class CertificateScreen extends StatelessWidget {
@@ -29,7 +29,7 @@ class CertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
               ),
 
@@ -42,7 +42,7 @@ class CertificateScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.57,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: ColorsManager.lightGray15, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(color: AppColors.lightGray15, borderRadius: BorderRadius.circular(15)),
                   child: ListView(
                     children: [
                       CourseCardWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
@@ -70,10 +70,10 @@ class CertificateScreen extends StatelessWidget {
                   child: Ink(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
-                      gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
+                      gradient: const LinearGradient(colors: [AppColors.secondary, AppColors.primary]),
                     ),
                     child: Center(
-                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: ColorsManager.white)),
+                      child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: AppColors.white)),
                     ),
                   ),
                 ),

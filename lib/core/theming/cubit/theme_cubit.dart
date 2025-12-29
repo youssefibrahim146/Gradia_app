@@ -1,31 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'theme_state.dart';
 
-class ThemeCubit extends Cubit<ThemeState> {
-  ThemeCubit() : super(ThemeInitial()) {
-    _loadTheme();
+class ThemeDataCubit extends Cubit<ThemeMode> {
+  ThemeMode currentTheme;
+
+  ThemeDataCubit(this.currentTheme) : super(currentTheme);
+
+  void toggleTheme() {
+    if (state == ThemeMode.system) {
+      final brightness = SchedulerBinding.instance.platformDispatcher.platformBrightness;
+      emit(brightness == Brightness.dark ? ThemeMode.light : ThemeMode.dark);
+    } else {
+      emit(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+    }
   }
 
-  static const String _key = 'isDarkMode';
-
-  bool _isDarkMode = false;
-
-  bool get isDarkMode => _isDarkMode;
-
-  ThemeMode get currentTheme => _isDarkMode ? ThemeMode.dark : ThemeMode.light;
-
-  Future<void> _loadTheme() async {
-    final prefs = await SharedPreferences.getInstance();
-    _isDarkMode = prefs.getBool(_key) ?? false;
-    emit(ThemeChanged(currentTheme));
-  }
-
-  Future<void> toggleTheme() async {
-    final prefs = await SharedPreferences.getInstance();
-    _isDarkMode = !_isDarkMode;
-    await prefs.setBool(_key, _isDarkMode);
-    emit(ThemeChanged(currentTheme));
+  void setTheme(ThemeMode mode) {
+    emit(mode);
   }
 }

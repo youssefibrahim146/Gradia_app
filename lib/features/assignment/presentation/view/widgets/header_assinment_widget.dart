@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -23,7 +23,7 @@ class HeaderAssignmentWidget extends StatelessWidget {
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.only(left: 16, right: 16, top: 1, bottom: 1),
-                backgroundColor: ColorsManager.primary,
+                backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               onPressed: () {},
@@ -31,7 +31,7 @@ class HeaderAssignmentWidget extends StatelessWidget {
                 children: [
                   Icon(Icons.arrow_back_ios_outlined, color: theme.textTheme.bodySmall?.color, size: 10),
                   4.horizontalGap,
-                  Text(AppStrings.back, style: TextStyles.font16Bold.copyWith(color: ColorsManager.black)),
+                  Text(AppStrings.back, style: TextStyles.font16Bold.copyWith(color: AppColors.black)),
                 ],
               ),
             ),

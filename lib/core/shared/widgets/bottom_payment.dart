@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 
@@ -18,7 +18,7 @@ class BottomPayment extends StatelessWidget {
         Center(
           child: Text(
             AppStrings.technicalSupport,
-            style: TextStyles.font12Bold.copyWith(color: ColorsManager.primary, decoration: TextDecoration.underline, decorationColor: ColorsManager.primary, decorationThickness: 1.8),
+            style: TextStyles.font12Bold.copyWith(color: AppColors.primary, decoration: TextDecoration.underline, decorationColor: AppColors.primary, decorationThickness: 1.8),
           ),
         ),
       ],

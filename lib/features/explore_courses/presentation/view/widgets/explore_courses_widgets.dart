@@ -3,7 +3,7 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -24,7 +24,7 @@ class ExploreCoursesWidgets extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              border: Border.all(color: ColorsManager.secondary, width: 2),
+              border: Border.all(color: AppColors.secondary, width: 2),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Padding(
@@ -36,31 +36,31 @@ class ExploreCoursesWidgets extends StatelessWidget {
                     height: 65,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      border: Border.all(color: ColorsManager.black),
+                      border: Border.all(color: AppColors.black),
                       borderRadius: BorderRadius.circular(5),
                     ),
                     alignment: Alignment.center,
                     child: Text(
                       "${course.code}\nImage",
                       textAlign: TextAlign.center,
-                      style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: ColorsManager.black),
+                      style: TextStyles.font14SemiBold.copyWith(fontWeight: FontWeight.w500, color: AppColors.black),
                     ),
                   ),
 
                   8.verticalGap,
 
-                  Text(AppStrings.courseCode, style: TextStyles.font6Medium.copyWith(color: ColorsManager.primary)),
+                  Text(AppStrings.courseCode, style: TextStyles.font6Medium.copyWith(color: AppColors.primary)),
                   2.verticalGap,
 
                   Text(
                     course.code,
-                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
+                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: AppColors.secondary),
                   ),
                   2.verticalGap,
 
                   Text(
-                    course.name.en,
-                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: ColorsManager.secondary),
+                    course.name.en!,
+                    style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.w600, color: AppColors.secondary),
                   ),
 
                   15.verticalGap,
@@ -71,7 +71,7 @@ class ExploreCoursesWidgets extends StatelessWidget {
                       SvgPicture.asset(AppAssets.add),
                       Text(
                         "${course.finalPrice} KWD",
-                        style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                        style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                       ),
                     ],
                   ),

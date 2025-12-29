@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -28,7 +28,7 @@ class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.noMaterialsFound,
-                  style: TextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font20Medium.copyWith(color: AppColors.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               16.verticalGap,
@@ -39,13 +39,13 @@ class EmptyRecordedOrMaterialPageScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.bePreparedandkeepaneyeoutforany,
-                  style: TextStyles.font18Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font18Medium.copyWith(color: AppColors.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               Center(
                 child: Text(
                   AppStrings.newrecordingsormaterials,
-                  style: TextStyles.font20Medium.copyWith(color: ColorsManager.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
+                  style: TextStyles.font20Medium.copyWith(color: AppColors.primary, fontWeight: FontWeight.w400, fontFamily: 'Righteous'),
                 ),
               ),
               60.verticalGap,

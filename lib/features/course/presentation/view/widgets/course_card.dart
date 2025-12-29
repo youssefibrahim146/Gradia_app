@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 
@@ -20,10 +20,7 @@ class CourseCard extends StatelessWidget {
       child: Container(
         height: 61,
         width: double.infinity,
-        decoration: BoxDecoration(
-          color: ColorsManager.secondary,
-          borderRadius: BorderRadius.circular(5),
-        ),
+        decoration: BoxDecoration(color: AppColors.secondary, borderRadius: BorderRadius.circular(5)),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
@@ -31,11 +28,7 @@ class CourseCard extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [ColorsManager.primary, ColorsManager.secondary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 borderRadius: BorderRadius.circular(5),
               ),
               alignment: Alignment.center,
@@ -47,18 +40,14 @@ class CourseCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    course.name.en,
-                    style: TextStyles.font12Medium.copyWith(
-                      color: ColorsManager.white,
-                    ),
+                    course.name.en!,
+                    style: TextStyles.font12Medium.copyWith(color: AppColors.white),
                     overflow: TextOverflow.ellipsis,
                   ),
                   4.verticalGap,
                   Text(
-                    course.description.en,
-                    style: TextStyles.font12Medium.copyWith(
-                      color: ColorsManager.white,
-                    ),
+                    course.description.en!,
+                    style: TextStyles.font12Medium.copyWith(color: AppColors.white),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],

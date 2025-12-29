@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/shared/widgets/bottom_course.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
-import 'package:gradia/core/shared/widgets/bottom_course.dart';
-
 import 'package:gradia/features/course/logic/course_cubit.dart';
 import 'package:gradia/features/course/logic/course_state.dart';
 import 'package:gradia/features/course/presentation/view/widgets/completed_course_card.dart';
@@ -34,10 +33,7 @@ class CourseScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 4),
                 child: Text(
                   AppStrings.courses,
-                  style: TextStyles.font14SemiBold.copyWith(
-                    color: Theme.of(context).textTheme.bodySmall?.color,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyles.font14SemiBold.copyWith(color: Theme.of(context).textTheme.bodySmall?.color, fontWeight: FontWeight.bold),
                 ),
               ),
               6.verticalGap,
@@ -46,8 +42,7 @@ class CourseScreen extends StatelessWidget {
                 builder: (context, state) {
                   return state.when(
                     initial: () => const SizedBox.shrink(),
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
+                    loading: () => const Center(child: CircularProgressIndicator()),
                     success: (data) {
                       final courses = data.data;
                       return Column(
@@ -61,9 +56,7 @@ class CourseScreen extends StatelessWidget {
                             .toList(),
                       );
                     },
-                    error: (message) => Center(
-                      child: Text(message, textAlign: TextAlign.center),
-                    ),
+                    error: (message) => Center(child: Text(message, textAlign: TextAlign.center)),
                   );
                 },
               ),
@@ -81,14 +74,8 @@ class CourseScreen extends StatelessWidget {
                       if (courses.isEmpty) return const SizedBox.shrink();
 
                       return Container(
-                        decoration: BoxDecoration(
-                          color: ColorsManager.lightGray6,
-                          borderRadius: BorderRadius.circular(19),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                          horizontal: 12,
-                        ),
+                        decoration: BoxDecoration(color: AppColors.lightGray6, borderRadius: BorderRadius.circular(19)),
+                        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
                         child: Column(
                           children: courses
                               .map(
@@ -101,8 +88,7 @@ class CourseScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
+                    loading: () => const Center(child: CircularProgressIndicator()),
                     error: (message) => Center(child: Text(message)),
                     orElse: () => const SizedBox.shrink(),
                   );

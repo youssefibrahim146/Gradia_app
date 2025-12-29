@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -22,7 +22,7 @@ class AssignmentCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: ColorsManager.secondary,
+              color: AppColors.secondary,
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(5), topRight: Radius.circular(5)),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -33,7 +33,7 @@ class AssignmentCard extends StatelessWidget {
                   height: 66,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    gradient: const LinearGradient(colors: [ColorsManager.primary, ColorsManager.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    gradient: const LinearGradient(colors: [AppColors.primary, AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
                   ),
                 ),
                 12.horizontalGap,
@@ -41,9 +41,9 @@ class AssignmentCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(courseCode, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(courseCode, style: TextStyles.font20Medium.copyWith(color: AppColors.lightGray7)),
 
-                      Text(courseTitle, style: TextStyles.font20Medium.copyWith(color: ColorsManager.lightGray7)),
+                      Text(courseTitle, style: TextStyles.font20Medium.copyWith(color: AppColors.lightGray7)),
                     ],
                   ),
                 ),
@@ -63,7 +63,7 @@ class AssignmentCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: ColorsManager.primary),
+                      border: Border.all(color: AppColors.primary),
                     ),
                     child: Column(
                       children: [
@@ -79,7 +79,7 @@ class AssignmentCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: ColorsManager.primary),
+                    border: Border.all(color: AppColors.primary),
                   ),
                   child: Column(
                     children: tags
@@ -88,13 +88,13 @@ class AssignmentCard extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(color: ColorsManager.lightGray8, borderRadius: BorderRadius.circular(10)),
+                              decoration: BoxDecoration(color: AppColors.lightGray8, borderRadius: BorderRadius.circular(10)),
                               child: Row(
                                 children: [
                                   SvgPicture.asset(AppAssets.link),
                                   6.horizontalGap,
                                   Flexible(
-                                    child: Text(t, style: TextStyles.font10Regular.copyWith(color: ColorsManager.black)),
+                                    child: Text(t, style: TextStyles.font10Regular.copyWith(color: AppColors.black)),
                                   ),
                                 ],
                               ),
@@ -113,7 +113,7 @@ class AssignmentCard extends StatelessWidget {
             child: Column(
               children: [
                 Center(
-                  child: Text(AppStrings.viewMore, style: TextStyles.font12Regular.copyWith(color: ColorsManager.primary)),
+                  child: Text(AppStrings.viewMore, style: TextStyles.font12Regular.copyWith(color: AppColors.primary)),
                 ),
                 16.verticalGap,
                 Center(
@@ -121,7 +121,7 @@ class AssignmentCard extends StatelessWidget {
                     margin: const EdgeInsets.only(top: 4),
                     width: 235,
                     height: 1,
-                    decoration: BoxDecoration(color: ColorsManager.primary),
+                    decoration: BoxDecoration(color: AppColors.primary),
                   ),
                 ),
               ],
@@ -165,7 +165,7 @@ class FilePill extends StatelessWidget {
       height: 45,
 
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(color: ColorsManager.lightGray8, borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: AppColors.lightGray8, borderRadius: BorderRadius.circular(10)),
       child: Row(
         children: [
           Image.asset(_iconForType(type)),
@@ -174,7 +174,7 @@ class FilePill extends StatelessWidget {
             child: Text(
               title,
               overflow: TextOverflow.ellipsis,
-              style: TextStyles.font12Regular.copyWith(color: ColorsManager.black),
+              style: TextStyles.font12Regular.copyWith(color: AppColors.black),
             ),
           ),
         ],

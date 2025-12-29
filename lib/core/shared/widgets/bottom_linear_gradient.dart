@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/colors.dart';
+import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 
@@ -20,10 +20,10 @@ class BottomLinearGradient extends StatelessWidget {
         child: Ink(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            gradient: const LinearGradient(colors: [ColorsManager.secondary, ColorsManager.primary]),
+            gradient: const LinearGradient(colors: [AppColors.secondary, AppColors.primary]),
           ),
           child: Center(
-            child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: ColorsManager.white)),
+            child: Text(AppStrings.viewCertificate, style: TextStyles.font18Bold.copyWith(color: AppColors.white)),
           ),
         ),
       ),
