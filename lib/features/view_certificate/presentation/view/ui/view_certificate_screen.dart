@@ -5,10 +5,12 @@ import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
 import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 import 'package:gradia/features/view_certificate/presentation/view/widgets/view_certificate_widget.dart';
 
 class ViewCertificateScreen extends StatelessWidget {
-  const ViewCertificateScreen({super.key});
+  const ViewCertificateScreen({super.key, required this.certificate});
+  final CertificateModel certificate;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,10 @@ class ViewCertificateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   AppStrings.completedCourses,
-                  style: TextStyles.font20SemiBold.copyWith(fontWeight: FontWeight.bold, color: ColorsManager.secondary),
+                  style: TextStyles.font20SemiBold.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: ColorsManager.secondary,
+                  ),
                 ),
               ),
 
@@ -40,16 +45,11 @@ class ViewCertificateScreen extends StatelessWidget {
 
                   height: MediaQuery.of(context).size.height * 0.68,
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: ColorsManager.lightGray15, borderRadius: BorderRadius.circular(15)),
-                  child: ListView(
-                    children: [
-                      ViewCertificateWidget(code: "M269", image: "M269\nImage", title: "M269\nData Structure", courseCode: "5A21Q84", progress: 4),
-                      12.verticalGap,
-                      ViewCertificateWidget(code: "M251", image: "M251\nImage", title: "M251\nOOP Java", courseCode: "5A21Q84", progress: 4),
-                      12.verticalGap,
-                      ViewCertificateWidget(code: "TM240", image: "TM240\nImage", title: "TM240\nGraphical Comp.", courseCode: "5A21Q84", progress: 4),
-                    ],
+                  decoration: BoxDecoration(
+                    color: ColorsManager.lightGray15,
+                    borderRadius: BorderRadius.circular(15),
                   ),
+                  child: ViewCertificateWidget(certificate: certificate),
                 ),
               ),
 
