@@ -1,4 +1,7 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
@@ -10,8 +13,10 @@ import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
-import 'package:gradia/features/home/ui/widgets/banner_home.dart';
-import 'package:gradia/features/home/ui/widgets/tab_Item_widget.dart';
+import 'package:gradia/core/utils/extensions/num_extension.dart';
+import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
+import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
+import 'package:gradia/features/home/ui/widgets/home_main_card_widget.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_model.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -63,97 +68,67 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               25.verticalGap,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TabItemWidget(title: AppStrings.home, isActive: true),
-                  TabItemWidget(title: AppStrings.events, isActive: false),
-                  TabItemWidget(title: AppStrings.messagesInbox, isActive: false),
-                ],
-              ),
-              25.verticalGap,
-              BannerHome(),
-              16.verticalGap,
-              InkWell(
-                onTap: () {
-                  context.toNamed(Routes.errorShowCoursesScreen);
+              BlocBuilder<HomeBannerCubit, HomeBannerState>(
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    orElse: () {
+                      return context.isDark ? 10.percentOf(context.screenWidth).darkLoading : 10.percentOf(context.screenWidth).darkLoading;
+                    },
+                    success: (banners) {
+                      return Column(
+                        children: [
+                          SizedBox(
+                            child: CarouselSlider(
+                              options: CarouselOptions(
+                                autoPlay: true,
+                                viewportFraction: 1,
+                                enlargeCenterPage: true,
+                                autoPlayInterval: 5.sec,
+                                autoPlayAnimationDuration: 1.sec,
+                                onPageChanged: (index, _) => context.read<HomeBannersIndexCubit>().changeIndex(index),
+                              ),
+                              items: banners.map((banner) {
+                                return ClipRRect(
+                                  borderRadius: 25.allBorderRadius,
+                                  child: CachedNetworkImageWidget(banner.image.url, fit: BoxFit.cover, width: double.infinity, height: 50.percentOf(context.screenWidth)),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                          8.verticalGap,
+                          BlocBuilder<HomeBannersIndexCubit, int>(
+                            builder: (context, currentIndex) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: List.generate(banners.length, (index) {
+                                  return AnimatedContainer(
+                                    height: 8,
+                                    duration: 500.milSec,
+                                    margin: 2.horizontalEdgeInsets,
+                                    width: currentIndex == index ? 16 : 8,
+                                    decoration: BoxDecoration(color: currentIndex == index ? context.mainOrange : context.whiteSecondary, borderRadius: 12.allBorderRadius),
+                                  );
+                                }),
+                              );
+                            },
+                          ),
+                        ],
+                      ).animate().fade().scale();
+                    },
+                  );
                 },
-                child: Container(
-                  width: double.infinity,
-                  padding: 16.allEdgeInsets,
-                  decoration: BoxDecoration(
-                    color: context.secondaryWhite,
-                    borderRadius: 25.allBorderRadius,
-                    border: Border.all(color: context.mainOrange),
-                    boxShadow: [BoxShadow(color: context.mainOrange.withAlpha(100), blurRadius: 12, offset: const Offset(0, 4))],
-                  ),
-                  child: Column(
-                    children: [
-                      Image.asset(AppAssets.onlineLearning, width: 50, height: 50),
-                      16.verticalGap,
-                      Text(
-                        AppStrings.myCourses,
-                        style: TextStyles.font14SemiBold.copyWith(color: AppColors.white, fontWeight: FontWeight.bold),
-                      ),
-                    ],
-                  ),
-                ),
               ),
+              Divider(color: context.mainOrange.withAlpha(200), height: 50, thickness: 2, indent: 15.percentOf(context.screenWidth), endIndent: 15.percentOf(context.screenWidth)),
+              HomeMainCardWidget(width: double.infinity, title: AppStrings.myCourses, image: AppAssets.onlineLearning, route: Routes.errorShowCoursesScreen),
               16.verticalGap,
               Row(
                 children: [
                   Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        context.toNamed(Routes.exploreCourses);
-                      },
-                      child: Container(
-                        padding: 16.allEdgeInsets,
-                        decoration: BoxDecoration(
-                          color: context.secondaryWhite,
-                          borderRadius: 25.allBorderRadius,
-                          border: Border.all(color: context.mainOrange),
-                          boxShadow: [BoxShadow(color: context.mainOrange.withAlpha(100), blurRadius: 12, offset: const Offset(0, 4))],
-                        ),
-                        child: Column(
-                          children: [
-                            Image.asset(AppAssets.book, width: 50, height: 50),
-                            16.verticalGap,
-                            Text(
-                              AppStrings.exploreCourses,
-                              style: TextStyles.font14SemiBold.copyWith(color: AppColors.white, fontWeight: FontWeight.bold),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    child: HomeMainCardWidget(title: AppStrings.exploreCourses, image: AppAssets.book, route: Routes.exploreCourses),
                   ),
                   16.horizontalGap,
                   Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        context.toNamed(Routes.certificate);
-                      },
-                      child: Container(
-                        padding: 16.allEdgeInsets,
-                        decoration: BoxDecoration(
-                          color: context.secondaryWhite,
-                          borderRadius: 25.allBorderRadius,
-                          border: Border.all(color: context.mainOrange),
-                          boxShadow: [BoxShadow(color: context.mainOrange.withAlpha(100), blurRadius: 12, offset: const Offset(0, 4))],
-                        ),
-                        child: Column(
-                          children: [
-                            Image.asset(AppAssets.certificate, width: 50, height: 50),
-                            16.verticalGap,
-                            Text(
-                              AppStrings.certificates,
-                              style: TextStyles.font14SemiBold.copyWith(color: AppColors.white, fontWeight: FontWeight.bold),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    child: HomeMainCardWidget(title: AppStrings.certificates, image: AppAssets.certificate, route: Routes.certificate),
                   ),
                 ],
               ),

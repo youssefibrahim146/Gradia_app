@@ -31,7 +31,6 @@ class SplashCubit extends Cubit<SplashState> {
       ApiResult<RefreshTokenResponseModel> response = await _repo.refreshToken(request);
       response.when(
         success: (data) {
-          print(data.data.accessToken);
           HiveHelper.saveToken(UserTokenModel(refreshToken: token.refreshToken, accessToken: data.data.accessToken)).then((_) async {
             ApiResult<UserProfileResponseModel> response = await _repo.userProfile();
             response.when(

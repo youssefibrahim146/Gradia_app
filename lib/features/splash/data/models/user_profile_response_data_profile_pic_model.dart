@@ -12,6 +12,6 @@ class UserProfileResponseDataProfilePicModel {
   UserProfileResponseDataProfilePicModel({required this.key, required this.url});
 
   factory UserProfileResponseDataProfilePicModel.fromJson(Map<String, dynamic> json) {
-    return UserProfileResponseDataProfilePicModel(key: json["kry"] ?? "", url: json["url"] ?? "");
+    return UserProfileResponseDataProfilePicModel(key: json["kry"] ?? "", url: (json["url"] as String).startsWith("https://") ? json["url"] : "https://${json["url"]}");
   }
 }
