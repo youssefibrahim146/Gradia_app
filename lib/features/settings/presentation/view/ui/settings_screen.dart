@@ -26,7 +26,13 @@ class SettingsScreen extends StatelessWidget {
               16.verticalGap,
               HeaderGradiaApp(),
               36.verticalGap,
-              Item(icon: AppAssets.profile, title: AppStrings.profile),
+              Item(
+                icon: AppAssets.profile,
+                title: AppStrings.profile,
+                onTap: () {
+                  context.toNamed(Routes.profile);
+                },
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 50),
                 child: Divider(color: theme.colorScheme.secondary),
@@ -38,7 +44,11 @@ class SettingsScreen extends StatelessWidget {
                 child: Divider(color: theme.colorScheme.secondary),
               ),
 
-              ItemWithArrow(icon: AppAssets.language, title: AppStrings.language, value: AppStrings.english),
+              ItemWithArrow(
+                icon: AppAssets.language,
+                title: AppStrings.language,
+                value: AppStrings.english,
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 50),
                 child: Divider(color: theme.colorScheme.secondary),
