@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
@@ -32,7 +33,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
             child: Column(
               children: [
                 SignUpStepTwoFieldWidget(
-                  AppStrings.university,
+                  "university".tr(),
                   hint: "Stanford University",
                   initValue: cubit.university,
                   onChanged: (value) {
@@ -42,7 +43,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                 ),
                 16.verticalGap,
                 SignUpStepTwoFieldWidget(
-                  AppStrings.faculty,
+                  "faculty".tr(),
                   hint: "School of Engineering",
                   initValue: cubit.faculty,
                   onChanged: (value) {
@@ -62,7 +63,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                         itemCount: specializations.length,
                         itemBuilder: (_, index) {
                           return SignUpStepTwoFieldWidget(
-                            "${AppStrings.specialization} ${index + 1}",
+                            "${"specialization".tr()} ${index + 1}",
                             initValue: specializations[index],
                             hint: specializationCubit.specializationHints[Random().nextInt(specializationCubit.specializationHints.length)],
                             onChanged: (value) {
@@ -92,20 +93,20 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                 SizedBox(
                   width: 80.percentOf(context.screenWidth),
                   child: Align(
-                    alignment: AlignmentGeometry.centerLeft,
+                    alignment: context.locale.languageCode == "ar" ? AlignmentGeometry.centerRight : Alignment.centerLeft,
                     child: InkWell(
                       onTap: () {
                         specializationCubit.addSpecialization();
                         cubit.specializations = specializationCubit.state;
                       },
-                      child: Text("Add Specialization?", style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, color: context.mainOrange)),
+                      child: Text("addSpecialization".tr(), style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, color: context.mainOrange)),
                     ),
                   ),
                 ),
                 16.verticalGap,
                 SizedBox(
                   width: 80.percentOf(context.screenWidth),
-                  child: Text(AppStrings.civilIdOrPassport, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                  child: Text("civilIdOrPassport".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                 ),
                 4.verticalGap,
                 BlocBuilder<SignUpSelectFileCubit, File?>(
@@ -128,7 +129,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                                 children: [
                                   SvgPicture.asset(AppAssets.uploadFile, height: 24, width: 24, colorFilter: ColorFilter.mode(context.whiteSecondary, BlendMode.srcIn)),
                                   2.verticalGap,
-                                  Text(AppStrings.pleaseMakeSureToUploadItWithFollowingFormats, style: TextStyles.font8Medium.copyWith(color: context.whiteSecondary)),
+                                  Text("pleaseMakeSureToUploadItWithFollowingFormats".tr(), style: TextStyles.font8Medium.copyWith(color: context.whiteSecondary)),
                                   2.verticalGap,
                                   Text(AppStrings.fileFormats, style: TextStyles.font8Light.copyWith(color: context.whiteSecondary)),
                                 ],
@@ -187,14 +188,14 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                           Flexible(
                             child: RichText(
                               text: TextSpan(
-                                text: "Agree to ",
+                                text: "agreeTo".tr(),
                                 style: TextStyles.font10Regular.copyWith(color: context.whiteSecondary),
                                 children: [
                                   WidgetSpan(
                                     child: InkWell(
                                       onTap: () => launchUrl(Uri.parse("https://docs.google.com/document/d/1UfDDoYLquF1_rFmmLWI8lPOzVVxKLfa4hgAVnJmxA1s/edit?usp=sharing")),
                                       child: Text(
-                                        "Terms & Policies",
+                                        "termsAndPolicies".tr(),
                                         style: TextStyles.font10Bold.copyWith(color: context.whiteSecondary, decoration: TextDecoration.underline, decorationColor: context.whiteSecondary),
                                       ),
                                     ),
@@ -219,7 +220,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                 onValid: () => cubit.signUp(),
                 onClick: () => cubit.stepTwoIsTaped = true,
                 title: state.maybeWhen(
-                  orElse: () => AppStrings.signUpButton,
+                  orElse: () => "signUp".tr().toUpperCase(),
                   loading: () => Padding(
                     padding: 8.allEdgeInsets,
                     child: CircularProgressIndicator(color: context.mainWhite),

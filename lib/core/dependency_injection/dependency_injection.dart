@@ -32,6 +32,7 @@ import 'package:gradia/features/profile/data/repos/profile_repo.dart';
 import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_update_image_cubit/profile_update_image_cubit.dart';
+import 'package:gradia/features/settings/logic/setting_language_cubit/setting_language_cubit.dart';
 import 'package:gradia/features/splash/data/repos/splash_repo.dart';
 import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
 
@@ -60,6 +61,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SignUpGenderCubit());
     getIt.registerFactory(() => SignUpPoliciesCubit());
     getIt.registerFactory(() => ProfileEditModeCubit());
+    getIt.registerFactory(() => SettingLanguageCubit());
     getIt.registerFactory(() => SignUpSelectFileCubit());
     getIt.registerFactory(() => HomeBannersIndexCubit());
     getIt.registerFactory(() => ProfileUpdateImageCubit());

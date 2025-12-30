@@ -32,6 +32,8 @@ class AppAssets {
   static const applepay = '$imagePath/apple-pay-acceptance-mark-logo-png_seeklogo-480102 1.png';
 
   ///icons
+  static const darkModeIcon = "$iconPath/dark_mode.svg";
+  static const lightModeIcon = "$iconPath/light_mode.svg";
   static const id = '$iconPath/id.svg';
   static const add = '$iconPath/add.svg';
   static const docs = '$iconPath/docs.svg';

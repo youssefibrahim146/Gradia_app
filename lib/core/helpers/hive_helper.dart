@@ -1,5 +1,5 @@
 import 'package:gradia/core/shared/models/user_token_model.dart';
-import 'package:gradia/features/settings/data/setting_model.dart';
+import 'package:gradia/features/settings/data/models/setting_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';

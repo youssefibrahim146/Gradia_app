@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart' as tr;
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_with_title_widget.dart';
@@ -16,7 +17,7 @@ class SignUpNameFieldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: context.locale.languageCode == "ar" ? TextDirection.rtl : (isArabic ? TextDirection.rtl : TextDirection.ltr),
       child: TextFormFieldWithTitleWidget(
         label,
         hintText: hint,

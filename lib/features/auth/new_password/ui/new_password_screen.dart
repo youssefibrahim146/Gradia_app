@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
@@ -8,7 +9,6 @@ import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/auth/new_password/logic/new_password_cubit/new_password_cubit.dart';
@@ -39,10 +39,10 @@ class NewPasswordScreen extends StatelessWidget {
                           child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 75.percentOf(context.screenWidth)),
                         ),
                         16.verticalGap,
-                        Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                        Text("pleaseFollowNextStepsForPasswordReset".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                         16.verticalGap,
                         AuthPasswordFieldWidget(
-                          AppStrings.password,
+                          "password".tr(),
                           initValue: cubit.password,
                           onChanged: (value) {
                             cubit.password = value ?? "";
@@ -51,7 +51,7 @@ class NewPasswordScreen extends StatelessWidget {
                         ),
                         16.verticalGap,
                         AuthPasswordFieldWidget(
-                          AppStrings.confirmPassword,
+                          "confirmPassword".tr(),
                           initValue: cubit.repassword,
                           confirmCondition: (value) => value != cubit.password,
                           onChanged: (value) {
@@ -67,7 +67,7 @@ class NewPasswordScreen extends StatelessWidget {
                               onValid: () => cubit.newPassword(),
                               onClick: () => cubit.isTaped = true,
                               title: state.maybeWhen(
-                                orElse: () => AppStrings.changeButton,
+                                orElse: () => "change".tr(),
                                 loading: () => Padding(
                                   padding: 8.allEdgeInsets,
                                   child: CircularProgressIndicator(color: context.mainWhite),
@@ -77,7 +77,7 @@ class NewPasswordScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.back()),
+                        AuthBottomHint(hint: "rememberPassword".tr(), link: "login".tr(), onLinkTap: () => context.back()),
                       ],
                     ),
                   ),

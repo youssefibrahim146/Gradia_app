@@ -43,6 +43,7 @@ dependencies:
   url_launcher: ^6.3.2
   image_picker: ^1.2.1
   flutter_animate: ^4.5.2
+  easy_localization: ^3.0.8
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +61,8 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/
+    - assets/translations/
+
   fonts:
     - family: Righteous
       fonts:

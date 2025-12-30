@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
@@ -7,7 +8,6 @@ import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
 import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
@@ -48,9 +48,9 @@ class SignUpScreen extends StatelessWidget {
                           child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 75.percentOf(context.screenWidth)),
                         ),
                         16.verticalGap,
-                        Text(AppStrings.createGradiaAccount, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                        Text("createGradiaAccount".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
                         4.verticalGap,
-                        Text(AppStrings.pleaseCreateAccountByFillingRequiredData, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                        Text("pleaseCreateAccountByFillingRequiredData".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                         16.verticalGap,
                         BlocBuilder<SignUpStepCubit, SignUpStepState>(
                           builder: (context, state) {
@@ -75,7 +75,7 @@ class SignUpScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: AppStrings.haveAccount, link: AppStrings.logIn, onLinkTap: () => context.replaceWithNamed(Routes.login)),
+                        AuthBottomHint(hint: "haveAccount".tr(), link: "login".tr(), onLinkTap: () => context.replaceWithNamed(Routes.login)),
                       ],
                     ),
                   ),

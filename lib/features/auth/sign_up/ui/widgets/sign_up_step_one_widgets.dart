@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart' as tr;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
@@ -32,7 +33,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SignUpNameFieldWidget(
-                    AppStrings.firstNameEn,
+                    "${"firstName".tr()} (en)",
                     hint: "John",
                     initValue: cubit.firstNameEn,
                     onChanged: (value) {
@@ -42,7 +43,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                   ),
                   8.horizontalGap,
                   SignUpNameFieldWidget(
-                    AppStrings.lastNameEn,
+                    "${"lastName".tr()} (en)",
                     hint: "Doe",
                     initValue: cubit.lastNameEn,
                     onChanged: (value) {
@@ -57,7 +58,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SignUpNameFieldWidget(
-                    AppStrings.lastNameAr,
+                    "${"lastName".tr()} (ar)",
                     hint: "دو",
                     isArabic: true,
                     initValue: cubit.lastNameAr,
@@ -68,7 +69,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                   ),
                   8.horizontalGap,
                   SignUpNameFieldWidget(
-                    AppStrings.firstNameAr,
+                    "${"firstName".tr()} (ar)",
                     hint: "جون",
                     isArabic: true,
                     initValue: cubit.firstNameAr,
@@ -84,21 +85,18 @@ class SignUpStepOneWidgets extends StatelessWidget {
                 width: 80.percentOf(context.screenWidth),
                 child: Column(
                   children: [
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: RichText(
-                          text: TextSpan(
-                            text: AppStrings.phoneNumber,
-                            style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
-                            children: [
-                              TextSpan(
-                                text: " *",
-                                style: TextStyle(color: context.mainOrange),
-                              ),
-                            ],
-                          ),
+                    Align(
+                      alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                      child: RichText(
+                        text: TextSpan(
+                          text: "phoneNumber".tr(),
+                          style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
+                          children: [
+                            TextSpan(
+                              text: " *",
+                              style: TextStyle(color: context.mainOrange),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -142,10 +140,10 @@ class SignUpStepOneWidgets extends StatelessWidget {
               SizedBox(
                 width: 80.percentOf(context.screenWidth),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
                   child: RichText(
                     text: TextSpan(
-                      text: AppStrings.gender,
+                      text: "gender".tr(),
                       style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                       children: [
                         TextSpan(
@@ -183,7 +181,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
               ),
               16.verticalGap,
               AuthPasswordFieldWidget(
-                AppStrings.password,
+                "password".tr(),
                 initValue: cubit.password,
                 onChanged: (value) {
                   cubit.password = value ?? "";
@@ -192,7 +190,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
               ),
               16.verticalGap,
               AuthPasswordFieldWidget(
-                AppStrings.confirmPassword,
+                "confirmPassword".tr(),
                 initValue: cubit.repassword,
                 confirmCondition: (value) => value != cubit.password,
                 onChanged: (value) {
@@ -204,7 +202,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
           ),
         ),
         12.verticalGap,
-        CustomButton(formKey: cubit.stepOneFormKey, onValid: stepCubit.changeStep, onClick: () => cubit.stepOneIsTaped = true, title: AppStrings.nextBottom),
+        CustomButton(formKey: cubit.stepOneFormKey, onValid: stepCubit.changeStep, onClick: () => cubit.stepOneIsTaped = true, title: "next".tr().toUpperCase()),
       ],
     );
   }

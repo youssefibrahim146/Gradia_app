@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
@@ -40,7 +41,7 @@ class SignUpGenderWidget extends StatelessWidget {
             ),
           ),
           8.horizontalGap,
-          Text(title, style: TextStyles.font12Regular.copyWith(color: isSelected ? context.mainOrange : context.border)),
+          Text(title.toLowerCase().tr(), style: TextStyles.font12Regular.copyWith(color: isSelected ? context.mainOrange : context.border)),
         ],
       ),
     );
