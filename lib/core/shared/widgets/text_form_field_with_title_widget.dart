@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
@@ -34,21 +35,18 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
       width: width ?? 80.percentOf(context.screenWidth),
       child: Column(
         children: [
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: RichText(
-                text: TextSpan(
-                  text: title,
-                  style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
-                  children: [
-                    TextSpan(
-                      text: " *",
-                      style: TextStyle(color: AppColors.primary),
-                    ),
-                  ],
-                ),
+          Align(
+            alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+            child: RichText(
+              text: TextSpan(
+                text: title,
+                style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
+                children: [
+                  TextSpan(
+                    text: " *",
+                    style: TextStyle(color: AppColors.primary),
+                  ),
+                ],
               ),
             ),
           ),

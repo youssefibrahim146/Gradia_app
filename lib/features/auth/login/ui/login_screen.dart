@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
@@ -10,7 +11,6 @@ import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/auth/login/logic/login_cubit/login_cubit.dart';
@@ -42,11 +42,11 @@ class LoginScreen extends StatelessWidget {
                           child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 75.percentOf(context.screenWidth)),
                         ),
                         16.verticalGap,
-                        Text(AppStrings.welcometoGradia, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                        Text("welcomeToGradia".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
                         4.verticalGap,
-                        Text(AppStrings.pleaseLogInUsingTheBelowForm, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                        Text("pleaseLoginUsingTheBelowForm".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                         16.verticalGap,
-                        Text(AppStrings.loginAsStudent, style: TextStyles.font14SemiBold.copyWith(color: context.mainOrange)),
+                        Text("loginAsStudent".tr(), style: TextStyles.font14SemiBold.copyWith(color: context.mainOrange)),
                         16.verticalGap,
                         AuthEmailFieldWidget(
                           initValue: cubit.email,
@@ -57,7 +57,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         16.verticalGap,
                         AuthPasswordFieldWidget(
-                          AppStrings.password,
+                          "password".tr(),
                           initValue: cubit.password,
                           onChanged: (value) {
                             cubit.password = value ?? "";
@@ -68,10 +68,10 @@ class LoginScreen extends StatelessWidget {
                         SizedBox(
                           width: 80.percentOf(context.screenWidth),
                           child: Align(
-                            alignment: AlignmentGeometry.centerRight,
+                            alignment: context.locale.languageCode == "ar" ? Alignment.centerLeft : Alignment.centerRight,
                             child: InkWell(
                               onTap: () => context.toNamed(Routes.forgetPassword),
-                              child: Text(AppStrings.forgetYourPassword, style: TextStyles.font10Regular.copyWith(color: context.mainOrange)),
+                              child: Text("forgetYourPassword".tr(), style: TextStyles.font10Regular.copyWith(color: context.mainOrange)),
                             ),
                           ),
                         ),
@@ -83,7 +83,7 @@ class LoginScreen extends StatelessWidget {
                               onValid: () => cubit.login(),
                               onClick: () => cubit.isTaped = true,
                               title: state.maybeWhen(
-                                orElse: () => AppStrings.login,
+                                orElse: () => "login".tr().toUpperCase(),
                                 loading: () => Padding(
                                   padding: 8.allEdgeInsets,
                                   child: CircularProgressIndicator(color: context.mainWhite),
@@ -93,7 +93,7 @@ class LoginScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: AppStrings.dontHaveAccount, link: AppStrings.signUp, onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
+                        AuthBottomHint(hint: "doNotHaveAccount".tr(), link: "signUp".tr(), onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
                       ],
                     ),
                   ),

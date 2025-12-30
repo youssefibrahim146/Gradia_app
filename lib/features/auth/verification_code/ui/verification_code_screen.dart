@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
@@ -7,7 +8,6 @@ import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
@@ -46,16 +46,13 @@ class VerificationCodeScreen extends StatelessWidget {
                         child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 75.percentOf(context.screenWidth)),
                       ),
                       16.verticalGap,
-                      Text(AppStrings.forgetPassword, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                      Text("forgetPassword".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
                       4.verticalGap,
-                      Text(AppStrings.pleasefollownextstepsforPasswordReset, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                      Text("pleaseFollowNextStepsForPasswordReset".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                       16.verticalGap,
                       Align(
-                        alignment: Alignment.topLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          child: Text(AppStrings.otpVerificationCode, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
-                        ),
+                        alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Text("otpVerificationCode".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                       ),
                       16.verticalGap,
                       Pinput(
@@ -81,7 +78,7 @@ class VerificationCodeScreen extends StatelessWidget {
                       SizedBox(
                         width: 50.percentOf(context.screenWidth),
                         child: Text(
-                          AppStrings.wevesentavalidationcodetoyouremailenterthecodetoproceed,
+                          "weHaveSentAValidationCodeToYourEmailEnterTheCodeToProceed".tr(),
                           textAlign: TextAlign.center,
                           style: TextStyles.font12Regular.copyWith(color: context.mainOrange),
                         ),
@@ -92,7 +89,7 @@ class VerificationCodeScreen extends StatelessWidget {
                           return CustomButton(
                             onValid: () => cubit.verifyCode(),
                             title: state.maybeWhen(
-                              orElse: () => AppStrings.nextBottom,
+                              orElse: () => "next".tr().toUpperCase(),
                               loading: () => Padding(
                                 padding: 8.allEdgeInsets,
                                 child: CircularProgressIndicator(color: context.mainWhite),
@@ -102,7 +99,7 @@ class VerificationCodeScreen extends StatelessWidget {
                         },
                       ),
                       16.verticalGap,
-                      AuthBottomHint(hint: AppStrings.rememberPassword, link: AppStrings.logIn, onLinkTap: () => context.back()),
+                      AuthBottomHint(hint: "rememberPassword".tr(), link: "login".tr(), onLinkTap: () => context.back()),
                     ],
                   ),
                 ),

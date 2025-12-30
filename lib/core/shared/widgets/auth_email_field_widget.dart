@@ -1,7 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_with_title_widget.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
@@ -14,7 +14,7 @@ class AuthEmailFieldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormFieldWithTitleWidget(
-      AppStrings.email,
+      "email".tr(),
       onChanged: onChanged,
       hintText: "example@gmail.com",
       validator: AppValidators.email,

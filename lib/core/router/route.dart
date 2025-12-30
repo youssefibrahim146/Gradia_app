@@ -45,7 +45,8 @@ import 'package:gradia/features/profile/logic/profile_edit_cubit/profile_edit_cu
 import 'package:gradia/features/profile/logic/profile_edit_mode_cubit/profile_edit_mode_cubit.dart';
 import 'package:gradia/features/profile/logic/profile_update_image_cubit/profile_update_image_cubit.dart';
 import 'package:gradia/features/profile/ui/profile_screen.dart';
-import 'package:gradia/features/settings/presentation/view/ui/settings_screen.dart';
+import 'package:gradia/features/settings/logic/setting_language_cubit/setting_language_cubit.dart';
+import 'package:gradia/features/settings/ui/settings_screen.dart';
 import 'package:gradia/features/splash/logic/splash_cubit/splash_cubit.dart';
 import 'package:gradia/features/splash/ui/splash_screen.dart';
 import 'package:gradia/features/view_certificate/presentation/view/ui/view_certificate_screen.dart';
@@ -144,7 +145,13 @@ class AppRoutes {
       case Routes.courseMaterials:
         return BaseRoute(page: CourseMaterialsScreen(), transitionType: RouteTransitionType.fade);
       case Routes.settings:
-        return BaseRoute(page: SettingsScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<SettingLanguageCubit>())],
+            child: SettingsScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
       case Routes.profile:
         return BaseRoute(
           page: MultiBlocProvider(

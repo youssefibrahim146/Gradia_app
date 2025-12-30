@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,6 @@ import 'package:gradia/core/shared/widgets/cached_network_image_widget.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/num_extension.dart';
 import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(user.faculty, style: TextStyles.font10Bold.copyWith(color: AppColors.lightGray4)),
-                      Text(user.username.en, style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
+                      Text(context.locale.languageCode == "ar" ? user.username.ar : user.username.en, style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                       Row(
                         children: [
                           SvgPicture.asset(AppAssets.idBadge),
@@ -119,16 +119,16 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
               Divider(color: context.mainOrange.withAlpha(200), height: 50, thickness: 2, indent: 15.percentOf(context.screenWidth), endIndent: 15.percentOf(context.screenWidth)),
-              HomeMainCardWidget(width: double.infinity, title: AppStrings.myCourses, image: AppAssets.onlineLearning, route: Routes.errorShowCoursesScreen),
+              HomeMainCardWidget(width: double.infinity, title: "myCourses".tr(), image: AppAssets.onlineLearning, route: Routes.errorShowCoursesScreen),
               16.verticalGap,
               Row(
                 children: [
                   Expanded(
-                    child: HomeMainCardWidget(title: AppStrings.exploreCourses, image: AppAssets.book, route: Routes.exploreCourses),
+                    child: HomeMainCardWidget(title: "exploreCourses".tr(), image: AppAssets.book, route: Routes.exploreCourses),
                   ),
                   16.horizontalGap,
                   Expanded(
-                    child: HomeMainCardWidget(title: AppStrings.certificates, image: AppAssets.certificate, route: Routes.certificate),
+                    child: HomeMainCardWidget(title: "certificates".tr(), image: AppAssets.certificate, route: Routes.certificate),
                   ),
                 ],
               ),

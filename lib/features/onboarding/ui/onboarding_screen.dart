@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
@@ -23,9 +24,12 @@ class OnboardingScreen extends StatelessWidget {
           children: [
             Padding(
               padding: 8.topEdgeInsets,
-              child: Hero(
-                tag: "logo",
-                child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
+              child: InkWell(
+                onTap: () => context.setLocale(Locale("ar")),
+                child: Hero(
+                  tag: "logo",
+                  child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
+                ),
               ),
             ),
             Expanded(
@@ -81,7 +85,7 @@ class OnboardingScreen extends StatelessWidget {
                         children: [
                           if (index > 0)
                             OnboardingButtonWidget(
-                              "Back",
+                              "back".tr(),
                               isLeft: true,
                               onPressed: () {
                                 cubit.pageController.previousPage(duration: 400.milSec, curve: Curves.easeInOut);
@@ -90,7 +94,7 @@ class OnboardingScreen extends StatelessWidget {
                             ),
                           if (index > 0) 16.horizontalGap,
                           OnboardingButtonWidget(
-                            (index == cubit.pages.length - 1) ? "Get Started" : "Next",
+                            (index == cubit.pages.length - 1) ? "getStarted".tr() : "next".tr(),
                             onPressed: () {
                               if (!(index == cubit.pages.length - 1)) {
                                 cubit.pageController.nextPage(duration: 400.milSec, curve: Curves.easeInOut);
