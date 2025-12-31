@@ -38,7 +38,7 @@ class ProfileRepo {
       UserProfileResponseDataModel userData = HiveHelper.user!;
       userData.faculty = response["data"]["faculty"];
       userData.university = response["data"]["university"];
-      userData.specializations = response["data"]["specializations"];
+      userData.specializations = response["data"]["Specializations"];
       userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["username"]["ar"], en: response["data"]["username"]["en"]);
       userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["lastname"]["ar"], en: response["data"]["lastname"]["en"]);
       userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["firstname"]["ar"], en: response["data"]["firstname"]["en"]);
