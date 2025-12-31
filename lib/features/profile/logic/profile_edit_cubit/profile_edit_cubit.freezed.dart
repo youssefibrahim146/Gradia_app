@@ -16,55 +16,20 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$ProfileEditState {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(bool isSuccess) success,
-    required TResult Function(String message) failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(bool isSuccess)? success,
-    TResult? Function(String message)? failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(bool isSuccess)? success,
-    TResult Function(String message)? failure,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(initial value) initial,
-    required TResult Function(loading value) loading,
-    required TResult Function(success value) success,
-    required TResult Function(failure value) failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(initial value)? initial,
-    TResult? Function(loading value)? loading,
-    TResult? Function(success value)? success,
-    TResult? Function(failure value)? failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(initial value)? initial,
-    TResult Function(loading value)? loading,
-    TResult Function(success value)? success,
-    TResult Function(failure value)? failure,
-    required TResult orElse(),
-  }) =>
+  bool? get isTaped => throw _privateConstructorUsedError;
+  String? get faculty => throw _privateConstructorUsedError;
+  bool? get isLoading => throw _privateConstructorUsedError;
+  bool? get isSuccess => throw _privateConstructorUsedError;
+  String? get university => throw _privateConstructorUsedError;
+  String? get lastNameAr => throw _privateConstructorUsedError;
+  String? get lastNameEn => throw _privateConstructorUsedError;
+  String? get firstNameAr => throw _privateConstructorUsedError;
+  String? get firstNameEn => throw _privateConstructorUsedError;
+  String? get errorMessage => throw _privateConstructorUsedError;
+  List<String>? get specializations => throw _privateConstructorUsedError;
+
+  @JsonKey(ignore: true)
+  $ProfileEditStateCopyWith<ProfileEditState> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -73,6 +38,19 @@ abstract class $ProfileEditStateCopyWith<$Res> {
   factory $ProfileEditStateCopyWith(
           ProfileEditState value, $Res Function(ProfileEditState) then) =
       _$ProfileEditStateCopyWithImpl<$Res, ProfileEditState>;
+  @useResult
+  $Res call(
+      {bool? isTaped,
+      String? faculty,
+      bool? isLoading,
+      bool? isSuccess,
+      String? university,
+      String? lastNameAr,
+      String? lastNameEn,
+      String? firstNameAr,
+      String? firstNameEn,
+      String? errorMessage,
+      List<String>? specializations});
 }
 
 /// @nodoc
@@ -84,523 +62,305 @@ class _$ProfileEditStateCopyWithImpl<$Res, $Val extends ProfileEditState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-}
-
-/// @nodoc
-abstract class _$$initialImplCopyWith<$Res> {
-  factory _$$initialImplCopyWith(
-          _$initialImpl value, $Res Function(_$initialImpl) then) =
-      __$$initialImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$initialImplCopyWithImpl<$Res>
-    extends _$ProfileEditStateCopyWithImpl<$Res, _$initialImpl>
-    implements _$$initialImplCopyWith<$Res> {
-  __$$initialImplCopyWithImpl(
-      _$initialImpl _value, $Res Function(_$initialImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$initialImpl implements initial {
-  const _$initialImpl();
-
-  @override
-  String toString() {
-    return 'ProfileEditState.initial()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$initialImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(bool isSuccess) success,
-    required TResult Function(String message) failure,
-  }) {
-    return initial();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(bool isSuccess)? success,
-    TResult? Function(String message)? failure,
-  }) {
-    return initial?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(bool isSuccess)? success,
-    TResult Function(String message)? failure,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(initial value) initial,
-    required TResult Function(loading value) loading,
-    required TResult Function(success value) success,
-    required TResult Function(failure value) failure,
-  }) {
-    return initial(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(initial value)? initial,
-    TResult? Function(loading value)? loading,
-    TResult? Function(success value)? success,
-    TResult? Function(failure value)? failure,
-  }) {
-    return initial?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(initial value)? initial,
-    TResult Function(loading value)? loading,
-    TResult Function(success value)? success,
-    TResult Function(failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class initial implements ProfileEditState {
-  const factory initial() = _$initialImpl;
-}
-
-/// @nodoc
-abstract class _$$loadingImplCopyWith<$Res> {
-  factory _$$loadingImplCopyWith(
-          _$loadingImpl value, $Res Function(_$loadingImpl) then) =
-      __$$loadingImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$loadingImplCopyWithImpl<$Res>
-    extends _$ProfileEditStateCopyWithImpl<$Res, _$loadingImpl>
-    implements _$$loadingImplCopyWith<$Res> {
-  __$$loadingImplCopyWithImpl(
-      _$loadingImpl _value, $Res Function(_$loadingImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$loadingImpl implements loading {
-  const _$loadingImpl();
-
-  @override
-  String toString() {
-    return 'ProfileEditState.loading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$loadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(bool isSuccess) success,
-    required TResult Function(String message) failure,
-  }) {
-    return loading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(bool isSuccess)? success,
-    TResult? Function(String message)? failure,
-  }) {
-    return loading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(bool isSuccess)? success,
-    TResult Function(String message)? failure,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(initial value) initial,
-    required TResult Function(loading value) loading,
-    required TResult Function(success value) success,
-    required TResult Function(failure value) failure,
-  }) {
-    return loading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(initial value)? initial,
-    TResult? Function(loading value)? loading,
-    TResult? Function(success value)? success,
-    TResult? Function(failure value)? failure,
-  }) {
-    return loading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(initial value)? initial,
-    TResult Function(loading value)? loading,
-    TResult Function(success value)? success,
-    TResult Function(failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class loading implements ProfileEditState {
-  const factory loading() = _$loadingImpl;
-}
-
-/// @nodoc
-abstract class _$$successImplCopyWith<$Res> {
-  factory _$$successImplCopyWith(
-          _$successImpl value, $Res Function(_$successImpl) then) =
-      __$$successImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({bool isSuccess});
-}
-
-/// @nodoc
-class __$$successImplCopyWithImpl<$Res>
-    extends _$ProfileEditStateCopyWithImpl<$Res, _$successImpl>
-    implements _$$successImplCopyWith<$Res> {
-  __$$successImplCopyWithImpl(
-      _$successImpl _value, $Res Function(_$successImpl) _then)
-      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? isSuccess = null,
+    Object? isTaped = freezed,
+    Object? faculty = freezed,
+    Object? isLoading = freezed,
+    Object? isSuccess = freezed,
+    Object? university = freezed,
+    Object? lastNameAr = freezed,
+    Object? lastNameEn = freezed,
+    Object? firstNameAr = freezed,
+    Object? firstNameEn = freezed,
+    Object? errorMessage = freezed,
+    Object? specializations = freezed,
   }) {
-    return _then(_$successImpl(
-      null == isSuccess
+    return _then(_value.copyWith(
+      isTaped: freezed == isTaped
+          ? _value.isTaped
+          : isTaped // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      faculty: freezed == faculty
+          ? _value.faculty
+          : faculty // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isLoading: freezed == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isSuccess: freezed == isSuccess
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+              as bool?,
+      university: freezed == university
+          ? _value.university
+          : university // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastNameAr: freezed == lastNameAr
+          ? _value.lastNameAr
+          : lastNameAr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastNameEn: freezed == lastNameEn
+          ? _value.lastNameEn
+          : lastNameEn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstNameAr: freezed == firstNameAr
+          ? _value.firstNameAr
+          : firstNameAr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstNameEn: freezed == firstNameEn
+          ? _value.firstNameEn
+          : firstNameEn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      specializations: freezed == specializations
+          ? _value.specializations
+          : specializations // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+    ) as $Val);
   }
 }
 
 /// @nodoc
-
-class _$successImpl implements success {
-  const _$successImpl(this.isSuccess);
-
+abstract class _$$ProfileEditStateImplCopyWith<$Res>
+    implements $ProfileEditStateCopyWith<$Res> {
+  factory _$$ProfileEditStateImplCopyWith(_$ProfileEditStateImpl value,
+          $Res Function(_$ProfileEditStateImpl) then) =
+      __$$ProfileEditStateImplCopyWithImpl<$Res>;
   @override
-  final bool isSuccess;
-
-  @override
-  String toString() {
-    return 'ProfileEditState.success(isSuccess: $isSuccess)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$successImpl &&
-            (identical(other.isSuccess, isSuccess) ||
-                other.isSuccess == isSuccess));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, isSuccess);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$successImplCopyWith<_$successImpl> get copyWith =>
-      __$$successImplCopyWithImpl<_$successImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(bool isSuccess) success,
-    required TResult Function(String message) failure,
-  }) {
-    return success(isSuccess);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(bool isSuccess)? success,
-    TResult? Function(String message)? failure,
-  }) {
-    return success?.call(isSuccess);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(bool isSuccess)? success,
-    TResult Function(String message)? failure,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(isSuccess);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(initial value) initial,
-    required TResult Function(loading value) loading,
-    required TResult Function(success value) success,
-    required TResult Function(failure value) failure,
-  }) {
-    return success(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(initial value)? initial,
-    TResult? Function(loading value)? loading,
-    TResult? Function(success value)? success,
-    TResult? Function(failure value)? failure,
-  }) {
-    return success?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(initial value)? initial,
-    TResult Function(loading value)? loading,
-    TResult Function(success value)? success,
-    TResult Function(failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class success implements ProfileEditState {
-  const factory success(final bool isSuccess) = _$successImpl;
-
-  bool get isSuccess;
-  @JsonKey(ignore: true)
-  _$$successImplCopyWith<_$successImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$failureImplCopyWith<$Res> {
-  factory _$$failureImplCopyWith(
-          _$failureImpl value, $Res Function(_$failureImpl) then) =
-      __$$failureImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String message});
+  $Res call(
+      {bool? isTaped,
+      String? faculty,
+      bool? isLoading,
+      bool? isSuccess,
+      String? university,
+      String? lastNameAr,
+      String? lastNameEn,
+      String? firstNameAr,
+      String? firstNameEn,
+      String? errorMessage,
+      List<String>? specializations});
 }
 
 /// @nodoc
-class __$$failureImplCopyWithImpl<$Res>
-    extends _$ProfileEditStateCopyWithImpl<$Res, _$failureImpl>
-    implements _$$failureImplCopyWith<$Res> {
-  __$$failureImplCopyWithImpl(
-      _$failureImpl _value, $Res Function(_$failureImpl) _then)
+class __$$ProfileEditStateImplCopyWithImpl<$Res>
+    extends _$ProfileEditStateCopyWithImpl<$Res, _$ProfileEditStateImpl>
+    implements _$$ProfileEditStateImplCopyWith<$Res> {
+  __$$ProfileEditStateImplCopyWithImpl(_$ProfileEditStateImpl _value,
+      $Res Function(_$ProfileEditStateImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? message = null,
+    Object? isTaped = freezed,
+    Object? faculty = freezed,
+    Object? isLoading = freezed,
+    Object? isSuccess = freezed,
+    Object? university = freezed,
+    Object? lastNameAr = freezed,
+    Object? lastNameEn = freezed,
+    Object? firstNameAr = freezed,
+    Object? firstNameEn = freezed,
+    Object? errorMessage = freezed,
+    Object? specializations = freezed,
   }) {
-    return _then(_$failureImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
+    return _then(_$ProfileEditStateImpl(
+      isTaped: freezed == isTaped
+          ? _value.isTaped
+          : isTaped // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      faculty: freezed == faculty
+          ? _value.faculty
+          : faculty // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isLoading: freezed == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isSuccess: freezed == isSuccess
+          ? _value.isSuccess
+          : isSuccess // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      university: freezed == university
+          ? _value.university
+          : university // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastNameAr: freezed == lastNameAr
+          ? _value.lastNameAr
+          : lastNameAr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastNameEn: freezed == lastNameEn
+          ? _value.lastNameEn
+          : lastNameEn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstNameAr: freezed == firstNameAr
+          ? _value.firstNameAr
+          : firstNameAr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstNameEn: freezed == firstNameEn
+          ? _value.firstNameEn
+          : firstNameEn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      specializations: freezed == specializations
+          ? _value._specializations
+          : specializations // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
     ));
   }
 }
 
 /// @nodoc
 
-class _$failureImpl implements failure {
-  const _$failureImpl(this.message);
+class _$ProfileEditStateImpl implements _ProfileEditState {
+  const _$ProfileEditStateImpl(
+      {this.isTaped,
+      this.faculty,
+      this.isLoading,
+      this.isSuccess,
+      this.university,
+      this.lastNameAr,
+      this.lastNameEn,
+      this.firstNameAr,
+      this.firstNameEn,
+      this.errorMessage,
+      final List<String>? specializations})
+      : _specializations = specializations;
 
   @override
-  final String message;
+  final bool? isTaped;
+  @override
+  final String? faculty;
+  @override
+  final bool? isLoading;
+  @override
+  final bool? isSuccess;
+  @override
+  final String? university;
+  @override
+  final String? lastNameAr;
+  @override
+  final String? lastNameEn;
+  @override
+  final String? firstNameAr;
+  @override
+  final String? firstNameEn;
+  @override
+  final String? errorMessage;
+  final List<String>? _specializations;
+  @override
+  List<String>? get specializations {
+    final value = _specializations;
+    if (value == null) return null;
+    if (_specializations is EqualUnmodifiableListView) return _specializations;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'ProfileEditState.failure(message: $message)';
+    return 'ProfileEditState(isTaped: $isTaped, faculty: $faculty, isLoading: $isLoading, isSuccess: $isSuccess, university: $university, lastNameAr: $lastNameAr, lastNameEn: $lastNameEn, firstNameAr: $firstNameAr, firstNameEn: $firstNameEn, errorMessage: $errorMessage, specializations: $specializations)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$failureImpl &&
-            (identical(other.message, message) || other.message == message));
+            other is _$ProfileEditStateImpl &&
+            (identical(other.isTaped, isTaped) || other.isTaped == isTaped) &&
+            (identical(other.faculty, faculty) || other.faculty == faculty) &&
+            (identical(other.isLoading, isLoading) ||
+                other.isLoading == isLoading) &&
+            (identical(other.isSuccess, isSuccess) ||
+                other.isSuccess == isSuccess) &&
+            (identical(other.university, university) ||
+                other.university == university) &&
+            (identical(other.lastNameAr, lastNameAr) ||
+                other.lastNameAr == lastNameAr) &&
+            (identical(other.lastNameEn, lastNameEn) ||
+                other.lastNameEn == lastNameEn) &&
+            (identical(other.firstNameAr, firstNameAr) ||
+                other.firstNameAr == firstNameAr) &&
+            (identical(other.firstNameEn, firstNameEn) ||
+                other.firstNameEn == firstNameEn) &&
+            (identical(other.errorMessage, errorMessage) ||
+                other.errorMessage == errorMessage) &&
+            const DeepCollectionEquality()
+                .equals(other._specializations, _specializations));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, message);
+  int get hashCode => Object.hash(
+      runtimeType,
+      isTaped,
+      faculty,
+      isLoading,
+      isSuccess,
+      university,
+      lastNameAr,
+      lastNameEn,
+      firstNameAr,
+      firstNameEn,
+      errorMessage,
+      const DeepCollectionEquality().hash(_specializations));
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$failureImplCopyWith<_$failureImpl> get copyWith =>
-      __$$failureImplCopyWithImpl<_$failureImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(bool isSuccess) success,
-    required TResult Function(String message) failure,
-  }) {
-    return failure(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(bool isSuccess)? success,
-    TResult? Function(String message)? failure,
-  }) {
-    return failure?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(bool isSuccess)? success,
-    TResult Function(String message)? failure,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(initial value) initial,
-    required TResult Function(loading value) loading,
-    required TResult Function(success value) success,
-    required TResult Function(failure value) failure,
-  }) {
-    return failure(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(initial value)? initial,
-    TResult? Function(loading value)? loading,
-    TResult? Function(success value)? success,
-    TResult? Function(failure value)? failure,
-  }) {
-    return failure?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(initial value)? initial,
-    TResult Function(loading value)? loading,
-    TResult Function(success value)? success,
-    TResult Function(failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(this);
-    }
-    return orElse();
-  }
+  _$$ProfileEditStateImplCopyWith<_$ProfileEditStateImpl> get copyWith =>
+      __$$ProfileEditStateImplCopyWithImpl<_$ProfileEditStateImpl>(
+          this, _$identity);
 }
 
-abstract class failure implements ProfileEditState {
-  const factory failure(final String message) = _$failureImpl;
+abstract class _ProfileEditState implements ProfileEditState {
+  const factory _ProfileEditState(
+      {final bool? isTaped,
+      final String? faculty,
+      final bool? isLoading,
+      final bool? isSuccess,
+      final String? university,
+      final String? lastNameAr,
+      final String? lastNameEn,
+      final String? firstNameAr,
+      final String? firstNameEn,
+      final String? errorMessage,
+      final List<String>? specializations}) = _$ProfileEditStateImpl;
 
-  String get message;
+  @override
+  bool? get isTaped;
+  @override
+  String? get faculty;
+  @override
+  bool? get isLoading;
+  @override
+  bool? get isSuccess;
+  @override
+  String? get university;
+  @override
+  String? get lastNameAr;
+  @override
+  String? get lastNameEn;
+  @override
+  String? get firstNameAr;
+  @override
+  String? get firstNameEn;
+  @override
+  String? get errorMessage;
+  @override
+  List<String>? get specializations;
+  @override
   @JsonKey(ignore: true)
-  _$$failureImplCopyWith<_$failureImpl> get copyWith =>
+  _$$ProfileEditStateImplCopyWith<_$ProfileEditStateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

@@ -94,6 +94,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         16.verticalGap,
                         AuthBottomHint(hint: "doNotHaveAccount".tr(), link: "signUp".tr(), onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
+                        AuthBottomHint(withTag: false, hint: "haveUnverifiedAccount".tr(), link: "verify".tr(), onLinkTap: () => context.toNamed(Routes.verifyAccount)),
                       ],
                     ),
                   ),

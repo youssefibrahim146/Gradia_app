@@ -9,6 +9,11 @@ class LocalizedTextModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {"ar": ar, "en": en};
+    final Map<String, dynamic> data = {};
+    if ((ar != null && (ar ?? "").isNotEmpty) || en != null && (en ?? "").isNotEmpty) {
+      data["ar"] = ar;
+      data["en"] = en;
+    }
+    return data;
   }
 }

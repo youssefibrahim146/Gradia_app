@@ -4,31 +4,39 @@ import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class AuthBottomHint extends StatelessWidget {
+  final bool withTag;
   final String hint, link;
   final VoidCallback onLinkTap;
 
-  const AuthBottomHint({required this.hint, required this.link, required this.onLinkTap, super.key});
+  const AuthBottomHint({this.withTag = true, required this.hint, required this.link, required this.onLinkTap, super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+    return Hero(
+      tag: withTag ? "textButton" : "",
+      child: Card(
+        color: context.transparent,
+        elevation: 0,
+        child: Column(
           children: [
-            Text(hint, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
-            InkWell(
-              onTap: onLinkTap,
-              child: Text(
-                link,
-                style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, decoration: TextDecoration.underline, color: context.whiteSecondary, decorationColor: context.whiteSecondary),
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(hint, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                InkWell(
+                  onTap: onLinkTap,
+                  child: Text(
+                    link,
+                    style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, decoration: TextDecoration.underline, color: context.whiteSecondary, decorationColor: context.whiteSecondary),
+                  ),
+                ),
+              ],
             ),
+            MediaQuery.of(context).viewInsets.bottom.verticalGap,
+            16.verticalGap,
           ],
         ),
-        MediaQuery.of(context).viewInsets.bottom.verticalGap,
-        16.verticalGap,
-      ],
+      ),
     );
   }
 }

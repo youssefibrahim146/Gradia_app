@@ -24,12 +24,9 @@ class OnboardingScreen extends StatelessWidget {
           children: [
             Padding(
               padding: 8.topEdgeInsets,
-              child: InkWell(
-                onTap: () => context.setLocale(Locale("ar")),
-                child: Hero(
-                  tag: "logo",
-                  child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
-                ),
+              child: Hero(
+                tag: "logo",
+                child: Image.asset(context.isDark ? AppAssets.logoDark : AppAssets.logoLight, width: 85.percentOf(context.screenWidth)),
               ),
             ),
             Expanded(
@@ -70,10 +67,10 @@ class OnboardingScreen extends StatelessWidget {
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(cubit.pages[index].title, style: TextStyles.font20ExtraBold.copyWith(color: context.secondaryPrimary)),
+                      Text("onboarding${index + 1}Title".tr(), style: TextStyles.font20ExtraBold.copyWith(color: context.secondaryPrimary)),
                       16.verticalGap,
                       Text(
-                        cubit.pages[index].subTitle,
+                        "onboarding${index + 1}Paragraph".tr(),
                         style: TextStyles.font12Regular.copyWith(color: context.mainWhite),
                         textAlign: TextAlign.center,
                       ),

@@ -13,14 +13,21 @@ class AuthEmailFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormFieldWithTitleWidget(
-      "email".tr(),
-      onChanged: onChanged,
-      hintText: "example@gmail.com",
-      validator: AppValidators.email,
-      keyboardType: TextInputType.emailAddress,
-      width: 80.percentOf(context.screenWidth),
-      initValue: initValue.isEmpty ? null : initValue,
+    return Hero(
+      tag: "email",
+      child: Card(
+        elevation: 0,
+        color: context.transparent,
+        child: TextFormFieldWithTitleWidget(
+          "email".tr(),
+          onChanged: onChanged,
+          hintText: "example@gmail.com",
+          validator: AppValidators.email,
+          keyboardType: TextInputType.emailAddress,
+          width: 80.percentOf(context.screenWidth),
+          initValue: initValue.isEmpty ? null : initValue,
+        ),
+      ),
     );
   }
 }

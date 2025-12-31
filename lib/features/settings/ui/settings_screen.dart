@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
@@ -103,14 +104,15 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       BlocBuilder<ThemeDataCubit, ThemeMode>(
                         builder: (context, themeMode) {
+                          final brightness = SchedulerBinding.instance.platformDispatcher.platformBrightness;
                           return SettingItemWidget(
                             withDivider: false,
                             icon: AppAssets.mode,
                             title: "mode".tr(),
                             trailing: Switch(
-                              value: themeMode == ThemeMode.dark,
                               activeThumbColor: context.mainOrange,
                               inactiveThumbColor: context.mainDark,
+                              value: HiveHelper.setting?.isDarkMode == null ? (brightness == Brightness.dark ? true : false) : themeMode == ThemeMode.dark,
                               onChanged: (value) {
                                 SettingModel updated = SettingModel(isDarkMode: value);
                                 HiveHelper.saveSetting(updated);

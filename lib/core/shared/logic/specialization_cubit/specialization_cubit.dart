@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class SignUpSpecializationCubit extends Cubit<List<String>> {
-  SignUpSpecializationCubit() : super([""]);
+class SpecializationCubit extends Cubit<List<String>> {
+  SpecializationCubit() : super([""]);
 
   List<String> specializationHints = [
     "Computer Science",
@@ -15,9 +15,11 @@ class SignUpSpecializationCubit extends Cubit<List<String>> {
     "Civil & Environmental Engineering",
   ];
 
-  void addSpecialization() {
+  void clearAndAddAll(List<String> specializations) => emit(specializations);
+
+  void addSpecialization({String specialization = ""}) {
     List<String> newList = List<String>.from(state);
-    newList.add("");
+    newList.add(specialization);
     emit(newList);
   }
 

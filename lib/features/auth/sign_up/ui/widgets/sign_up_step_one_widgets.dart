@@ -5,6 +5,7 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/name_field_widget.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -14,7 +15,6 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.d
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
 import 'package:gradia/features/auth/sign_up/ui/widgets/sign_up_gender_widget.dart';
-import 'package:gradia/features/auth/sign_up/ui/widgets/sign_up_name_field_widget.dart';
 
 class SignUpStepOneWidgets extends StatelessWidget {
   const SignUpStepOneWidgets({super.key});
@@ -32,7 +32,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SignUpNameFieldWidget(
+                  NameFieldWidget(
                     "${"firstName".tr()} (en)",
                     hint: "John",
                     initValue: cubit.firstNameEn,
@@ -42,7 +42,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                     },
                   ),
                   8.horizontalGap,
-                  SignUpNameFieldWidget(
+                  NameFieldWidget(
                     "${"lastName".tr()} (en)",
                     hint: "Doe",
                     initValue: cubit.lastNameEn,
@@ -57,7 +57,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SignUpNameFieldWidget(
+                  NameFieldWidget(
                     "${"lastName".tr()} (ar)",
                     hint: "دو",
                     isArabic: true,
@@ -68,7 +68,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                     },
                   ),
                   8.horizontalGap,
-                  SignUpNameFieldWidget(
+                  NameFieldWidget(
                     "${"firstName".tr()} (ar)",
                     hint: "جون",
                     isArabic: true,

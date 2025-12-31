@@ -2,11 +2,19 @@ part of 'profile_edit_cubit.dart';
 
 @freezed
 class ProfileEditState with _$ProfileEditState {
-  const factory ProfileEditState.initial() = initial;
+  factory ProfileEditState.initial() => ProfileEditState(isLoading: false, isSuccess: false, isTaped: false);
 
-  const factory ProfileEditState.loading() = loading;
-
-  const factory ProfileEditState.success(bool isSuccess) = success;
-
-  const factory ProfileEditState.failure(String message) = failure;
+  const factory ProfileEditState({
+    bool?  isTaped,
+    String? faculty,
+    bool? isLoading,
+    bool? isSuccess,
+    String? university,
+    String? lastNameAr,
+    String? lastNameEn,
+    String? firstNameAr,
+    String? firstNameEn,
+    String? errorMessage,
+    List<String>? specializations,
+  }) = _ProfileEditState;
 }

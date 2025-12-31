@@ -27,11 +27,11 @@ class UserProfileResponseDataModel {
   @HiveField(9)
   UserProfileResponseDataProfilePicModel profilePic;
   @HiveField(10)
-  final UserProfileResponseDataLocalizedNameModel username;
+  UserProfileResponseDataLocalizedNameModel username;
   @HiveField(11)
-  final UserProfileResponseDataLocalizedNameModel lastname;
+  UserProfileResponseDataLocalizedNameModel lastname;
   @HiveField(12)
-  final UserProfileResponseDataLocalizedNameModel firstname;
+  UserProfileResponseDataLocalizedNameModel firstname;
 
   UserProfileResponseDataModel({
     required this.id,

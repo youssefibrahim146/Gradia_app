@@ -1,8 +1,6 @@
 class OnboardingModel {
-  final String image;
-  final String title;
-  final String subTitle;
   final String line;
+  final String image;
 
-  OnboardingModel({required this.image, required this.title, required this.subTitle, required this.line});
+  OnboardingModel({required this.image, required this.line});
 }

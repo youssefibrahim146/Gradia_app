@@ -3,6 +3,7 @@ class EndPoint {
   static String banner = "banner";
   static String login = "auth/login";
   static String signUp = "auth/signup";
+  static String resend = "/auth/resend";
   static String exploreCourse = "course";
   static String userProfile = "user/profile";
   static String profilePic = "user/profile-pic";
