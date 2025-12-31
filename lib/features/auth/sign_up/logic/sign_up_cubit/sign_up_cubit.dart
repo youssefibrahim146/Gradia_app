@@ -45,17 +45,17 @@ class SignUpCubit extends Cubit<SignUpState> {
       String deviceId = await DeviceFingerprintHelper.getDeviceFingerprint();
 
       SignUpRequestModel request = SignUpRequestModel(
-        email: email,
-        gender: gender,
-        faculty: faculty,
-        password: password,
         deviceId: deviceId,
         civilIdPic: civilIdPic,
-        university: university,
+        gender: gender.trim(),
+        faculty: faculty.trim(),
+        password: password.trim(),
+        university: university.trim(),
         specializations: specializations,
-        phone: phoneNumberCode + phoneNumber,
-        lastname: LocalizedTextModel(ar: lastNameAr, en: lastNameEn),
-        firstname: LocalizedTextModel(ar: firstNameAr, en: firstNameEn),
+        email: email.toLowerCase().trim(),
+        phone: (phoneNumberCode + phoneNumber).trim(),
+        lastname: LocalizedTextModel(ar: lastNameAr.trim(), en: lastNameEn.trim()),
+        firstname: LocalizedTextModel(ar: firstNameAr.trim(), en: firstNameEn.trim()),
       );
       ApiResult<SignUpResponseModel> response = await _repo.signUp(request);
       response.when(

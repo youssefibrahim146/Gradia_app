@@ -21,7 +21,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
   Future<void> forgetPassword() async {
     emit(ForgetPasswordState.loading());
 
-    ForgetPasswordRequestModel request = ForgetPasswordRequestModel(email: email);
+    ForgetPasswordRequestModel request = ForgetPasswordRequestModel(email: email.toLowerCase().trim());
     ApiResult<ForgetPasswordResponseModel> response = await _repo.forgetPassword(request);
     response.when(
       success: (data) {

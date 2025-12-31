@@ -22,6 +22,7 @@ class Routes {
   static const String signUpProfile = "/signUpProfile";
   static const String verification2 = "/verification2";
   static const String paymentMethod = "/paymentMethod";
+  static const String verifyAccount = "/verifyAccount";
   static const String forgetPassword = "/forgetPassword";
   static const String exploreCourses = "/ExploreCourses";
   static const String viewCertificate = "/viewCertificate";

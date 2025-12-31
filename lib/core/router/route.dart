@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/dependency_injection/dependency_injection.dart';
+import 'package:gradia/core/shared/logic/specialization_cubit/specialization_cubit.dart';
 import 'package:gradia/features/about/ui/about_gradia_screen.dart';
 import 'package:gradia/features/assignment/presentation/view/ui/assignment_screen.dart';
 import 'package:gradia/features/auth/forget_password/logic/forget_password_cubit/forget_password_cubit.dart';
@@ -14,12 +15,13 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.d
 import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_gender_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
-import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
 import 'package:gradia/features/auth/sign_up/ui/sign_up_screen.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
 import 'package:gradia/features/auth/verification_code/ui/verification_code_screen.dart';
+import 'package:gradia/features/auth/verify_account/logic/verify_account_cubit/verify_account_cubit.dart';
+import 'package:gradia/features/auth/verify_account/ui/verify_account_screen.dart';
 import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 import 'package:gradia/features/certificate/logic/certificaties_cubit.dart';
 import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
@@ -108,7 +110,7 @@ class AppRoutes {
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpGenderCubit>()),
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpPoliciesCubit>()),
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSelectFileCubit>()),
-              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSpecializationCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SpecializationCubit>()),
             ],
             child: SignUpScreen(),
           ),
@@ -149,6 +151,14 @@ class AppRoutes {
           page: MultiBlocProvider(
             providers: [BlocProvider(create: (context) => DependencyInjection.getIt<SettingLanguageCubit>())],
             child: SettingsScreen(),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
+      case Routes.verifyAccount:
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<VerifyAccountCubit>())],
+            child: VerifyAccountScreen(),
           ),
           transitionType: RouteTransitionType.fade,
         );

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gradia/core/shared/logic/specialization_cubit/specialization_cubit.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/normal_text_field_widget.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -14,8 +16,6 @@ import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_cubit/sign_up_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
-import 'package:gradia/features/auth/sign_up/logic/sign_up_specialization_cubit/sign_up_specialization_cubit.dart';
-import 'package:gradia/features/auth/sign_up/ui/widgets/sign_up_step_two_field_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SignUpStepTwoWidgets extends StatelessWidget {
@@ -24,7 +24,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SignUpCubit cubit = context.read<SignUpCubit>();
-    SignUpSpecializationCubit specializationCubit = context.read<SignUpSpecializationCubit>();
+    SpecializationCubit specializationCubit = context.read<SpecializationCubit>();
     return Center(
       child: Column(
         children: [
@@ -32,7 +32,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
             key: cubit.stepTwoFormKey,
             child: Column(
               children: [
-                SignUpStepTwoFieldWidget(
+                NormalTextFieldWidget(
                   "university".tr(),
                   hint: "Stanford University",
                   initValue: cubit.university,
@@ -42,7 +42,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                   },
                 ),
                 16.verticalGap,
-                SignUpStepTwoFieldWidget(
+                NormalTextFieldWidget(
                   "faculty".tr(),
                   hint: "School of Engineering",
                   initValue: cubit.faculty,
@@ -54,7 +54,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                 16.verticalGap,
                 SizedBox(
                   width: 80.percentOf(context.screenWidth),
-                  child: BlocBuilder<SignUpSpecializationCubit, List<String>>(
+                  child: BlocBuilder<SpecializationCubit, List<String>>(
                     builder: (context, specializations) {
                       return ListView.separated(
                         shrinkWrap: true,
@@ -62,12 +62,12 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                         physics: NeverScrollableScrollPhysics(),
                         itemCount: specializations.length,
                         itemBuilder: (_, index) {
-                          return SignUpStepTwoFieldWidget(
+                          return NormalTextFieldWidget(
                             "${"specialization".tr()} ${index + 1}",
                             initValue: specializations[index],
                             hint: specializationCubit.specializationHints[Random().nextInt(specializationCubit.specializationHints.length)],
                             onChanged: (value) {
-                              specializations[index] = value ?? "";
+                              specializations[index] = value?.trim() ?? "";
                               cubit.specializations = specializations;
                               if (cubit.stepTwoIsTaped) cubit.stepTwoFormKey.currentState?.validate();
                             },

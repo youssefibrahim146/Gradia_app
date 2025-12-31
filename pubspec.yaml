@@ -1,6 +1,6 @@
 name: gradia
 
-description: "Gradia."
+description: "Gradia Application"
 
 publish_to: 'none'
 
@@ -25,14 +25,18 @@ dependencies:
   flutter_bloc: ^9.1.1
   google_fonts: ^6.3.2
   fluttertoast: ^9.0.0
+  url_launcher: ^6.3.2
+  image_picker: ^1.2.1
   video_player: ^2.10.1
   hive_generator: ^2.0.1
   flutter_navkit: ^1.0.3
   flutter_numkit: ^1.0.0
+  flutter_animate: ^4.5.2
   json_annotation: ^4.9.0
   cupertino_icons: ^1.0.8
   carousel_slider: ^5.1.1
   device_info_plus: ^12.3.0
+  easy_localization: ^3.0.8
   freezed_annotation: ^2.4.4
   shared_preferences: ^2.5.3
   flutter_secure_storage: ^9.2.4
@@ -40,10 +44,6 @@ dependencies:
   cached_network_image: ^3.4.1
   flutter_cache_manager: ^3.4.1
   loading_animation_widget: ^1.3.0
-  url_launcher: ^6.3.2
-  image_picker: ^1.2.1
-  flutter_animate: ^4.5.2
-  easy_localization: ^3.0.8
 
 dev_dependencies:
   flutter_test:

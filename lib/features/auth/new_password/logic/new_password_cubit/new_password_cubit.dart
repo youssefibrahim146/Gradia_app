@@ -22,7 +22,7 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
 
   Future<void> newPassword() async {
     emit(NewPasswordState.loading());
-    NewPasswordRequestModel request = NewPasswordRequestModel(otp: otp, email: email, password: password, repassword: repassword);
+    NewPasswordRequestModel request = NewPasswordRequestModel(otp: otp, email: email.toLowerCase().trim(), password: password.trim(), repassword: repassword.trim());
     ApiResult<NewPasswordResponseModel> response = await _repo.newPassword(request);
     response.when(
       success: (data) {

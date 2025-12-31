@@ -5,14 +5,14 @@ import 'package:gradia/core/shared/widgets/text_form_field_with_title_widget.dar
 import 'package:gradia/core/utils/constants/app_validators.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
-class SignUpNameFieldWidget extends StatelessWidget {
+class NameFieldWidget extends StatelessWidget {
   final String hint;
   final String label;
   final bool isArabic;
   final String initValue;
   final Function(String?) onChanged;
 
-  const SignUpNameFieldWidget(this.label, {super.key, required this.hint, this.isArabic = false, required this.initValue, required this.onChanged});
+  const NameFieldWidget(this.label, {super.key, required this.hint, this.isArabic = false, required this.initValue, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {

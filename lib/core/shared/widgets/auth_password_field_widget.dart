@@ -14,15 +14,22 @@ class AuthPasswordFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormFieldWithTitleWidget(
-      label,
-      obscureText: true,
-      hintText: "********",
-      onChanged: onChanged,
-      width: 80.percentOf(context.screenWidth),
-      keyboardType: TextInputType.visiblePassword,
-      initValue: initValue.isEmpty ? null : initValue,
-      validator: (value) => AppValidators.password(value, label: label, confirmCondition: confirmCondition),
+    return Hero(
+      tag: label,
+      child: Card(
+        elevation: 0,
+        color: context.transparent,
+        child: TextFormFieldWithTitleWidget(
+          label,
+          obscureText: true,
+          hintText: "********",
+          onChanged: onChanged,
+          width: 80.percentOf(context.screenWidth),
+          keyboardType: TextInputType.visiblePassword,
+          initValue: initValue.isEmpty ? null : initValue,
+          validator: (value) => AppValidators.password(value, label: label, confirmCondition: confirmCondition),
+        ),
+      ),
     );
   }
 }
