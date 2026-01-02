@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
-import 'package:gradia/core/theming/app_colors.dart';
-import 'package:gradia/core/theming/text_styles.dart';
-import 'package:gradia/features/about/ui/widgets/about_widget.dart';
-import 'package:gradia/features/about/ui/widgets/simple_about.dart';
+import "package:easy_localization/easy_localization.dart";
+import "package:flutter/material.dart";
+import "package:flutter_numkit/flutter_numkit.dart";
+import "package:gradia/core/shared/widgets/default_app_bar.dart";
+import "package:gradia/core/theming/text_styles.dart";
+import "package:gradia/core/utils/extensions/context_extension.dart";
+import "package:gradia/features/about/ui/widgets/simple_about.dart";
 
 class AboutGradiaScreen extends StatelessWidget {
   const AboutGradiaScreen({super.key});
@@ -16,83 +16,64 @@ class AboutGradiaScreen extends StatelessWidget {
       backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.only(left: 16),
+          padding: 16.allEdgeInsets,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              6.verticalGap,
-              const HeaderGradiaApp(),
+              DefaultAppBar(),
+              25.verticalGap,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text('About Gradia App', style: TextStyles.font16Bold.copyWith(color: AppColors.primary)),
-                  ),
-                  12.verticalGap,
-                  Text(maxLines: 1, 'Welcome to Gradia, Your Ultimate University Companion.', style: TextStyles.font12Bold.copyWith(color: AppColors.secondary)),
-
-                  10.verticalGap,
-
-                  Text(
-                    'Gradia is a smart, student-first platform designed to make university life easier, more connected, and more productive for students across Egypt. Whether you\'re at Gradia brings everything you need into one seamless experience.',
-                    style: TextStyles.font12Regular.copyWith(color: AppColors.secondary),
-                  ),
-
+                  Text("aboutGradia".tr(), style: TextStyles.font16Bold.copyWith(color: context.mainOrange)),
                   16.verticalGap,
-
-                  _sectionTitle('Our Mission'),
-                  6.verticalGap,
+                  Text(maxLines: 1, "welcomeToGradiaYourUltimateUniversityCompanion".tr(), style: TextStyles.font14Bold.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
                   Text(
-                    'To empower university students by centralizing access to academic materials, collaboration tools, and personalized resources that support their academic success and personal growth.',
-                    style: TextStyles.font12Regular.copyWith(color: AppColors.secondary),
+                    "gradiaIsASmartStudentFirstPlatformDesignedToMakeUniversityLifeEasierMoreConnected&MoreProductiveForStudentsAcrossEgyptWhetherYouAreAtGradiaBringsEverythingYouNeedIntoOneSeamlessExperience"
+                        .tr(),
+                    style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                   ),
-
-                  18.verticalGap,
-                  _sectionTitle('What Can You Do with Gradia ?'),
-                  10.verticalGap,
-
-                  AboutWidget(
-                    icon: Icons.menu_book,
-                    title: 'Access Learning Materials',
-                    description: 'Get instant access to course files, lecture notes, video recordings, and previous exams – tailored to your university, faculty, level, and group.',
+                  8.verticalGap,
+                  Text("ourMission".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
+                  Text(
+                    "toEmpowerUniversityStudentsByCentralizingAccessToAcademicMaterialsCollaborationTools&PersonalizedResourcesThatSupportTheirAcademicSuccess&PersonalGrowth".tr(),
+                    style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                   ),
-
-                  AboutWidget(
-                    icon: Icons.play_circle_outline,
-                    title: 'Watch Educational Videos',
-                    description: 'Explore a library of video lectures, tutorials, and student-shared content to boost your understanding anytime, anywhere.',
+                  8.verticalGap,
+                  Text("whatCanYouDoWithGradia".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
+                  Text("accessLearningMaterials".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "getInstantAccessToCourseFilesLectureNotesVideoRecordings&PreviousExamsTailoredToYourUniversityFacultyLevel&Group.".tr()),
+                  Text("watchEducationalVideos".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "exploreALibraryOfVideoLecturesTutorials&StudentSharedContentToBoostYourUnderstandingAnytimeAnywhere".tr()),
+                  Text("connectWithStudentsLikeYou".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "joinGroupsBasedOnYourCourseFacultyOrLevelShareResourcesAskQuestions&HelpEachOtherGrow".tr()),
+                  Text("stayOrganized".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "keepTrackOfYourClassScheduleAssignmentDeadlines&ExamsAllInOnePlace".tr()),
+                  Text("getRealTimeUpdates".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "receiveAnnouncementsGradeReleasesRemindersUniversityNewsAsTheyHappen".tr()),
+                  Text("exploreStudentServices".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  AboutSubSectionWidget(text: "fromCareerTipsToStudentAffairsUpdatesGradiaLinksYouToWhatMattersBeyondTheClassroom".tr()),
+                  8.verticalGap,
+                  Text("whyGradia".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
+                  Text("supportsAllUniversities".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                  Text("builtForEgyptianStudents".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                  Text("cleanSimple&ModernInterface".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                  Text("alwaysImprovingBasedOnStudentFeedback".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
+                  8.verticalGap,
+                  Text("ourVision".tr(), style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
+                  Text(
+                    "toBecomeTheLeadingEducationalAndSocialHubForUniversityStudentsAcrossTheMENARegionHelpingStudentsConnectLearn&Thrive".tr(),
+                    style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
                   ),
-
-                  AboutWidget(
-                    icon: Icons.people_outline,
-                    title: 'Connect with Students Like You',
-                    description: 'Join groups based on your course, faculty, or level. Share resources, ask questions, and help each other grow.',
-                  ),
-
-                  AboutWidget(icon: Icons.checklist, title: 'Stay Organized', description: 'Keep track of your class schedule, assignment deadlines, and exams – all in one place.'),
-
-                  AboutWidget(
-                    icon: Icons.notifications_active_outlined,
-                    title: 'Get Real-Time Updates',
-                    description: 'Receive announcements, grade releases, reminders, and university news as they happen.',
-                  ),
-
-                  AboutWidget(
-                    icon: Icons.school_outlined,
-                    title: 'Explore Student Services',
-                    description: 'From career tips to student affairs updates, Gradia links you to what matters beyond the classroom.',
-                  ),
-
-                  18.verticalGap,
-
-                  _sectionTitle('Why Gradia?'),
-                  6.verticalGap,
-
-                  SimpleAbout(text: 'Built for Egyptian Students'),
-                  SimpleAbout(text: 'Supports All Universities'),
-                  SimpleAbout(text: 'Clean, Simple, and Modern Interface'),
-                  SimpleAbout(text: 'Always Improving Based on Student Feedback'),
+                  16.verticalGap,
+                  Text("wantToLearnMoreOrShareFeedback".tr(), style: TextStyles.font14Regular.copyWith(color: context.whiteSecondary)),
+                  2.verticalGap,
+                  Text("${"contactUsAt".tr()}support@Gradia.app", style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                 ],
               ),
             ],
@@ -100,9 +81,5 @@ class AboutGradiaScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  static Widget _sectionTitle(String title) {
-    return Text(title, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary));
   }
 }

@@ -11,8 +11,7 @@ import 'package:gradia/features/course/presentation/view/widgets/completed_cours
 import 'package:gradia/features/course/presentation/view/widgets/course_card.dart';
 import 'package:gradia/features/course/presentation/view/widgets/course_widget.dart';
 import 'package:gradia/features/course/presentation/view/widgets/header_course_widget.dart';
-import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
-import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_state.dart';
+import 'package:gradia/features/explore_courses/logic/explore_courses_cubit/explore_courses_cubit.dart';
 
 class CourseScreen extends StatelessWidget {
   const CourseScreen({super.key});
@@ -41,7 +40,6 @@ class CourseScreen extends StatelessWidget {
               BlocBuilder<ExploreCoursesCubit, ExploreCoursesState>(
                 builder: (context, state) {
                   return state.when(
-                    initial: () => const SizedBox.shrink(),
                     loading: () => const Center(child: CircularProgressIndicator()),
                     success: (data) {
                       final courses = data.data;
@@ -56,7 +54,7 @@ class CourseScreen extends StatelessWidget {
                             .toList(),
                       );
                     },
-                    error: (message) => Center(child: Text(message, textAlign: TextAlign.center)),
+                    failure: (message) => Center(child: Text(message, textAlign: TextAlign.center)),
                   );
                 },
               ),

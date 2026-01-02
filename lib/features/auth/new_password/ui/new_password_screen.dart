@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
-import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/text_button_hint.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
@@ -20,7 +20,6 @@ class NewPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     NewPasswordCubit cubit = context.read<NewPasswordCubit>();
     return Scaffold(
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Stack(
           children: [
@@ -77,7 +76,7 @@ class NewPasswordScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: "rememberPassword".tr(), link: "login".tr(), onLinkTap: () => context.back()),
+                        TextButtonHint(hint: "rememberPassword".tr(), link: "login".tr(), onLinkTap: () => context.back()),
                       ],
                     ),
                   ),

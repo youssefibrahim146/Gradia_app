@@ -11,7 +11,6 @@ import 'package:gradia/core/shared/widgets/default_app_bar.dart';
 import 'package:gradia/core/theming/cubit/theme_cubit.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
-import 'package:gradia/core/utils/constants/app_strings.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/features/settings/data/models/setting_model.dart';
 import 'package:gradia/features/settings/logic/setting_language_cubit/setting_language_cubit.dart';
@@ -25,7 +24,6 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: Stack(
         children: [
           AuthBackgroundWidget(withImage: false),
@@ -41,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       SettingItemWidget(onTap: () => context.toNamed(Routes.profile), icon: AppAssets.profile, title: "profile".tr()),
                       SettingItemWidget(onTap: () {}, icon: AppAssets.wishlist, title: "wishlist".tr()),
-                      SettingItemWidget(onTap: () {}, withDivider: false, icon: AppAssets.payment, title: AppStrings.paymentsMethods),
+                      SettingItemWidget(onTap: () {}, withDivider: false, icon: AppAssets.payment, title: "paymentsMethods".tr()),
                     ],
                   ),
                   16.verticalGap,

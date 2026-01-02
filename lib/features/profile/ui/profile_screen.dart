@@ -30,7 +30,6 @@ class ProfileScreen extends StatelessWidget {
     ProfileUpdateImageCubit updateImageCubit = context.read<ProfileUpdateImageCubit>();
 
     return Scaffold(
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: 16.allEdgeInsets,
