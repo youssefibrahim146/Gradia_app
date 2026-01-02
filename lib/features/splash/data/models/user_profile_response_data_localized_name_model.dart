@@ -11,6 +11,10 @@ class UserProfileResponseDataLocalizedNameModel {
 
   UserProfileResponseDataLocalizedNameModel({required this.ar, required this.en});
 
+  UserProfileResponseDataLocalizedNameModel copyWith({String? en, String? ar}) {
+    return UserProfileResponseDataLocalizedNameModel(en: en ?? this.en, ar: ar ?? this.ar);
+  }
+
   factory UserProfileResponseDataLocalizedNameModel.fromJson(Map<String, dynamic> json) {
     return UserProfileResponseDataLocalizedNameModel(ar: json["ar"] ?? "", en: json["en"] ?? "");
   }

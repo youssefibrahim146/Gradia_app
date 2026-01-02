@@ -23,7 +23,7 @@ class ProfileBottomSheets {
     required String type,
     required String label,
     required ProfileEditCubit cubit,
-    required UserProfileResponseDataModel user,
+    required UserProfileResponseDataModel? user,
   }) async {
     String returnString = "";
     await context.showSheet(
@@ -56,8 +56,8 @@ class ProfileBottomSheets {
                           },
                           validator: (value) => AppValidators.text(value, label: label),
                           initValue: type == "university"
-                              ? (cubit.state.university != null && cubit.state.university!.isNotEmpty ? cubit.state.university! : user.university)
-                              : (cubit.state.faculty != null && cubit.state.faculty!.isNotEmpty ? cubit.state.faculty! : user.faculty),
+                              ? (cubit.state.university != null && cubit.state.university!.isNotEmpty ? cubit.state.university! : user?.university ?? "")
+                              : (cubit.state.faculty != null && cubit.state.faculty!.isNotEmpty ? cubit.state.faculty! : user?.faculty ?? ""),
                         ),
                       ),
                     ),
@@ -84,7 +84,7 @@ class ProfileBottomSheets {
     return returnString;
   }
 
-  static Future<Map<String, String>?> updateNameBottomSheet(BuildContext context, {required ProfileEditCubit cubit, required UserProfileResponseDataModel user}) async {
+  static Future<Map<String, String>?> updateNameBottomSheet(BuildContext context, {required ProfileEditCubit cubit, required UserProfileResponseDataModel? user}) async {
     Map<String, String> returnData = {"lastNameEn": "", "lastNameAr": "", "firstNameEn": "", "firstNameAr": ""};
     await context.showSheet(
       backgroundColor: context.transparent,
@@ -109,9 +109,10 @@ class ProfileBottomSheets {
                         NameFieldWidget(
                           "${"firstName".tr()} (en)",
                           hint: "John",
-                          initValue: cubit.state.firstNameEn != null && cubit.state.firstNameEn!.isNotEmpty ? cubit.state.firstNameEn! : user.firstname.en,
+                          initValue: cubit.state.firstNameEn != null && cubit.state.firstNameEn!.isNotEmpty ? cubit.state.firstNameEn! : user?.firstname.en ?? "",
                           onChanged: (value) {
                             cubit.setFirstNameEn(value ?? "");
+                            cubit.setFirstNameAr(cubit.state.firstNameAr ?? user?.firstname.ar ?? "");
                             if (cubit.state.isTaped!) cubit.formKey.currentState?.validate();
                           },
                         ),
@@ -119,9 +120,10 @@ class ProfileBottomSheets {
                         NameFieldWidget(
                           "${"lastName".tr()} (en)",
                           hint: "Doe",
-                          initValue: cubit.state.lastNameEn != null && cubit.state.lastNameEn!.isNotEmpty ? cubit.state.lastNameEn! : user.lastname.en,
+                          initValue: cubit.state.lastNameEn != null && cubit.state.lastNameEn!.isNotEmpty ? cubit.state.lastNameEn! : user?.lastname.en ?? "",
                           onChanged: (value) {
                             cubit.setLastNameEn(value ?? "");
+                            cubit.setLastNameAr(cubit.state.lastNameAr ?? user?.lastname.ar ?? "");
                             if (cubit.state.isTaped!) cubit.formKey.currentState?.validate();
                           },
                         ),
@@ -135,9 +137,10 @@ class ProfileBottomSheets {
                           "${"lastName".tr()} (ar)",
                           hint: "دو",
                           isArabic: true,
-                          initValue: cubit.state.lastNameAr != null && cubit.state.lastNameAr!.isNotEmpty ? cubit.state.lastNameAr! : user.lastname.ar,
+                          initValue: cubit.state.lastNameAr != null && cubit.state.lastNameAr!.isNotEmpty ? cubit.state.lastNameAr! : user?.lastname.ar ?? "",
                           onChanged: (value) {
                             cubit.setLastNameAr(value ?? "");
+                            cubit.setLastNameEn(cubit.state.lastNameEn ?? user?.lastname.en ?? "");
                             if (cubit.state.isTaped!) cubit.formKey.currentState?.validate();
                           },
                         ),
@@ -146,9 +149,10 @@ class ProfileBottomSheets {
                           "${"firstName".tr()} (ar)",
                           hint: "جون",
                           isArabic: true,
-                          initValue: cubit.state.firstNameAr != null && cubit.state.firstNameAr!.isNotEmpty ? cubit.state.firstNameAr! : user.firstname.ar,
+                          initValue: cubit.state.firstNameAr != null && cubit.state.firstNameAr!.isNotEmpty ? cubit.state.firstNameAr! : user?.firstname.ar ?? "",
                           onChanged: (value) {
                             cubit.setFirstNameAr(value ?? "");
+                            cubit.setFirstNameEn(cubit.state.firstNameEn ?? user?.firstname.en ?? "");
                             if (cubit.state.isTaped!) cubit.formKey.currentState?.validate();
                           },
                         ),
@@ -186,7 +190,7 @@ class ProfileBottomSheets {
     BuildContext context, {
     required ProfileEditCubit cubit,
     required List<String> specializations,
-    required UserProfileResponseDataModel user,
+    required UserProfileResponseDataModel? user,
   }) async {
     List<String> returnData = [];
     final specializationCubit = DependencyInjection.getIt<SpecializationCubit>();

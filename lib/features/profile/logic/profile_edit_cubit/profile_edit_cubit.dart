@@ -7,6 +7,7 @@ import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/core/shared/models/localized_text_model.dart';
 import 'package:gradia/features/profile/data/models/update_profile_data_request_model.dart';
 import 'package:gradia/features/profile/data/repos/profile_repo.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
 
 part 'profile_edit_cubit.freezed.dart';
 part 'profile_edit_state.dart';
@@ -37,6 +38,7 @@ class ProfileEditCubit extends Cubit<ProfileEditState> {
   void setSpecializations(List<String> value) => emit(state.copyWith(specializations: value));
 
   Future<void> updateProfileData() async {
+    emit(state.copyWith(isLoading: true));
     if (profilePic != null) {
       updatePic().then((isSuccess) => isSuccess ? updateData().then((isSuccess) => isSuccess ? emit(state.copyWith(isLoading: false, isSuccess: true)) : null) : null);
     } else {
@@ -45,10 +47,10 @@ class ProfileEditCubit extends Cubit<ProfileEditState> {
   }
 
   Future<bool> updatePic() async {
-    ApiResult<bool> picResponse = await _repo.updateProfilePic(profilePic!);
+    ApiResult<UserProfileResponseDataProfilePicModel> picResponse = await _repo.updateProfilePic(profilePic!);
     picResponse.when(
       success: (data) async {
-        emit(state.copyWith(errorMessage: null, isSuccess: true, isLoading: false));
+        emit(state.copyWith(errorMessage: null, isSuccess: true, isLoading: false, newProfilePic: data));
         return true;
       },
       failure: (message) {
@@ -71,12 +73,11 @@ class ProfileEditCubit extends Cubit<ProfileEditState> {
           ? null
           : LocalizedTextModel(ar: state.firstNameAr?.trim(), en: state.firstNameEn?.trim()),
     );
-    print(request.toFormData());
     ApiResult<bool> dataResponse = await _repo.updateProfileData(request);
     dataResponse.when(
       success: (data) {
         emit(state.copyWith(errorMessage: null, isSuccess: true, isLoading: false));
-        return true;
+        return data;
       },
       failure: (message) {
         emit(state.copyWith(isLoading: false, isSuccess: false, errorMessage: message));

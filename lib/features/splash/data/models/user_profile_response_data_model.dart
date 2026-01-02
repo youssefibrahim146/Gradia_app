@@ -49,6 +49,32 @@ class UserProfileResponseDataModel {
     required this.specializations,
   });
 
+  UserProfileResponseDataModel copyWith({
+    String? faculty,
+    String? university,
+    List<String>? specializations,
+    UserProfileResponseDataProfilePicModel? profilePic,
+    UserProfileResponseDataLocalizedNameModel? username,
+    UserProfileResponseDataLocalizedNameModel? lastname,
+    UserProfileResponseDataLocalizedNameModel? firstname,
+  }) {
+    return UserProfileResponseDataModel(
+      id: id,
+      code: code,
+      role: role,
+      phone: phone,
+      email: email,
+      gender: gender,
+      faculty: faculty ?? this.faculty,
+      username: username ?? this.username,
+      lastname: lastname ?? this.lastname,
+      firstname: firstname ?? this.firstname,
+      profilePic: profilePic ?? this.profilePic,
+      university: university ?? this.university,
+      specializations: specializations ?? this.specializations,
+    );
+  }
+
   factory UserProfileResponseDataModel.fromJson(Map<String, dynamic> json) {
     return UserProfileResponseDataModel(
       id: json["id"],

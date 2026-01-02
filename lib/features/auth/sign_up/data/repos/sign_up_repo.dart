@@ -12,7 +12,7 @@ class SignUpRepo {
 
   Future<ApiResult<SignUpResponseModel>> signUp(SignUpRequestModel request) async {
     try {
-      final response = await _api.post(EndPoint.signUp, data: request.toFormData(), isFromData: true);
+      final response = await _api.post(EndPoint.signUp, data: request.toJson(), isFromData: true);
 
       SignUpResponseModel signUpResponse = SignUpResponseModel.fromJson(response);
       return ApiResult.success(signUpResponse);
