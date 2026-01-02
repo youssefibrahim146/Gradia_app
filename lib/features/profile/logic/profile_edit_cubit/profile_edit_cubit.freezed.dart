@@ -27,6 +27,8 @@ mixin _$ProfileEditState {
   String? get firstNameEn => throw _privateConstructorUsedError;
   String? get errorMessage => throw _privateConstructorUsedError;
   List<String>? get specializations => throw _privateConstructorUsedError;
+  UserProfileResponseDataProfilePicModel? get newProfilePic =>
+      throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $ProfileEditStateCopyWith<ProfileEditState> get copyWith =>
@@ -50,7 +52,8 @@ abstract class $ProfileEditStateCopyWith<$Res> {
       String? firstNameAr,
       String? firstNameEn,
       String? errorMessage,
-      List<String>? specializations});
+      List<String>? specializations,
+      UserProfileResponseDataProfilePicModel? newProfilePic});
 }
 
 /// @nodoc
@@ -77,6 +80,7 @@ class _$ProfileEditStateCopyWithImpl<$Res, $Val extends ProfileEditState>
     Object? firstNameEn = freezed,
     Object? errorMessage = freezed,
     Object? specializations = freezed,
+    Object? newProfilePic = freezed,
   }) {
     return _then(_value.copyWith(
       isTaped: freezed == isTaped
@@ -123,6 +127,10 @@ class _$ProfileEditStateCopyWithImpl<$Res, $Val extends ProfileEditState>
           ? _value.specializations
           : specializations // ignore: cast_nullable_to_non_nullable
               as List<String>?,
+      newProfilePic: freezed == newProfilePic
+          ? _value.newProfilePic
+          : newProfilePic // ignore: cast_nullable_to_non_nullable
+              as UserProfileResponseDataProfilePicModel?,
     ) as $Val);
   }
 }
@@ -146,7 +154,8 @@ abstract class _$$ProfileEditStateImplCopyWith<$Res>
       String? firstNameAr,
       String? firstNameEn,
       String? errorMessage,
-      List<String>? specializations});
+      List<String>? specializations,
+      UserProfileResponseDataProfilePicModel? newProfilePic});
 }
 
 /// @nodoc
@@ -171,6 +180,7 @@ class __$$ProfileEditStateImplCopyWithImpl<$Res>
     Object? firstNameEn = freezed,
     Object? errorMessage = freezed,
     Object? specializations = freezed,
+    Object? newProfilePic = freezed,
   }) {
     return _then(_$ProfileEditStateImpl(
       isTaped: freezed == isTaped
@@ -217,6 +227,10 @@ class __$$ProfileEditStateImplCopyWithImpl<$Res>
           ? _value._specializations
           : specializations // ignore: cast_nullable_to_non_nullable
               as List<String>?,
+      newProfilePic: freezed == newProfilePic
+          ? _value.newProfilePic
+          : newProfilePic // ignore: cast_nullable_to_non_nullable
+              as UserProfileResponseDataProfilePicModel?,
     ));
   }
 }
@@ -235,7 +249,8 @@ class _$ProfileEditStateImpl implements _ProfileEditState {
       this.firstNameAr,
       this.firstNameEn,
       this.errorMessage,
-      final List<String>? specializations})
+      final List<String>? specializations,
+      this.newProfilePic})
       : _specializations = specializations;
 
   @override
@@ -269,8 +284,11 @@ class _$ProfileEditStateImpl implements _ProfileEditState {
   }
 
   @override
+  final UserProfileResponseDataProfilePicModel? newProfilePic;
+
+  @override
   String toString() {
-    return 'ProfileEditState(isTaped: $isTaped, faculty: $faculty, isLoading: $isLoading, isSuccess: $isSuccess, university: $university, lastNameAr: $lastNameAr, lastNameEn: $lastNameEn, firstNameAr: $firstNameAr, firstNameEn: $firstNameEn, errorMessage: $errorMessage, specializations: $specializations)';
+    return 'ProfileEditState(isTaped: $isTaped, faculty: $faculty, isLoading: $isLoading, isSuccess: $isSuccess, university: $university, lastNameAr: $lastNameAr, lastNameEn: $lastNameEn, firstNameAr: $firstNameAr, firstNameEn: $firstNameEn, errorMessage: $errorMessage, specializations: $specializations, newProfilePic: $newProfilePic)';
   }
 
   @override
@@ -297,7 +315,9 @@ class _$ProfileEditStateImpl implements _ProfileEditState {
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             const DeepCollectionEquality()
-                .equals(other._specializations, _specializations));
+                .equals(other._specializations, _specializations) &&
+            (identical(other.newProfilePic, newProfilePic) ||
+                other.newProfilePic == newProfilePic));
   }
 
   @override
@@ -313,7 +333,8 @@ class _$ProfileEditStateImpl implements _ProfileEditState {
       firstNameAr,
       firstNameEn,
       errorMessage,
-      const DeepCollectionEquality().hash(_specializations));
+      const DeepCollectionEquality().hash(_specializations),
+      newProfilePic);
 
   @JsonKey(ignore: true)
   @override
@@ -325,17 +346,19 @@ class _$ProfileEditStateImpl implements _ProfileEditState {
 
 abstract class _ProfileEditState implements ProfileEditState {
   const factory _ProfileEditState(
-      {final bool? isTaped,
-      final String? faculty,
-      final bool? isLoading,
-      final bool? isSuccess,
-      final String? university,
-      final String? lastNameAr,
-      final String? lastNameEn,
-      final String? firstNameAr,
-      final String? firstNameEn,
-      final String? errorMessage,
-      final List<String>? specializations}) = _$ProfileEditStateImpl;
+          {final bool? isTaped,
+          final String? faculty,
+          final bool? isLoading,
+          final bool? isSuccess,
+          final String? university,
+          final String? lastNameAr,
+          final String? lastNameEn,
+          final String? firstNameAr,
+          final String? firstNameEn,
+          final String? errorMessage,
+          final List<String>? specializations,
+          final UserProfileResponseDataProfilePicModel? newProfilePic}) =
+      _$ProfileEditStateImpl;
 
   @override
   bool? get isTaped;
@@ -359,6 +382,8 @@ abstract class _ProfileEditState implements ProfileEditState {
   String? get errorMessage;
   @override
   List<String>? get specializations;
+  @override
+  UserProfileResponseDataProfilePicModel? get newProfilePic;
   @override
   @JsonKey(ignore: true)
   _$$ProfileEditStateImplCopyWith<_$ProfileEditStateImpl> get copyWith =>

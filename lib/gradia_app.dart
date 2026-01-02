@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:gradia/core/Router/route.dart';
 import 'package:gradia/core/helpers/hive_helper.dart';
+import 'package:gradia/core/shared/logic/user_cubit/user_cubit.dart';
 import 'package:gradia/core/theming/app_themes.dart';
 import 'package:gradia/core/theming/cubit/theme_cubit.dart';
 import 'package:gradia/features/settings/data/models/setting_model.dart';
@@ -24,8 +25,11 @@ class GradiaApp extends StatelessWidget {
         : HiveHelper.setting!.isDarkMode!
         ? ThemeMode.dark
         : ThemeMode.light;
-    return BlocProvider(
-      create: (context) => ThemeDataCubit(themeMode)..setTheme(themeMode),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => UserCubit()),
+        BlocProvider(create: (context) => ThemeDataCubit(themeMode)..setTheme(themeMode)),
+      ],
       child: BlocBuilder<ThemeDataCubit, ThemeMode>(
         builder: (_, themeMode) {
           return NavkitMaterialApp(

@@ -16,14 +16,14 @@ class ProfileRepo {
 
   ProfileRepo(this._api);
 
-  Future<ApiResult<bool>> updateProfilePic(File profilePic) async {
+  Future<ApiResult<UserProfileResponseDataProfilePicModel>> updateProfilePic(File profilePic) async {
     try {
       final response = await _api.put(EndPoint.profilePic, data: {"profilePic": await MultipartFile.fromFile(profilePic.path, filename: profilePic.path.split('/').last)}, isFromData: true);
 
       UserProfileResponseDataModel userData = HiveHelper.user!;
       userData.profilePic = UserProfileResponseDataProfilePicModel.fromJson(response["data"]["profilePic"]);
       HiveHelper.saveUser(userData);
-      return ApiResult.success(true);
+      return ApiResult.success(userData.profilePic);
     } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
     } catch (e) {
@@ -33,15 +33,15 @@ class ProfileRepo {
 
   Future<ApiResult<bool>> updateProfileData(UpdateProfileDataRequestModel request) async {
     try {
-      final response = await _api.put(EndPoint.userProfile, data: request.toFormData());
+      final response = await _api.put(EndPoint.userProfile, data: request.toJson());
 
       UserProfileResponseDataModel userData = HiveHelper.user!;
       userData.faculty = response["data"]["faculty"];
       userData.university = response["data"]["university"];
-      userData.specializations = response["data"]["Specializations"];
+      userData.specializations = List<String>.from(response["data"]["Specializations"]);
       userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["username"]["ar"], en: response["data"]["username"]["en"]);
-      userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["lastname"]["ar"], en: response["data"]["lastname"]["en"]);
-      userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["firstname"]["ar"], en: response["data"]["firstname"]["en"]);
+      userData.lastname = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["lastname"]["ar"], en: response["data"]["lastname"]["en"]);
+      userData.firstname = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["firstname"]["ar"], en: response["data"]["firstname"]["en"]);
       HiveHelper.saveUser(userData);
       return ApiResult.success(true);
     } on ServerException catch (e) {

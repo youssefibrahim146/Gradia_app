@@ -12,7 +12,7 @@ class UpdateProfileDataRequestModel {
 
   UpdateProfileDataRequestModel({this.faculty, this.lastname, this.firstname, this.university, this.specializations});
 
-  Map<String, dynamic> toFormData() {
+  Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {"phone": HiveHelper.user!.phone};
     if (faculty != null && (faculty ?? "").isNotEmpty) {
       data["faculty"] = faculty;
@@ -21,10 +21,10 @@ class UpdateProfileDataRequestModel {
       data["university"] = university;
     }
     if (lastname != null) {
-      data["lastname"] = jsonEncode(lastname!.toJson());
+      data["lastname"] = lastname!.toJson();
     }
     if (firstname != null) {
-      data["firstname"] = jsonEncode(firstname!.toJson());
+      data["firstname"] = firstname!.toJson();
     }
     if (specializations != null && (specializations ?? []).isNotEmpty) {
       data["specializations"] = jsonEncode(specializations!);

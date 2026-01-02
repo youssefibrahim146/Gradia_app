@@ -5,7 +5,7 @@ class ProfileEditState with _$ProfileEditState {
   factory ProfileEditState.initial() => ProfileEditState(isLoading: false, isSuccess: false, isTaped: false);
 
   const factory ProfileEditState({
-    bool?  isTaped,
+    bool? isTaped,
     String? faculty,
     bool? isLoading,
     bool? isSuccess,
@@ -16,5 +16,6 @@ class ProfileEditState with _$ProfileEditState {
     String? firstNameEn,
     String? errorMessage,
     List<String>? specializations,
+    UserProfileResponseDataProfilePicModel? newProfilePic,
   }) = _ProfileEditState;
 }

@@ -7,7 +7,7 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gradia/core/Router/routes.dart';
-import 'package:gradia/core/helpers/hive_helper.dart';
+import 'package:gradia/core/shared/logic/user_cubit/user_cubit.dart';
 import 'package:gradia/core/shared/widgets/cached_network_image_widget.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
@@ -24,7 +24,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    UserProfileResponseDataModel user = HiveHelper.user!;
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
@@ -32,40 +31,49 @@ class HomeScreen extends StatelessWidget {
           padding: 16.allEdgeInsets,
           child: Column(
             children: [
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () => context.toNamed(Routes.profile),
-                    child: Container(
-                      width: 50,
-                      height: 50,
-                      decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-                      child: ClipOval(child: CachedNetworkImageWidget(HiveHelper.user!.profilePic.url, size: 50)),
-                    ),
-                  ),
-                  12.horizontalGap,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              BlocBuilder<UserCubit, UserProfileResponseDataModel?>(
+                builder: (context, user) {
+                  return Row(
                     children: [
-                      Text(user.faculty, style: TextStyles.font10Bold.copyWith(color: AppColors.lightGray4)),
-                      Text(context.locale.languageCode == "ar" ? user.username.ar : user.username.en, style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
-                      Row(
+                      InkWell(
+                        onTap: () {
+                          context.toNamed(Routes.profile);
+                        },
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                          child: ClipOval(child: CachedNetworkImageWidget(user?.profilePic.url ?? "", size: 50)),
+                        ),
+                      ),
+                      12.horizontalGap,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SvgPicture.asset(AppAssets.idBadge),
-                          2.horizontalGap,
-                          Text(user.code, style: TextStyles.font10Medium.copyWith(color: AppColors.primary)),
+                          Text(user?.faculty ?? "", style: TextStyles.font10Bold.copyWith(color: AppColors.lightGray4)),
+                          Text(
+                            context.locale.languageCode == "ar" ? user?.username.ar ?? "" : user?.username.en ?? "",
+                            style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color),
+                          ),
+                          Row(
+                            children: [
+                              SvgPicture.asset(AppAssets.idBadge),
+                              2.horizontalGap,
+                              Text(user?.code ?? "", style: TextStyles.font10Medium.copyWith(color: AppColors.primary)),
+                            ],
+                          ),
                         ],
                       ),
+                      1.spacer,
+                      InkWell(
+                        onTap: () {
+                          context.toNamed(Routes.settings);
+                        },
+                        child: SvgPicture.asset(AppAssets.settings),
+                      ),
                     ],
-                  ),
-                  1.spacer,
-                  InkWell(
-                    onTap: () {
-                      context.toNamed(Routes.settings);
-                    },
-                    child: SvgPicture.asset(AppAssets.settings),
-                  ),
-                ],
+                  );
+                },
               ),
               25.verticalGap,
               BlocBuilder<HomeBannerCubit, HomeBannerState>(
@@ -75,45 +83,47 @@ class HomeScreen extends StatelessWidget {
                       return context.isDark ? 10.percentOf(context.screenWidth).darkLoading : 10.percentOf(context.screenWidth).darkLoading;
                     },
                     success: (banners) {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            child: CarouselSlider(
-                              options: CarouselOptions(
-                                autoPlay: true,
-                                viewportFraction: 1,
-                                enlargeCenterPage: true,
-                                autoPlayInterval: 5.sec,
-                                autoPlayAnimationDuration: 1.sec,
-                                onPageChanged: (index, _) => context.read<HomeBannersIndexCubit>().changeIndex(index),
-                              ),
-                              items: banners.map((banner) {
-                                return ClipRRect(
-                                  borderRadius: 25.allBorderRadius,
-                                  child: CachedNetworkImageWidget(banner.image.url, fit: BoxFit.cover, width: double.infinity, height: 50.percentOf(context.screenWidth)),
-                                );
-                              }).toList(),
-                            ),
-                          ),
-                          8.verticalGap,
-                          BlocBuilder<HomeBannersIndexCubit, int>(
-                            builder: (context, currentIndex) {
-                              return Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(banners.length, (index) {
-                                  return AnimatedContainer(
-                                    height: 8,
-                                    duration: 500.milSec,
-                                    margin: 2.horizontalEdgeInsets,
-                                    width: currentIndex == index ? 16 : 8,
-                                    decoration: BoxDecoration(color: currentIndex == index ? context.mainOrange : context.whiteSecondary, borderRadius: 12.allBorderRadius),
-                                  );
-                                }),
-                              );
-                            },
-                          ),
-                        ],
-                      ).animate().fade().scale();
+                      return banners.isEmpty
+                          ? 0.squareGap
+                          : Column(
+                              children: [
+                                SizedBox(
+                                  child: CarouselSlider(
+                                    options: CarouselOptions(
+                                      autoPlay: true,
+                                      viewportFraction: 1,
+                                      enlargeCenterPage: true,
+                                      autoPlayInterval: 5.sec,
+                                      autoPlayAnimationDuration: 1.sec,
+                                      onPageChanged: (index, _) => context.read<HomeBannersIndexCubit>().changeIndex(index),
+                                    ),
+                                    items: banners.map((banner) {
+                                      return ClipRRect(
+                                        borderRadius: 25.allBorderRadius,
+                                        child: CachedNetworkImageWidget(banner.image.url, fit: BoxFit.cover, width: double.infinity, height: 50.percentOf(context.screenWidth)),
+                                      );
+                                    }).toList(),
+                                  ),
+                                ),
+                                8.verticalGap,
+                                BlocBuilder<HomeBannersIndexCubit, int>(
+                                  builder: (context, currentIndex) {
+                                    return Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: List.generate(banners.length, (index) {
+                                        return AnimatedContainer(
+                                          height: 8,
+                                          duration: 500.milSec,
+                                          margin: 2.horizontalEdgeInsets,
+                                          width: currentIndex == index ? 16 : 8,
+                                          decoration: BoxDecoration(color: currentIndex == index ? context.mainOrange : context.whiteSecondary, borderRadius: 12.allBorderRadius),
+                                        );
+                                      }),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ).animate().fade().scale();
                     },
                   );
                 },

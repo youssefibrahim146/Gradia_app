@@ -18,7 +18,7 @@ class SignUpRequestModel {
 
   SignUpRequestModel({this.email, this.phone, this.gender, this.faculty, this.lastname, this.password, this.firstname, this.deviceId, this.university, this.civilIdPic, this.specializations});
 
-  Map<String, dynamic> toFormData() {
+  Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {
       "email": email,
       "phone": phone,
