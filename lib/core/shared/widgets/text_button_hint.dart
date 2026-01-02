@@ -3,12 +3,13 @@ import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
-class AuthBottomHint extends StatelessWidget {
+class TextButtonHint extends StatelessWidget {
   final bool withTag;
+  final Color? linkColor;
   final String hint, link;
   final VoidCallback onLinkTap;
 
-  const AuthBottomHint({this.withTag = true, required this.hint, required this.link, required this.onLinkTap, super.key});
+  const TextButtonHint({this.withTag = true, required this.hint, required this.link, required this.onLinkTap, this.linkColor, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,12 @@ class AuthBottomHint extends StatelessWidget {
                   onTap: onLinkTap,
                   child: Text(
                     link,
-                    style: TextStyles.font12Bold.copyWith(decorationThickness: 1.5, decoration: TextDecoration.underline, color: context.whiteSecondary, decorationColor: context.whiteSecondary),
+                    style: TextStyles.font12Bold.copyWith(
+                      decorationThickness: 1.5,
+                      decoration: TextDecoration.underline,
+                      color: linkColor ?? context.whiteSecondary,
+                      decorationColor: linkColor ?? context.whiteSecondary,
+                    ),
                   ),
                 ),
               ],

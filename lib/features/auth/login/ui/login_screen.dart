@@ -5,10 +5,10 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
-import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/shared/widgets/auth_password_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/text_button_hint.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
@@ -23,7 +23,6 @@ class LoginScreen extends StatelessWidget {
     LoginCubit cubit = context.read<LoginCubit>();
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Stack(
           children: [
@@ -93,8 +92,8 @@ class LoginScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: "doNotHaveAccount".tr(), link: "signUp".tr(), onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
-                        AuthBottomHint(withTag: false, hint: "haveUnverifiedAccount".tr(), link: "verify".tr(), onLinkTap: () => context.toNamed(Routes.verifyAccount)),
+                        TextButtonHint(hint: "doNotHaveAccount".tr(), link: "signUp".tr(), onLinkTap: () => context.replaceWithNamed(Routes.signUp)),
+                        TextButtonHint(withTag: false, hint: "haveUnverifiedAccount".tr(), link: "verify".tr(), onLinkTap: () => context.toNamed(Routes.verifyAccount)),
                       ],
                     ),
                   ),

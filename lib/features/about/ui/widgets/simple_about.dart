@@ -1,24 +1,19 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:gradia/core/theming/app_colors.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/text_styles.dart';
+import 'package:gradia/core/utils/extensions/context_extension.dart';
 
-class SimpleAbout extends StatelessWidget {
-  const SimpleAbout({super.key, required this.text});
-
+class AboutSubSectionWidget extends StatelessWidget {
   final String text;
+
+  const AboutSubSectionWidget({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        children: [
-          Text('• ', style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
-          Expanded(
-            child: Text(text, style: TextStyles.font12Regular.copyWith(color: AppColors.secondary)),
-          ),
-        ],
-      ),
+      padding: 0.onlyEdgeInsets(right: context.locale.languageCode == "ar" ? 20 : null, left: context.locale.languageCode == "ar" ? null : 20),
+      child: Text(text, style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
     );
   }
 }

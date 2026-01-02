@@ -5,9 +5,9 @@ import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/shared/widgets/auth_background_widget.dart';
-import 'package:gradia/core/shared/widgets/auth_bottom_hint.dart';
 import 'package:gradia/core/shared/widgets/auth_email_field_widget.dart';
 import 'package:gradia/core/shared/widgets/custom_button.dart';
+import 'package:gradia/core/shared/widgets/text_button_hint.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
@@ -22,7 +22,6 @@ class VerifyAccountScreen extends StatelessWidget {
     VerifyAccountCubit cubit = context.read<VerifyAccountCubit>();
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Stack(
           children: [
@@ -71,7 +70,7 @@ class VerifyAccountScreen extends StatelessWidget {
                           },
                         ),
                         16.verticalGap,
-                        AuthBottomHint(hint: "accountVerified".tr(), link: "login".tr(), onLinkTap: () => context.back()),
+                        TextButtonHint(hint: "accountVerified".tr(), link: "login".tr(), onLinkTap: () => context.back()),
                       ],
                     ),
                   ),

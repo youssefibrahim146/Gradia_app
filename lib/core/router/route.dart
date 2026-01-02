@@ -32,8 +32,8 @@ import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/cours
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
-import 'package:gradia/features/explore_courses/presentation/view/ui/explore_courses_screen.dart';
-import 'package:gradia/features/explore_courses/presentation/view_model/explore_course_cubit.dart';
+import 'package:gradia/features/explore_courses/logic/explore_courses_cubit/explore_courses_cubit.dart';
+import 'package:gradia/features/explore_courses/ui/explore_courses_screen.dart';
 import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
 import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
 import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
@@ -133,7 +133,7 @@ class AppRoutes {
         return BaseRoute(
           page: MultiBlocProvider(
             providers: [
-              BlocProvider(create: (context) => ExploreCoursesCubit(repo: DependencyInjection.getIt())..getCourses()),
+              BlocProvider(create: (context) => ExploreCoursesCubit(DependencyInjection.getIt())..getCourses()),
               BlocProvider(create: (context) => CourseCubit(repo: DependencyInjection.getIt())..getCourses()),
             ],
             child: const CourseScreen(),
@@ -191,7 +191,7 @@ class AppRoutes {
         return BaseRoute(
           page: BlocProvider(
             create: (BuildContext context) {
-              return ExploreCoursesCubit(repo: DependencyInjection.getIt())..getCourses();
+              return ExploreCoursesCubit(DependencyInjection.getIt())..getCourses();
             },
             child: ExploreCoursesScreen(),
           ),
