@@ -5,11 +5,12 @@ import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class TextButtonHint extends StatelessWidget {
   final bool withTag;
+  final String? upText;
   final Color? linkColor;
   final String hint, link;
   final VoidCallback onLinkTap;
 
-  const TextButtonHint({this.withTag = true, required this.hint, required this.link, required this.onLinkTap, this.linkColor, super.key});
+  const TextButtonHint({this.withTag = true, this.upText, required this.hint, required this.link, required this.onLinkTap, this.linkColor, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +21,7 @@ class TextButtonHint extends StatelessWidget {
         elevation: 0,
         child: Column(
           children: [
+            if (upText != null) Text(upText!, style: TextStyles.font12Medium.copyWith(color: linkColor ?? context.whiteSecondary)),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -39,7 +41,6 @@ class TextButtonHint extends StatelessWidget {
               ],
             ),
             MediaQuery.of(context).viewInsets.bottom.verticalGap,
-            16.verticalGap,
           ],
         ),
       ),

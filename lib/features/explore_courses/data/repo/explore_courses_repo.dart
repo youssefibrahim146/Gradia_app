@@ -9,15 +9,16 @@ class ExploreCoursesRepo {
 
   ExploreCoursesRepo(this.api);
 
-  Future<ApiResult<ExploreCoursesModel>> getCourses() async {
+  Future<ApiResult<ExploreCoursesResponseModel>> searchForCourse(String value) async {
     try {
-      final response = await api.get(EndPoint.exploreCourse);
+      final response = await api.get(EndPoint.search + value);
 
-      ExploreCoursesModel exploreCoursesResponse = ExploreCoursesModel.fromJson(response);
+      ExploreCoursesResponseModel exploreCoursesResponse = ExploreCoursesResponseModel.fromJson(response);
       return ApiResult.success(exploreCoursesResponse);
     } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
-    } catch (e) {
+    } catch (e, s) {
+      print(s);
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }

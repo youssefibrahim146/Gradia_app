@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
-import 'package:gradia/core/Router/routes.dart';
 import 'package:gradia/core/shared/widgets/bottom_course.dart';
-import 'package:gradia/core/shared/widgets/custom_button.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_strings.dart';
@@ -37,15 +34,15 @@ class ErrorShowCoursesScreen extends StatelessWidget {
               ),
               CenterErrorShowCourses(),
               38.verticalGap,
-              Center(
-                child: CustomButton(
-                  title: AppStrings.addCourse,
-                  textColor: AppColors.secondary,
-                  onValid: () {
-                    context.toNamed(Routes.course);
-                  },
-                ),
-              ),
+              // Center(
+              //   child: CustomButton(
+              //     title: AppStrings.addCourse,
+              //     textColor: AppColors.secondary,
+              //     onValid: () {
+              //       context.toNamed(Routes.myCourses);
+              //     },
+              //   ),
+              // ),
               180.verticalGap,
               BottomCourse(),
             ],

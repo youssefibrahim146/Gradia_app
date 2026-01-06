@@ -5,7 +5,6 @@ class Routes {
   static const String home = "/home";
   static const String about = "/about";
   static const String login = "/login";
-  static const String course = "/course";
   static const String signUp = "/signup";
   static const String search = "/search";
   static const String profile = "/profile";
@@ -13,6 +12,7 @@ class Routes {
   static const String buyAgain = "/buyAgain";
   static const String congrats = "/congrats";
   static const String settings = "/settings";
+  static const String myCourses = "/myCourse";
   static const String cartEmpty = "/cartEmpty";
   static const String onBoarding = "/onBoarding";
   static const String assignment = "/assignment";
