@@ -128,7 +128,7 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
               Divider(color: context.mainOrange.withAlpha(200), height: 50, thickness: 2, indent: 15.percentOf(context.screenWidth), endIndent: 15.percentOf(context.screenWidth)),
-              HomeMainCardWidget(width: double.infinity, title: "myCourses".tr(), image: AppAssets.onlineLearning, route: Routes.errorShowCoursesScreen),
+              HomeMainCardWidget(width: double.infinity, title: "myCourses".tr(), image: AppAssets.onlineLearning, route: Routes.myCourses),
               16.verticalGap,
               Row(
                 children: [

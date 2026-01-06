@@ -25,16 +25,17 @@ import 'package:gradia/features/auth/verify_account/ui/verify_account_screen.dar
 import 'package:gradia/features/certificate/data/model/certificaties_model.dart';
 import 'package:gradia/features/certificate/logic/certificaties_cubit.dart';
 import 'package:gradia/features/certificate/presentation/view/ui/certificate_screen.dart';
-import 'package:gradia/features/course/logic/course_cubit.dart';
-import 'package:gradia/features/course/presentation/view/ui/course_screen.dart';
-import 'package:gradia/features/course_materials/presentation/view/ui/course_materials_screen.dart';
-import 'package:gradia/features/course_recorded_vedio/presentation/view/ui/course_recorded_vedio_screen.dart';
+import 'package:gradia/features/course/data/model/course_response_data_course_model.dart';
+import 'package:gradia/features/course/logic/courses_cubit/courses_cubit.dart';
+import 'package:gradia/features/course/ui/course_screen.dart';
+import 'package:gradia/features/course_details/logic/course_details_cubit/course_details_cubit.dart';
+import 'package:gradia/features/course_details/ui/course_details_screen.dart';
+import 'package:gradia/features/course_recorded_vedio/ui/course_recorded_vedio_screen.dart';
 import 'package:gradia/features/empty_recorded_or_material_page/presentation/view/ui/empty_recorded_or_material_page_screen.dart';
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
-import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
-import 'package:gradia/features/explore_courses/logic/explore_courses_cubit/explore_courses_cubit.dart';
+import 'package:gradia/features/explore_courses/logic/search_for_course_cubit/search_for_course_cubit.dart';
 import 'package:gradia/features/explore_courses/ui/explore_courses_screen.dart';
-import 'package:gradia/features/explore_courses_details/presentation/view/ui/explore_courses_details_screen.dart';
+import 'package:gradia/features/explore_courses_details/ui/explore_courses_details_screen.dart';
 import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
 import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
 import 'package:gradia/features/home/ui/home_screen.dart';
@@ -109,8 +110,8 @@ class AppRoutes {
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpStepCubit>()),
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpGenderCubit>()),
               BlocProvider(create: (context) => DependencyInjection.getIt<SignUpPoliciesCubit>()),
-              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSelectFileCubit>()),
               BlocProvider(create: (context) => DependencyInjection.getIt<SpecializationCubit>()),
+              BlocProvider(create: (context) => DependencyInjection.getIt<SignUpSelectFileCubit>()),
             ],
             child: SignUpScreen(),
           ),
@@ -129,13 +130,10 @@ class AppRoutes {
         );
       case Routes.errorShowCoursesScreen:
         return BaseRoute(page: const ErrorShowCoursesScreen(), transitionType: RouteTransitionType.fade);
-      case Routes.course:
+      case Routes.myCourses:
         return BaseRoute(
           page: MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (context) => ExploreCoursesCubit(DependencyInjection.getIt())..getCourses()),
-              BlocProvider(create: (context) => CourseCubit(repo: DependencyInjection.getIt())..getCourses()),
-            ],
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<CoursesCubit>())],
             child: const CourseScreen(),
           ),
           transitionType: RouteTransitionType.fade,
@@ -145,7 +143,13 @@ class AppRoutes {
       case Routes.assignment:
         return BaseRoute(page: const AssignmentScreen(), transitionType: RouteTransitionType.fade);
       case Routes.courseMaterials:
-        return BaseRoute(page: CourseMaterialsScreen(), transitionType: RouteTransitionType.fade);
+        return BaseRoute(
+          page: MultiBlocProvider(
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<CourseDetailsCubit>(param1: settings.arguments as CourseResponseDataCourseModel))],
+            child: CourseDetailsScreen(course: settings.arguments as CourseResponseDataCourseModel),
+          ),
+          transitionType: RouteTransitionType.fade,
+        );
       case Routes.settings:
         return BaseRoute(
           page: MultiBlocProvider(
@@ -189,16 +193,14 @@ class AppRoutes {
         );
       case Routes.exploreCourses:
         return BaseRoute(
-          page: BlocProvider(
-            create: (BuildContext context) {
-              return ExploreCoursesCubit(DependencyInjection.getIt())..getCourses();
-            },
+          page: MultiBlocProvider(
+            providers: [BlocProvider(create: (context) => DependencyInjection.getIt<SearchForCourseCubit>())],
             child: ExploreCoursesScreen(),
           ),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.exploreCoursesDetails:
-        final course = settings.arguments as CourseModel;
+        final course = settings.arguments as CourseResponseDataCourseModel;
 
         return BaseRoute(
           page: ExploreCoursesDetailsScreen(course: course),

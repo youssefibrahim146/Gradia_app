@@ -1,11 +1,12 @@
 class EndPoint {
   static String baseUrl = "https://gradia-u6l4a.ondigitalocean.app/";
+  static String course = "course";
   static String banner = "banner";
   static String login = "auth/login";
   static String signUp = "auth/signup";
   static String resend = "/auth/resend";
-  static String exploreCourse = "course";
   static String userProfile = "user/profile";
+  static String search = "course/search?name=";
   static String profilePic = "user/profile-pic";
   static String payedCourses = "course/payed/all";
   static String certificate = "course/certificate";
