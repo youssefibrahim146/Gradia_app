@@ -99,7 +99,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
-            course.name.en!,
+            course.name.en,
             style: TextStyles.font12Regular.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary),
           ),
         ),
@@ -108,7 +108,7 @@ class ExploreCoursesDetalesWidgets extends StatelessWidget {
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(course.description.en!, style: TextStyles.font10Medium.copyWith(color: AppColors.lightGray18)),
+          child: Text(course.description.en, style: TextStyles.font10Medium.copyWith(color: AppColors.lightGray18)),
         ),
 
         8.verticalGap,
