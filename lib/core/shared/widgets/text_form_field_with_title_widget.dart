@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/text_form_field_widget.dart';
@@ -36,7 +35,7 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
       child: Column(
         children: [
           Align(
-            alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: context.isArabic ? Alignment.centerRight : Alignment.centerLeft,
             child: RichText(
               text: TextSpan(
                 text: title,

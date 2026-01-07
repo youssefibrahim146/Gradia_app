@@ -8,4 +8,15 @@ extension StringExtension on String {
 
   /// Generate Thumbnail
   Future<String?> get generateThumbnail => VideoThumbnail.thumbnailFile(video: this, imageFormat: ImageFormat.JPEG, quality: 75);
+
+  /// Capitalize Names
+  String get capitalizeName {
+    List<String> nameSpl = trim().split(" ");
+    String result = "";
+    for (String name in nameSpl) {
+      name.split("");
+      result += "${name[0].toUpperCase()}${name.substring(1).toLowerCase()} ";
+    }
+    return result.trim();
+  }
 }

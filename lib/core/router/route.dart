@@ -35,6 +35,8 @@ import 'package:gradia/features/empty_recorded_or_material_page/presentation/vie
 import 'package:gradia/features/error_show_courses/presentation/view/ui/error_show_courses_screen.dart';
 import 'package:gradia/features/explore_courses/logic/search_for_course_cubit/search_for_course_cubit.dart';
 import 'package:gradia/features/explore_courses/ui/explore_courses_screen.dart';
+import 'package:gradia/features/explore_courses_details/logic/course_details_update_cubit/course_details_update_cubit.dart';
+import 'package:gradia/features/explore_courses_details/logic/course_free_video_cubit/course_free_video_cubit.dart';
 import 'package:gradia/features/explore_courses_details/ui/explore_courses_details_screen.dart';
 import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
 import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
@@ -97,7 +99,7 @@ class AppRoutes {
       case Routes.verification:
         return BaseRoute(
           page: BlocProvider(
-            create: (context) => DependencyInjection.getIt<VerificationCodeCubit>(param1: settings.arguments as List<String>),
+            create: (context) => DependencyInjection.getIt<VerificationCodeCubit>(param1: (settings.arguments as List<String>)[0]),
             child: VerificationCodeScreen(nextScreen: (settings.arguments as List<String>)[1]),
           ),
           transitionType: RouteTransitionType.fade,
@@ -200,10 +202,15 @@ class AppRoutes {
           transitionType: RouteTransitionType.fade,
         );
       case Routes.exploreCoursesDetails:
-        final course = settings.arguments as CourseResponseDataCourseModel;
-
+        CourseResponseDataCourseModel course = settings.arguments as CourseResponseDataCourseModel;
         return BaseRoute(
-          page: ExploreCoursesDetailsScreen(course: course),
+          page: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => DependencyInjection.getIt<CourseFreeVideoCubit>(param1: course.id)),
+              BlocProvider(create: (context) => DependencyInjection.getIt<CourseDetailsUpdateCubit>(param1: course)),
+            ],
+            child: ExploreCoursesDetailsScreen(),
+          ),
           transitionType: RouteTransitionType.fade,
         );
       case Routes.about:

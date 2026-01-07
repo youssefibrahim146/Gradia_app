@@ -1,3 +1,4 @@
+import 'package:gradia/core/shared/models/cart_courses_list_model.dart';
 import 'package:gradia/core/shared/models/cart_courses_model.dart';
 import 'package:gradia/core/shared/models/user_token_model.dart';
 import 'package:gradia/features/settings/data/models/setting_model.dart';
@@ -27,6 +28,7 @@ class HiveHelper {
     Hive.registerAdapter(SettingModelAdapter());
     Hive.registerAdapter(UserTokenModelAdapter());
     Hive.registerAdapter(CartCoursesModelAdapter());
+    Hive.registerAdapter(CartCoursesListModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataProfilePicModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataLocalizedNameModelAdapter());
@@ -34,7 +36,7 @@ class HiveHelper {
     /// Open Boxes
     await Hive.openBox<SettingModel>(_userSetting);
     await Hive.openBox<UserTokenModel>(_userToken);
-    await Hive.openBox<List<CartCoursesModel>>(_userCart);
+    await Hive.openBox<CartCoursesListModel>(_userCart);
     await Hive.openBox<UserProfileResponseDataModel>(_userData);
   }
 
@@ -63,19 +65,29 @@ class HiveHelper {
   static Future<void> clearUser() async => await _userDataBox.delete(_user);
 
   /// User Cart Handle
-  static Box<List<CartCoursesModel>> get _userCartBox => Hive.box<List<CartCoursesModel>>(_userCart);
+  static Box<CartCoursesListModel> get _userCartBox => Hive.box<CartCoursesListModel>(_userCart);
 
   // Read
-  static List<CartCoursesModel>? get cart => _userCartBox.get(_cart);
+  static CartCoursesListModel get cart {
+    final stored = _userCartBox.get(_cart);
+    if (stored != null) return stored;
+    final emptyCart = CartCoursesListModel(courses: []);
+    _userCartBox.put(_cart, emptyCart);
+    return emptyCart;
+  }
 
   // Write
-  static Future<void> saveToCart(List<CartCoursesModel> cartList) async => await _userCartBox.put(_cart, cartList);
+  static Future<void> saveToCart(CartCoursesModel course) async {
+    CartCoursesListModel cartData = cart;
+    cartData.courses.add(course);
+    await _userCartBox.put(_cart, cartData);
+  }
 
   // Delete
   static Future<void> removeFromCart(String courseId) async {
-    List<CartCoursesModel>? cartList = cart;
-    (cartList ?? []).removeWhere((course) => course.id == courseId);
-    await saveToCart(cartList ?? []);
+    CartCoursesListModel cartData = cart;
+    cartData.courses.removeWhere((course) => course.id == courseId);
+    await _userCartBox.put(_cart, cartData);
   }
 
   static Future<void> clearCart() async => await _userCartBox.delete(_cart);

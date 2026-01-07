@@ -22,8 +22,7 @@ class SearchedCourseWidget extends StatelessWidget {
         padding: 12.allEdgeInsets,
         decoration: BoxDecoration(
           borderRadius: 12.allBorderRadius,
-          border: Border.all(color: context.mainOrange),
-          gradient: LinearGradient(colors: [context.mainOrange, context.mainDark], begin: Alignment.topCenter, end: Alignment.bottomRight),
+          border: Border.all(color: context.whiteSecondary),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +35,7 @@ class SearchedCourseWidget extends StatelessWidget {
             ),
             4.verticalGap,
             Text(
-              context.locale.languageCode == "ar" ? course.name.ar : course.name.en,
+              context.isArabic ? course.name.ar : course.name.en,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary),
@@ -49,17 +48,23 @@ class SearchedCourseWidget extends StatelessWidget {
                     SearchForCourseCubit searchForCourseCubit = context.read<SearchForCourseCubit>();
                     return InkWell(
                       onTap: () => searchForCourseCubit.updateCart(course.id, course.code),
-                      child: Icon(course.addedToCart ? Icons.remove_shopping_cart_outlined : Icons.add_shopping_cart_outlined, size: 18, color: context.whiteSecondary),
+                      child: Icon(course.addedToCart ? Icons.favorite : Icons.favorite_border_rounded, size: 18, color: context.whiteSecondary),
                     );
                   },
                 ),
                 8.horizontalGap,
                 Expanded(
-                  child: Text(
-                    course.price.toString(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary),
+                  child: RichText(
+                    text: TextSpan(
+                      text: "${course.price} ",
+                      style: TextStyles.font16Bold.copyWith(fontWeight: FontWeight.bold, color: context.mainOrange),
+                      children: [
+                        TextSpan(
+                          text: "kwd".tr(),
+                          style: TextStyles.font16Bold.copyWith(fontWeight: FontWeight.bold, color: context.whiteSecondary),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

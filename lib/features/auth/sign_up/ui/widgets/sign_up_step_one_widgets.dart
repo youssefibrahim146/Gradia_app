@@ -86,7 +86,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
                 child: Column(
                   children: [
                     Align(
-                      alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: context.isArabic ? Alignment.centerRight : Alignment.centerLeft,
                       child: RichText(
                         text: TextSpan(
                           text: "phoneNumber".tr(),
@@ -140,7 +140,7 @@ class SignUpStepOneWidgets extends StatelessWidget {
               SizedBox(
                 width: 80.percentOf(context.screenWidth),
                 child: Align(
-                  alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: context.isArabic ? Alignment.centerRight : Alignment.centerLeft,
                   child: RichText(
                     text: TextSpan(
                       text: "gender".tr(),

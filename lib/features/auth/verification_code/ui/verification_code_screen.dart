@@ -50,7 +50,7 @@ class VerificationCodeScreen extends StatelessWidget {
                       Text("pleaseFollowNextStepsForPasswordReset".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                       16.verticalGap,
                       Align(
-                        alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                        alignment: context.isArabic ? Alignment.centerRight : Alignment.centerLeft,
                         child: Text("otpVerificationCode".tr(), style: TextStyles.font12Regular.copyWith(color: context.whiteSecondary)),
                       ),
                       16.verticalGap,

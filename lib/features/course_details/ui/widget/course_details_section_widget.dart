@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/text_styles.dart';
@@ -18,7 +17,7 @@ class CourseDetailsSectionWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.locale.languageCode == "ar" ? section.name.ar : section.name.en, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
+        Text(context.isArabic ? section.name.ar : section.name.en, style: TextStyles.font16Bold.copyWith(color: context.whiteSecondary)),
         8.verticalGap,
         Container(
           padding: 8.allEdgeInsets,

@@ -49,12 +49,7 @@ class ProfileScreen extends StatelessWidget {
                             width: double.infinity,
                             padding: EdgeInsets.only(top: (35.percentOf(25)).percentOf(context.screenWidth) + 16, left: 16, right: 16, bottom: 16),
                             decoration: BoxDecoration(
-                              borderRadius: 0.onlyBorderRadius(
-                                bottomLeft: 25,
-                                bottomRight: 25,
-                                topLeft: context.locale.languageCode == "ar" ? 0 : 25,
-                                topRight: context.locale.languageCode == "ar" ? 25 : 0,
-                              ),
+                              borderRadius: 0.onlyBorderRadius(bottomLeft: 25, bottomRight: 25, topLeft: context.isArabic ? 0 : 25, topRight: context.isArabic ? 25 : 0),
                               border: Border.all(color: context.mainOrange),
                               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: [0.2, 1], colors: [context.mainOrange, context.mainDark]),
                             ),
@@ -325,8 +320,8 @@ class ProfileScreen extends StatelessWidget {
                                   padding: EdgeInsets.only(
                                     top: 8,
                                     bottom: 8,
-                                    right: context.locale.languageCode == "ar" ? (10.percentOf(25)).percentOf(context.screenWidth) + 16 : 8,
-                                    left: context.locale.languageCode == "ar" ? 8 : (10.percentOf(25)).percentOf(context.screenWidth) + 16,
+                                    right: context.isArabic ? (10.percentOf(25)).percentOf(context.screenWidth) + 16 : 8,
+                                    left: context.isArabic ? 8 : (10.percentOf(25)).percentOf(context.screenWidth) + 16,
                                   ),
                                   height: 24.percentOf(context.screenWidth),
                                   decoration: BoxDecoration(color: context.mainOrange, borderRadius: 0.onlyBorderRadius(topRight: 25, topLeft: 25)),
