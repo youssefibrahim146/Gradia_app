@@ -42,7 +42,7 @@ class SearchForCourseCubit extends Cubit<SearchForCourseState> {
     CartCoursesModel cartCourse = CartCoursesModel(id: id, code: code);
     state.whenOrNull(
       success: (data) {
-        bool isInCart = HiveHelper.cart.courses.where((course) => course.id == id && course.code == code).toList().isNotEmpty ?? false;
+        bool isInCart = HiveHelper.cart.courses.where((course) => course.id == id && course.code == code).toList().isNotEmpty;
         List<CourseResponseDataCourseModel> updatedCourses = data.data.map((course) {
           if (course.id == id && course.code == code) {
             return course.copyWith(addedToCart: !isInCart);
