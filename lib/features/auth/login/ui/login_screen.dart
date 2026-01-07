@@ -67,7 +67,7 @@ class LoginScreen extends StatelessWidget {
                         SizedBox(
                           width: 80.percentOf(context.screenWidth),
                           child: Align(
-                            alignment: context.locale.languageCode == "ar" ? Alignment.centerLeft : Alignment.centerRight,
+                            alignment: context.isArabic ? Alignment.centerLeft : Alignment.centerRight,
                             child: InkWell(
                               onTap: () => context.toNamed(Routes.forgetPassword),
                               child: Text("forgetYourPassword".tr(), style: TextStyles.font10Regular.copyWith(color: context.mainOrange)),

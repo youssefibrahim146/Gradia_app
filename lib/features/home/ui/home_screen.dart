@@ -50,10 +50,7 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(user?.faculty ?? "", style: TextStyles.font10Bold.copyWith(color: AppColors.lightGray4)),
-                          Text(
-                            context.locale.languageCode == "ar" ? user?.username.ar ?? "" : user?.username.en ?? "",
-                            style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color),
-                          ),
+                          Text(context.isArabic ? user?.username.ar ?? "" : user?.username.en ?? "", style: TextStyles.font14Bold.copyWith(color: context.theme.textTheme.bodySmall?.color)),
                           Row(
                             children: [
                               SvgPicture.asset(AppAssets.idBadge),

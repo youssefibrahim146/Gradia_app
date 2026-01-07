@@ -17,8 +17,7 @@ class ExploreCoursesRepo {
       return ApiResult.success(exploreCoursesResponse);
     } on ServerException catch (e) {
       return ApiResult.failure(e.errModel.message);
-    } catch (e, s) {
-      print(s);
+    } catch (e) {
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }

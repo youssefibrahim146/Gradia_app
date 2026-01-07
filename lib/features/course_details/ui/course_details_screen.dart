@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/default_app_bar.dart';
@@ -28,7 +27,7 @@ class CourseDetailsScreen extends StatelessWidget {
               Row(
                 children: [
                   Text(course.code, style: TextStyles.font16Bold.copyWith(color: AppColors.primary)),
-                  Text(" - ${context.locale.languageCode == "ar" ? course.name.ar : course.name.en}", style: TextStyles.font16Medium.copyWith(color: AppColors.primary)),
+                  Text(" - ${context.isArabic ? course.name.ar : course.name.en}", style: TextStyles.font16Medium.copyWith(color: AppColors.primary)),
                 ],
               ),
               12.verticalGap,

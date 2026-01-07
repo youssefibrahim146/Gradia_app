@@ -4,10 +4,15 @@ import 'package:gradia/features/course/data/model/course_response_data_localized
 class CourseResponseDataCourseSectionModel {
   final String id;
   final int price;
+  bool isSelected;
   final CourseResponseDataLocalizedNameModel name;
   final List<CourseResponseDataCourseSectionVideoModel> videos;
 
-  CourseResponseDataCourseSectionModel({required this.id, required this.price, required this.name, required this.videos});
+  CourseResponseDataCourseSectionModel({required this.id, required this.price, required this.name, required this.videos, this.isSelected = false});
+
+  CourseResponseDataCourseSectionModel copyWith({bool? isSelected}) {
+    return CourseResponseDataCourseSectionModel(id: id, price: price, name: name, videos: videos, isSelected: isSelected ?? this.isSelected);
+  }
 
   factory CourseResponseDataCourseSectionModel.fromJson(Map<String, dynamic> json) {
     return CourseResponseDataCourseSectionModel(

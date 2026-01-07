@@ -27,8 +27,8 @@ class CompletedCourseCard extends StatelessWidget {
           border: Border.all(color: context.mainOrange),
           gradient: LinearGradient(
             colors: [context.mainOrange, context.secondaryWhite],
-            end: context.locale.languageCode == "ar" ? Alignment.topLeft : Alignment.bottomRight,
-            begin: context.locale.languageCode == "ar" ? Alignment.bottomRight : Alignment.topLeft,
+            end: context.isArabic ? Alignment.topLeft : Alignment.bottomRight,
+            begin: context.isArabic ? Alignment.bottomRight : Alignment.topLeft,
           ),
         ),
         child: Row(
@@ -87,7 +87,7 @@ class CompletedCourseCard extends StatelessWidget {
                 ],
               ),
             if ((course != null && (course!.courseStudentCount != course!.sectionStudentCount)) || (section != null))
-              Icon(context.locale.languageCode == "ar" ? Icons.keyboard_double_arrow_left : Icons.keyboard_double_arrow_right, color: context.mainOrange, size: 24),
+              Icon(context.isArabic ? Icons.keyboard_double_arrow_left : Icons.keyboard_double_arrow_right, color: context.mainOrange, size: 24),
           ],
         ),
       ),

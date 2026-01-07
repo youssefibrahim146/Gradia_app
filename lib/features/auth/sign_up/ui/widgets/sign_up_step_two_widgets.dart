@@ -93,7 +93,7 @@ class SignUpStepTwoWidgets extends StatelessWidget {
                 SizedBox(
                   width: 80.percentOf(context.screenWidth),
                   child: Align(
-                    alignment: context.locale.languageCode == "ar" ? AlignmentGeometry.centerRight : Alignment.centerLeft,
+                    alignment: context.isArabic ? AlignmentGeometry.centerRight : Alignment.centerLeft,
                     child: InkWell(
                       onTap: () {
                         specializationCubit.addSpecialization();

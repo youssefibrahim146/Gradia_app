@@ -72,7 +72,7 @@ class CourseDetailsSectionVideoWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Text(context.locale.languageCode == "ar" ? video.name.ar : video.name.en, style: TextStyles.font14Bold.copyWith(color: context.mainWhite)),
+                      Text(context.isArabic ? video.name.ar : video.name.en, style: TextStyles.font14Bold.copyWith(color: context.mainWhite)),
                       2.verticalGap,
                       BlocBuilder<CourseDetailsCubit, CourseDetailsState>(
                         builder: (context, state) {

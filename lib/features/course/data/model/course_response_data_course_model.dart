@@ -7,6 +7,7 @@ class CourseResponseDataCourseModel {
   final int price;
   bool addedToCart;
   final String code;
+  bool isAllSelected;
   final bool isActive;
   final int finalPrice;
   final int ratingCount;
@@ -36,19 +37,19 @@ class CourseResponseDataCourseModel {
     this.addedToCart = false,
     required this.description,
     required this.ratingCount,
+    this.isAllSelected = false,
     required this.ratingAverage,
     required this.courseStudentCount,
     required this.sectionStudentCount,
   });
 
-  CourseResponseDataCourseModel copyWith({bool? addedToCart}) {
+  CourseResponseDataCourseModel copyWith({bool? addedToCart, List<CourseResponseDataCourseSectionModel>? sections, bool? isAllSelected}) {
     return CourseResponseDataCourseModel(
       id: id,
       code: code,
       name: name,
       price: price,
       isActive: isActive,
-      sections: sections,
       students: students,
       createdBy: createdBy,
       freeVideo: freeVideo,
@@ -57,9 +58,11 @@ class CourseResponseDataCourseModel {
       description: description,
       ratingCount: ratingCount,
       ratingAverage: ratingAverage,
+      sections: sections ?? this.sections,
       courseStudentCount: courseStudentCount,
       sectionStudentCount: sectionStudentCount,
       addedToCart: addedToCart ?? this.addedToCart,
+      isAllSelected: isAllSelected ?? this.isAllSelected,
     );
   }
 

@@ -23,7 +23,7 @@ class SearchForCourseCubit extends Cubit<SearchForCourseState> {
         success: (data) {
           ExploreCoursesResponseModel syncedData = data.copyWith(
             data: data.data.map((course) {
-              bool isInCart = (HiveHelper.cart ?? []).any((item) => item.id == course.id && item.code == course.code);
+              bool isInCart = HiveHelper.cart.courses.where((item) => item.id == course.id && item.code == course.code).toList().isNotEmpty;
               return course.copyWith(addedToCart: isInCart);
             }).toList(),
           );
@@ -42,7 +42,7 @@ class SearchForCourseCubit extends Cubit<SearchForCourseState> {
     CartCoursesModel cartCourse = CartCoursesModel(id: id, code: code);
     state.whenOrNull(
       success: (data) {
-        bool isInCart = (HiveHelper.cart ?? []).where((course) => course.id == id && course.code == code).toList().isNotEmpty;
+        bool isInCart = HiveHelper.cart.courses.where((course) => course.id == id && course.code == code).toList().isNotEmpty ?? false;
         List<CourseResponseDataCourseModel> updatedCourses = data.data.map((course) {
           if (course.id == id && course.code == code) {
             return course.copyWith(addedToCart: !isInCart);
@@ -52,7 +52,7 @@ class SearchForCourseCubit extends Cubit<SearchForCourseState> {
         if (isInCart) {
           HiveHelper.removeFromCart(id);
         } else {
-          HiveHelper.saveToCart([...HiveHelper.cart ?? [], cartCourse]);
+          HiveHelper.saveToCart(cartCourse);
         }
         emit(SearchForCourseState.success(data.copyWith(data: updatedCourses)));
       },

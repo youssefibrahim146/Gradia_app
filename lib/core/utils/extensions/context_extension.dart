@@ -1,9 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 
 extension ContextExtension on BuildContext {
   /// Theme
   ThemeData get theme => Theme.of(this);
+
+  /// Language
+  bool get isArabic => locale.languageCode == "ar";
 
   /// Device
   void get hideKeyboard => FocusScope.of(this).unfocus();

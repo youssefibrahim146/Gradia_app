@@ -256,7 +256,7 @@ class ProfileBottomSheets {
                     SizedBox(
                       width: 80.percentOf(context.screenWidth),
                       child: Align(
-                        alignment: context.locale.languageCode == "ar" ? Alignment.centerRight : Alignment.centerLeft,
+                        alignment: context.isArabic ? Alignment.centerRight : Alignment.centerLeft,
                         child: InkWell(
                           onTap: () {
                             specializationCubit.addSpecialization();
