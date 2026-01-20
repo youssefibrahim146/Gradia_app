@@ -41,7 +41,7 @@ class CourseDetailsScreen extends StatelessWidget {
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (_, int sectionsIndex) {
                     CourseResponseDataCourseSectionModel section = course.sections[sectionsIndex];
-                    return CourseDetailsSectionWidget(section, sectionsIndex: sectionsIndex);
+                    return CourseDetailsSectionWidget(section, course: course, sectionsIndex: sectionsIndex);
                   },
                   separatorBuilder: (_, __) {
                     return 12.verticalGap;

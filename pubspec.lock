@@ -439,18 +439,18 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_navkit
-      sha256: "4c2bcc94111151d285d9fe24b9dd8730ac655cf3f1118893b493fd768ae767c4"
+      sha256: "426229661b6b92a475eebdb7a3f1a005cf495e50efab53c5ad358c0a32c04ae4"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.3"
+    version: "2.0.2"
   flutter_numkit:
     dependency: "direct main"
     description:
       name: flutter_numkit
-      sha256: bce76fe6636b4fb84b7290269522b5a48397a083d0fff7a250601380a798d4b2
+      sha256: "425cc9f8260a510328d3980dea7709c62b8b3b7a777db4827d3e1aed9eb714b7"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.0"
+    version: "1.0.1"
   flutter_plugin_android_lifecycle:
     dependency: transitive
     description:

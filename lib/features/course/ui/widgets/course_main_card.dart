@@ -41,7 +41,7 @@ class CompletedCourseCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.locale.languageCode == "ar"
+                          context.isArabic
                               ? course?.name.ar ?? section?.sections.map((section) => section.name.ar).toList().join(" - ") ?? ""
                               : course?.name.en ?? section?.sections.map((section) => section.name.en).toList().join(" - ") ?? "",
                           style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
@@ -50,7 +50,7 @@ class CompletedCourseCard extends StatelessWidget {
                         Text("${"code".tr()}: ${course?.code ?? section?.code}", style: TextStyles.font12Medium.copyWith(color: context.mainWhite)),
                         2.verticalGap,
                         Text(
-                          context.locale.languageCode == "ar"
+                          context.isArabic
                               ? "${"description".tr()}: ${course?.description.ar ?? section?.description.ar}"
                               : "${"description".tr()}: ${course?.description.en ?? section?.description.en}",
                           maxLines: 2,

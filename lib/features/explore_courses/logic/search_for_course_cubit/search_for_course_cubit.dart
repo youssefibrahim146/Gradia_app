@@ -6,6 +6,7 @@ import 'package:gradia/core/shared/models/cart_courses_model.dart';
 import 'package:gradia/features/course/data/model/course_response_data_course_model.dart';
 import 'package:gradia/features/explore_courses/data/model/explore_courses_model.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
+import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 
 part 'search_for_course_cubit.freezed.dart';
 part 'search_for_course_state.dart';
@@ -38,19 +39,25 @@ class SearchForCourseCubit extends Cubit<SearchForCourseState> {
     }
   }
 
-  void updateCart(String id, String code) {
-    CartCoursesModel cartCourse = CartCoursesModel(id: id, code: code);
+  void updateCart(CourseResponseDataCourseModel courseData) {
+    CartCoursesModel cartCourse = CartCoursesModel(
+      id: courseData.id,
+      code: courseData.code,
+      price: courseData.price,
+      name: UserProfileResponseDataLocalizedNameModel(ar: courseData.name.ar, en: courseData.name.en),
+      instructorName: UserProfileResponseDataLocalizedNameModel(ar: courseData.instructor.username.ar, en: courseData.instructor.username.en),
+    );
     state.whenOrNull(
       success: (data) {
-        bool isInCart = HiveHelper.cart.courses.where((course) => course.id == id && course.code == code).toList().isNotEmpty;
+        bool isInCart = HiveHelper.cart.courses.where((course) => course.id == courseData.id && course.code == courseData.code).toList().isNotEmpty;
         List<CourseResponseDataCourseModel> updatedCourses = data.data.map((course) {
-          if (course.id == id && course.code == code) {
+          if (course.id == courseData.id && course.code == courseData.code) {
             return course.copyWith(addedToCart: !isInCart);
           }
           return course;
         }).toList();
         if (isInCart) {
-          HiveHelper.removeFromCart(id);
+          HiveHelper.removeFromCart(courseData.id);
         } else {
           HiveHelper.saveToCart(cartCourse);
         }

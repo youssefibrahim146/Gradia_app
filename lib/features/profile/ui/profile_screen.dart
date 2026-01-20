@@ -233,7 +233,7 @@ class ProfileScreen extends StatelessWidget {
                                                 child: BlocBuilder<ProfileEditCubit, ProfileEditState>(
                                                   builder: (context, state) {
                                                     return Text(
-                                                      context.locale.languageCode == "ar"
+                                                      context.isArabic
                                                           ? "${cubit.state.firstNameAr != null && cubit.state.firstNameAr!.isNotEmpty ? cubit.state.firstNameAr! : user?.firstname.ar ?? ""} ${cubit.state.lastNameAr != null && cubit.state.lastNameAr!.isNotEmpty ? cubit.state.lastNameAr! : user?.lastname.ar ?? ""}"
                                                           : "${cubit.state.firstNameEn != null && cubit.state.firstNameEn!.isNotEmpty ? cubit.state.firstNameEn! : user?.firstname.en ?? ""} ${cubit.state.lastNameEn != null && cubit.state.lastNameEn!.isNotEmpty ? cubit.state.lastNameEn! : user?.lastname.en ?? ""}",
                                                       maxLines: 1,

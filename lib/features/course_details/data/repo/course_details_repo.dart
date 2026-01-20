@@ -2,9 +2,12 @@ import 'package:gradia/core/errors/exceptions.dart';
 import 'package:gradia/core/network/api_consumer.dart';
 import 'package:gradia/core/network/api_result.dart';
 import 'package:gradia/core/network/end_points.dart';
+import 'package:gradia/core/utils/extensions/duration_extension.dart';
+import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/course/data/model/course_response_data_course_model.dart';
 import 'package:gradia/features/course_details/data/models/section_video_response_model.dart';
 import 'package:gradia/features/course_details/data/models/video_material_response_model.dart';
+import 'package:video_player/video_player.dart';
 
 class CourseMaterialsRepo {
   final ApiConsumer api;
@@ -19,10 +22,10 @@ class CourseMaterialsRepo {
         for (var video in section.videos) {
           final response = await api.get("${EndPoint.course}/${course.id}/video/${section.id}/${video.id}");
           SectionVideoResponseModel videoParsed = SectionVideoResponseModel.fromJson(response);
-          // VideoPlayerController controller = VideoPlayerController.networkUrl(Uri.parse(videoParsed.url));
-          // await controller.initialize();
-          // videoParsed.duration = controller.value.duration.formatDuration;
-          // videoParsed.thumbnail = await videoParsed.url.generateThumbnail;
+          VideoPlayerController controller = VideoPlayerController.networkUrl(Uri.parse(videoParsed.url));
+          await controller.initialize();
+          videoParsed.duration = controller.value.duration.formatDuration;
+          videoParsed.thumbnail = await videoParsed.url.generateThumbnail;
           sectionVideos.add(videoParsed);
         }
         returnedVideos.add(sectionVideos);

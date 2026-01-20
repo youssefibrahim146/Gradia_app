@@ -25,7 +25,7 @@ class SignUpStepperWidget extends StatelessWidget {
               width: 40.percentOf(context.screenWidth),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: context.locale.languageCode == "ar"
+                  colors: context.isArabic
                       ? [state.when(stepOne: () => context.whiteSecondary, stepTwo: () => context.mainOrange), context.mainOrange]
                       : [context.mainOrange, state.when(stepOne: () => context.whiteSecondary, stepTwo: () => context.mainOrange)],
                 ),

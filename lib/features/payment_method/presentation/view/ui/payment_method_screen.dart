@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/bottom_payment.dart';
-import 'package:gradia/core/shared/widgets/header_gradia_app.dart';
+import 'package:gradia/core/shared/widgets/default_app_bar.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/constants/app_assets.dart';
@@ -17,17 +17,15 @@ class PaymentMethodScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: 16.allEdgeInsets,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const HeaderGradiaApp(),
-              18.verticalGap,
+              DefaultAppBar(),
+              25.verticalGap,
 
               Center(
                 child: Text(
