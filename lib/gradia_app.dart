@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_navkit/flutter_navkit.dart';
-import 'package:gradia/core/Router/route.dart';
 import 'package:gradia/core/helpers/hive_helper.dart';
+import 'package:gradia/core/router/route.dart';
 import 'package:gradia/core/shared/logic/user_cubit/user_cubit.dart';
 import 'package:gradia/core/theming/app_themes.dart';
 import 'package:gradia/core/theming/cubit/theme_cubit.dart';
@@ -32,15 +32,16 @@ class GradiaApp extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeDataCubit, ThemeMode>(
         builder: (_, themeMode) {
-          return NavkitMaterialApp(
+          return NavkitMaterialApp.onGenerateRoute(
             title: "Gradia",
             themeMode: themeMode,
             locale: context.locale,
             theme: AppThemes.lightTheme,
             darkTheme: AppThemes.darkTheme,
             debugShowCheckedModeBanner: false,
-            onGenerateRoute: AppRoutes.onGenerateRoute,
+            generatedRoutes: AppRoutes.navKitRoutes,
             supportedLocales: context.supportedLocales,
+            generatedFailureRoute: AppRoutes.navKitFailureRoute,
             localizationsDelegates: context.localizationDelegates,
           );
         },

@@ -38,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
                   SettingSectionWidget(
                     children: [
                       SettingItemWidget(onTap: () => context.toNamed(Routes.profile), icon: AppAssets.profile, title: "profile".tr()),
-                      SettingItemWidget(onTap: () {}, icon: AppAssets.wishlist, title: "wishlist".tr()),
+                      SettingItemWidget(onTap: () => context.toNamed(Routes.wishList), icon: AppAssets.wishlist, title: "wishlist".tr()),
                       SettingItemWidget(onTap: () {}, withDivider: false, icon: AppAssets.payment, title: "paymentsMethods".tr()),
                     ],
                   ),

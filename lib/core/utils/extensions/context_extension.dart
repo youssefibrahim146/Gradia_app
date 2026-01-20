@@ -1,25 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/theming/app_colors.dart';
 
 extension ContextExtension on BuildContext {
-  /// Theme
-  ThemeData get theme => Theme.of(this);
-
   /// Language
   bool get isArabic => locale.languageCode == "ar";
 
-  /// Device
-  void get hideKeyboard => FocusScope.of(this).unfocus();
-
-  /// Screen Size
-  double get screenWidth => MediaQuery.sizeOf(this).width;
-
-  double get screenHeight => MediaQuery.sizeOf(this).height;
-
   /// Colors
-  bool get isDark => Theme.of(this).brightness == Brightness.dark;
-
   Color get mainRed => AppColors.primaryRed;
 
   Color get mainDark => AppColors.primaryDark;

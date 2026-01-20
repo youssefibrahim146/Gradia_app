@@ -10,6 +10,8 @@ import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 import 'package:gradia/core/utils/extensions/num_extension.dart';
 import 'package:gradia/core/utils/extensions/string_extension.dart';
+import 'package:gradia/features/course/data/model/course_response_data_course_model.dart';
+import 'package:gradia/features/course/data/model/course_response_data_course_section_model.dart';
 import 'package:gradia/features/course/data/model/course_response_data_course_section_video_model.dart';
 import 'package:gradia/features/course_details/data/models/course_recorded_args_model.dart';
 import 'package:gradia/features/course_details/data/models/section_video_response_model.dart';
@@ -17,9 +19,11 @@ import 'package:gradia/features/course_details/logic/course_details_cubit/course
 
 class CourseDetailsSectionVideoWidget extends StatelessWidget {
   final int videosIndex, sectionsIndex;
+  final CourseResponseDataCourseModel course;
+  final CourseResponseDataCourseSectionModel section;
   final CourseResponseDataCourseSectionVideoModel video;
 
-  const CourseDetailsSectionVideoWidget(this.video, {required this.videosIndex, required this.sectionsIndex, super.key});
+  const CourseDetailsSectionVideoWidget(this.video, {required this.course, required this.section, required this.videosIndex, required this.sectionsIndex, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +35,14 @@ class CourseDetailsSectionVideoWidget extends StatelessWidget {
             failure: (_) => "somethingWentWrong".tr().showToast,
             success: (videos, materials) => context.toNamed(
               Routes.courseRecordedVideoScreen,
-              args: CourseRecordedArgsModel(video: video, videoData: videos[sectionsIndex][videosIndex], materialsData: materials[sectionsIndex][videosIndex]),
+              args: CourseRecordedArgsModel(
+                video: video,
+                course: course,
+                section: section,
+                videoId: video.id,
+                videoData: videos[sectionsIndex][videosIndex],
+                materialsData: materials[sectionsIndex][videosIndex],
+              ),
             ),
           ),
           child: Container(
@@ -39,11 +50,11 @@ class CourseDetailsSectionVideoWidget extends StatelessWidget {
             decoration: BoxDecoration(color: context.isDark ? context.mainWhite.withAlpha(50) : context.mainDark.withAlpha(50), borderRadius: 12.allBorderRadius),
             child: Row(
               children: [
-                InkWell(
-                  onTap: () => "videosCanNotBePlayedHere".tr().showToast,
+                AnimatedSize(
+                  duration: 300.milSec,
                   child: Container(
                     width: 24.percentOf(context.screenWidth),
-                    height: 15.percentOf(context.screenWidth),
+                    padding: state.whenOrNull(failure: (_) => 12.allEdgeInsets, loading: () => 12.allEdgeInsets),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: context.isDark ? context.mainWhite.withAlpha(75) : context.mainDark.withAlpha(75), borderRadius: 12.allBorderRadius),
                     child: state.when(
@@ -51,17 +62,15 @@ class CourseDetailsSectionVideoWidget extends StatelessWidget {
                       failure: (_) => Icon(Icons.warning_amber_rounded, color: context.mainOrange, size: 24),
                       success: (videos, materials) {
                         SectionVideoResponseModel videoData = videos[sectionsIndex][videosIndex];
-                        return Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            if (videoData.thumbnail != null)
-                              ClipRRect(
+                        return videoData.thumbnail != null
+                            ? ClipRRect(
                                 borderRadius: 12.allBorderRadius,
-                                child: Image.file(File(videoData.thumbnail!), fit: BoxFit.cover),
-                              ),
-                            Icon(Icons.play_arrow, color: context.mainWhite, size: 24),
-                          ],
-                        );
+                                child: Image.file(File(videoData.thumbnail!), fit: BoxFit.contain),
+                              )
+                            : Padding(
+                                padding: 12.allEdgeInsets,
+                                child: Icon(Icons.warning_amber_rounded, color: context.mainOrange, size: 24),
+                              );
                       },
                     ),
                   ),

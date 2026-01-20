@@ -47,7 +47,7 @@ class SearchedCourseWidget extends StatelessWidget {
                   builder: (context, state) {
                     SearchForCourseCubit searchForCourseCubit = context.read<SearchForCourseCubit>();
                     return InkWell(
-                      onTap: () => searchForCourseCubit.updateCart(course.id, course.code),
+                      onTap: () => searchForCourseCubit.updateCart(course),
                       child: Icon(course.addedToCart ? Icons.favorite : Icons.favorite_border_rounded, size: 18, color: context.whiteSecondary),
                     );
                   },

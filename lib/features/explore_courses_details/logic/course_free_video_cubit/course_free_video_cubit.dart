@@ -39,7 +39,6 @@ class CourseFreeVideoCubit extends Cubit<CourseFreeVideoState> {
             deviceOrientationsAfterFullScreen: [DeviceOrientation.portraitUp],
             deviceOrientationsOnEnterFullScreen: [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight],
           );
-
           emit(CourseFreeVideoState.success(video));
         }),
       failure: (message) => emit(CourseFreeVideoState.failure(message)),
