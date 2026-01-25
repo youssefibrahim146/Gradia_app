@@ -4,46 +4,47 @@ import 'package:gradia/core/theming/text_styles.dart';
 import 'package:gradia/core/utils/extensions/context_extension.dart';
 
 class TextFormFieldWidget extends StatelessWidget {
-  final bool readOnly;
   final int? maxLength;
-  final String? hintText;
-  final String? initValue;
   final bool? obscureText;
-  final String? labelText;
-  final Widget? suffixIcon;
-  final Widget? prefixIcon;
   final Color? borderColor;
   final TextAlign? textAlign;
+  final void Function()? onTap;
+  final bool readOnly, enabled;
   final BorderRadius? borderRadius;
   final InputDecoration? decoration;
   final TextInputType? keyboardType;
   final Function(String?)? onChanged;
+  final Widget? suffixIcon, prefixIcon;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
+  final String? hintText, initValue, labelText;
 
   const TextFormFieldWidget({
     super.key,
-    this.maxLength,
+    this.onTap,
     this.hintText,
+    this.maxLength,
     this.onChanged,
     this.labelText,
     this.validator,
     this.initValue,
+    this.textAlign,
     this.controller,
     this.prefixIcon,
-    this.textAlign,
-    this.borderColor,
     this.decoration,
     this.suffixIcon,
+    this.borderColor,
     this.obscureText,
     this.borderRadius,
     this.keyboardType,
+    this.enabled = true,
     this.readOnly = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onTap: onTap,
       readOnly: readOnly,
       maxLength: maxLength,
       validator: validator,
@@ -60,6 +61,7 @@ class TextFormFieldWidget extends StatelessWidget {
       decoration:
           decoration ??
           InputDecoration(
+            enabled: enabled,
             hintText: hintText,
             labelText: labelText,
             prefixIcon: prefixIcon,

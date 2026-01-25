@@ -5,6 +5,7 @@ import 'package:gradia/features/settings/data/models/setting_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_university_faculty_specializations_model.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class HiveHelper {
@@ -32,6 +33,7 @@ class HiveHelper {
     Hive.registerAdapter(UserProfileResponseDataModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataProfilePicModelAdapter());
     Hive.registerAdapter(UserProfileResponseDataLocalizedNameModelAdapter());
+    Hive.registerAdapter(UserProfileUniversityFacultySpecializationsModelAdapter());
 
     /// Open Boxes
     await Hive.openBox<SettingModel>(_userSetting);
