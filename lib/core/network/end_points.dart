@@ -2,13 +2,16 @@ class EndPoint {
   static String baseUrl = "https://gradia-m52vb.ondigitalocean.app/";
   static String course = "course";
   static String banner = "banner";
+  static String faculty = "faculty";
   static String login = "auth/login";
   static String signUp = "auth/signup";
-  static String resend = "/auth/resend";
+  static String resend = "auth/resend";
+  static String university = "university";
   static String userProfile = "user/profile";
   static String search = "course/search?name=";
   static String profilePic = "user/profile-pic";
   static String payedCourses = "course/payed/all";
+  static String specialization = "specialization";
   static String certificate = "course/certificate";
   static String refreshToken = "auth/refresh-token";
   static String verification = "auth/verify-account";

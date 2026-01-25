@@ -1,5 +1,6 @@
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_university_faculty_specializations_model.dart';
 import 'package:hive/hive.dart';
 
 part 'user_profile_response_data_model.g.dart';
@@ -19,19 +20,19 @@ class UserProfileResponseDataModel {
   @HiveField(5)
   String gender;
   @HiveField(6)
-  String faculty;
-  @HiveField(7)
-  String university;
-  @HiveField(8)
-  List<String> specializations;
-  @HiveField(9)
   UserProfileResponseDataProfilePicModel profilePic;
-  @HiveField(10)
+  @HiveField(7)
   UserProfileResponseDataLocalizedNameModel username;
-  @HiveField(11)
+  @HiveField(8)
   UserProfileResponseDataLocalizedNameModel lastname;
-  @HiveField(12)
+  @HiveField(9)
   UserProfileResponseDataLocalizedNameModel firstname;
+  @HiveField(10)
+  UserProfileUniversityFacultySpecializationsModel faculty;
+  @HiveField(11)
+  UserProfileUniversityFacultySpecializationsModel university;
+  @HiveField(12)
+  List<UserProfileUniversityFacultySpecializationsModel> specializations;
 
   UserProfileResponseDataModel({
     required this.id,
@@ -50,13 +51,13 @@ class UserProfileResponseDataModel {
   });
 
   UserProfileResponseDataModel copyWith({
-    String? faculty,
-    String? university,
-    List<String>? specializations,
     UserProfileResponseDataProfilePicModel? profilePic,
     UserProfileResponseDataLocalizedNameModel? username,
     UserProfileResponseDataLocalizedNameModel? lastname,
     UserProfileResponseDataLocalizedNameModel? firstname,
+    UserProfileUniversityFacultySpecializationsModel? faculty,
+    UserProfileUniversityFacultySpecializationsModel? university,
+    List<UserProfileUniversityFacultySpecializationsModel>? specializations,
   }) {
     return UserProfileResponseDataModel(
       id: id,
@@ -83,13 +84,15 @@ class UserProfileResponseDataModel {
       phone: json["phone"],
       email: json["email"],
       gender: json["gender"],
-      faculty: json["faculty"],
-      university: json["university"],
-      specializations: List<String>.from(json["Specializations"]),
       username: UserProfileResponseDataLocalizedNameModel.fromJson(json["username"]),
       lastname: UserProfileResponseDataLocalizedNameModel.fromJson(json["lastname"]),
       firstname: UserProfileResponseDataLocalizedNameModel.fromJson(json["firstname"]),
+      faculty: UserProfileUniversityFacultySpecializationsModel.fromJson(json["faculty"]),
+      university: UserProfileUniversityFacultySpecializationsModel.fromJson(json["university"]),
       profilePic: UserProfileResponseDataProfilePicModel.fromJson(json["profilePic"] ?? {"key": "", "url": ""}),
+      specializations: List<UserProfileUniversityFacultySpecializationsModel>.from(
+        json["Specializations"].map((specialization) => UserProfileUniversityFacultySpecializationsModel.fromJson(specialization)),
+      ),
     );
   }
 }

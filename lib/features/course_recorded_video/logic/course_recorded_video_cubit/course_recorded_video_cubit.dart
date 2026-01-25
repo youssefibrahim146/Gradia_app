@@ -20,7 +20,6 @@ class CourseRecordedVideoCubit extends Cubit<CourseRecordedVideoState> {
   late VideoPlayerController videoController;
 
   Future<void> loadVideo() async {
-    print(videoData.video.video);
     try {
       videoController = VideoPlayerController.networkUrl(Uri.parse(videoData.videoData.url))
         ..initialize().then((_) {

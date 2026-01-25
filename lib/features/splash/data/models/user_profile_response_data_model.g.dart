@@ -24,13 +24,15 @@ class UserProfileResponseDataModelAdapter
       phone: fields[3] as String,
       email: fields[4] as String,
       gender: fields[5] as String,
-      faculty: fields[6] as String,
-      username: fields[10] as UserProfileResponseDataLocalizedNameModel,
-      lastname: fields[11] as UserProfileResponseDataLocalizedNameModel,
-      firstname: fields[12] as UserProfileResponseDataLocalizedNameModel,
-      profilePic: fields[9] as UserProfileResponseDataProfilePicModel,
-      university: fields[7] as String,
-      specializations: (fields[8] as List).cast<String>(),
+      faculty: fields[10] as UserProfileUniversityFacultySpecializationsModel,
+      username: fields[7] as UserProfileResponseDataLocalizedNameModel,
+      lastname: fields[8] as UserProfileResponseDataLocalizedNameModel,
+      firstname: fields[9] as UserProfileResponseDataLocalizedNameModel,
+      profilePic: fields[6] as UserProfileResponseDataProfilePicModel,
+      university:
+          fields[11] as UserProfileUniversityFacultySpecializationsModel,
+      specializations: (fields[12] as List)
+          .cast<UserProfileUniversityFacultySpecializationsModel>(),
     );
   }
 
@@ -51,19 +53,19 @@ class UserProfileResponseDataModelAdapter
       ..writeByte(5)
       ..write(obj.gender)
       ..writeByte(6)
-      ..write(obj.faculty)
-      ..writeByte(7)
-      ..write(obj.university)
-      ..writeByte(8)
-      ..write(obj.specializations)
-      ..writeByte(9)
       ..write(obj.profilePic)
-      ..writeByte(10)
+      ..writeByte(7)
       ..write(obj.username)
-      ..writeByte(11)
+      ..writeByte(8)
       ..write(obj.lastname)
+      ..writeByte(9)
+      ..write(obj.firstname)
+      ..writeByte(10)
+      ..write(obj.faculty)
+      ..writeByte(11)
+      ..write(obj.university)
       ..writeByte(12)
-      ..write(obj.firstname);
+      ..write(obj.specializations);
   }
 
   @override

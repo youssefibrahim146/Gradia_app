@@ -17,6 +17,8 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_
 import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_universities_faculties_specializations_cubit/sign_up_universities_faculties_specializations_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_universities_faculties_specializations_values_cubit/sign_up_universities_faculties_specializations_values_cubit.dart';
 import 'package:gradia/features/auth/sign_up/ui/sign_up_screen.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
@@ -33,6 +35,7 @@ import 'package:gradia/features/course_details/data/models/course_recorded_args_
 import 'package:gradia/features/course_details/logic/course_details_cubit/course_details_cubit.dart';
 import 'package:gradia/features/course_details/ui/course_details_screen.dart';
 import 'package:gradia/features/course_recorded_video/logic/course_recorded_video_cubit/course_recorded_video_cubit.dart';
+import 'package:gradia/features/course_recorded_video/logic/course_recorded_video_watermark_cubit/course_recorded_video_watermark_cubit.dart';
 import 'package:gradia/features/course_recorded_video/ui/course_recorded_video_screen.dart';
 import 'package:gradia/features/explore_courses/logic/search_for_course_cubit/search_for_course_cubit.dart';
 import 'package:gradia/features/explore_courses/ui/explore_courses_screen.dart';
@@ -68,7 +71,10 @@ class AppRoutes {
     NavKitGeneratedRoute(
       name: Routes.courseRecordedVideoScreen,
       builder: (settings) => MultiBlocProvider(
-        providers: [BlocProvider(create: (_) => DependencyInjection.getIt<CourseRecordedVideoCubit>(param1: settings.arguments as CourseRecordedArgsModel))],
+        providers: [
+          BlocProvider(create: (_) => DependencyInjection.getIt<CourseRecordedVideoWatermarkCubit>()),
+          BlocProvider(create: (_) => DependencyInjection.getIt<CourseRecordedVideoCubit>(param1: settings.arguments as CourseRecordedArgsModel)),
+        ],
         child: CourseRecordedVideoScreen(),
       ),
     ),
@@ -194,6 +200,8 @@ class AppRoutes {
           BlocProvider(create: (_) => DependencyInjection.getIt<SignUpPoliciesCubit>()),
           BlocProvider(create: (_) => DependencyInjection.getIt<SpecializationCubit>()),
           BlocProvider(create: (_) => DependencyInjection.getIt<SignUpSelectFileCubit>()),
+          BlocProvider(create: (_) => DependencyInjection.getIt<SignUpUniversitiesFacultiesSpecializationsCubit>()),
+          BlocProvider(create: (_) => DependencyInjection.getIt<SignUpUniversitiesFacultiesSpecializationsValuesCubit>()),
         ],
         child: SignUpScreen(),
       ),

@@ -10,6 +10,7 @@ import 'package:gradia/features/profile/data/models/update_profile_data_request_
 import 'package:gradia/features/splash/data/models/user_profile_response_data_localized_name_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_model.dart';
 import 'package:gradia/features/splash/data/models/user_profile_response_data_profile_pic_model.dart';
+import 'package:gradia/features/splash/data/models/user_profile_university_faculty_specializations_model.dart';
 
 class ProfileRepo {
   final ApiConsumer _api;
@@ -38,7 +39,9 @@ class ProfileRepo {
       UserProfileResponseDataModel userData = HiveHelper.user!;
       userData.faculty = response["data"]["faculty"];
       userData.university = response["data"]["university"];
-      userData.specializations = List<String>.from(response["data"]["Specializations"]);
+      userData.specializations = List<UserProfileUniversityFacultySpecializationsModel>.from(
+        response["data"]["Specializations"].map((specialization) => UserProfileUniversityFacultySpecializationsModel.fromJson(specialization)),
+      );
       userData.username = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["username"]["ar"], en: response["data"]["username"]["en"]);
       userData.lastname = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["lastname"]["ar"], en: response["data"]["lastname"]["en"]);
       userData.firstname = UserProfileResponseDataLocalizedNameModel(ar: response["data"]["firstname"]["ar"], en: response["data"]["firstname"]["en"]);

@@ -15,6 +15,8 @@ import 'package:gradia/features/auth/sign_up/logic/sign_up_gender_cubit/sign_up_
 import 'package:gradia/features/auth/sign_up/logic/sign_up_policies_cubit/sign_up_policies_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_select_file_cubit/sign_up_select_file_cubit.dart';
 import 'package:gradia/features/auth/sign_up/logic/sign_up_step_cubit/sign_up_step_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_universities_faculties_specializations_cubit/sign_up_universities_faculties_specializations_cubit.dart';
+import 'package:gradia/features/auth/sign_up/logic/sign_up_universities_faculties_specializations_values_cubit/sign_up_universities_faculties_specializations_values_cubit.dart';
 import 'package:gradia/features/auth/verification_code/data/models/verification_code_request_model.dart';
 import 'package:gradia/features/auth/verification_code/data/repos/verification_code_repo.dart';
 import 'package:gradia/features/auth/verification_code/logic/verification_code_cubit/verification_code_cubit.dart';
@@ -29,6 +31,7 @@ import 'package:gradia/features/course_details/data/models/course_recorded_args_
 import 'package:gradia/features/course_details/data/repo/course_details_repo.dart';
 import 'package:gradia/features/course_details/logic/course_details_cubit/course_details_cubit.dart';
 import 'package:gradia/features/course_recorded_video/logic/course_recorded_video_cubit/course_recorded_video_cubit.dart';
+import 'package:gradia/features/course_recorded_video/logic/course_recorded_video_watermark_cubit/course_recorded_video_watermark_cubit.dart';
 import 'package:gradia/features/explore_courses/data/repo/explore_courses_repo.dart';
 import 'package:gradia/features/explore_courses/logic/search_for_course_cubit/search_for_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/data/repos/explore_courses_details_repo.dart';
@@ -88,11 +91,14 @@ class DependencyInjection {
     getIt.registerFactory(() => CertificatiesCubit(repo: getIt()));
     getIt.registerFactory(() => CoursesCubit(getIt<CoursesRepo>()));
     getIt.registerFactory(() => HomeBannerCubit(getIt<HomeRepo>()));
+    getIt.registerFactory(() => CourseRecordedVideoWatermarkCubit());
     getIt.registerFactory(() => WishListCubit(getIt<WishListRepo>()));
     getIt.registerFactory(() => ProfileEditCubit(getIt<ProfileRepo>()));
     getIt.registerFactory(() => VerifyAccountCubit(getIt<VerifyAccountRepo>()));
     getIt.registerFactory(() => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()));
     getIt.registerFactory(() => SearchForCourseCubit(getIt<ExploreCoursesRepo>()));
+    getIt.registerFactory(() => SignUpUniversitiesFacultiesSpecializationsValuesCubit());
+    getIt.registerFactory(() => SignUpUniversitiesFacultiesSpecializationsCubit(getIt<SignUpRepo>()));
     getIt.registerFactoryParam<CourseDetailsUpdateCubit, CourseResponseDataCourseModel, void>((course, _) => CourseDetailsUpdateCubit(course));
     getIt.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: email));
     getIt.registerFactoryParam<CourseFreeVideoCubit, String, void>((courseId, _) => CourseFreeVideoCubit(getIt<ExploreCoursesDetailsRepo>(), courseId));

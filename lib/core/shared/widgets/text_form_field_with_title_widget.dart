@@ -13,6 +13,9 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
     this.title, {
     super.key,
     this.width,
+    super.onTap,
+    super.enabled,
+    super.readOnly,
     super.hintText,
     super.maxLength,
     super.labelText,
@@ -25,6 +28,8 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
     super.suffixIcon,
     super.controller,
     super.obscureText,
+    super.borderColor,
+    super.borderRadius,
     super.keyboardType,
   });
 
@@ -51,6 +56,9 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
           ),
           4.verticalGap,
           TextFormFieldWidget(
+            onTap: onTap,
+            enabled: enabled,
+            readOnly: readOnly,
             hintText: hintText,
             maxLength: maxLength,
             onChanged: onChanged,
@@ -62,7 +70,9 @@ class TextFormFieldWithTitleWidget extends TextFormFieldWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             controller: controller,
+            borderColor: borderColor,
             obscureText: obscureText,
+            borderRadius: borderRadius,
             keyboardType: keyboardType,
           ),
         ],

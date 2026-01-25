@@ -59,97 +59,128 @@ class ProfileScreen extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     25.verticalGap,
-                                    InkWell(
-                                      onTap: (isEditMode)
-                                          ? () async => cubit.setUniversity(
-                                              await ProfileBottomSheets.updateUniversityFacultyBottomSheet(context, user: user, cubit: cubit, type: "university", label: "university".tr()) ?? "",
-                                            )
-                                          : null,
-                                      child: Row(
-                                        children: [
-                                          if (isEditMode) 4.horizontalGap,
-                                          if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
-                                          if (isEditMode) 4.horizontalGap,
-                                          Text("university".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
-                                        ],
+                                    Text("university".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    8.verticalGap,
+                                    Center(
+                                      child: Text(
+                                        context.isArabic ? (user?.university.name.ar ?? "") : (user?.university.name.en ?? ""),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
                                       ),
                                     ),
-                                    8.verticalGap,
-                                    BlocBuilder<ProfileEditCubit, ProfileEditState>(
-                                      builder: (context, state) {
-                                        return Center(
-                                          child: Text(
-                                            cubit.state.university != null && cubit.state.university!.isNotEmpty ? cubit.state.university! : user?.university ?? "",
-                                            style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
-                                          ),
-                                        );
-                                      },
-                                    ),
+
+                                    // InkWell(
+                                    //   onTap: (isEditMode)
+                                    //       ? () async => cubit.setUniversity(
+                                    //           await ProfileBottomSheets.updateUniversityFacultyBottomSheet(context, user: user, cubit: cubit, type: "university", label: "university".tr()) ?? "",
+                                    //         )
+                                    //       : null,
+                                    //   child: Row(
+                                    //     children: [
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       Text("university".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    //     ],
+                                    //   ),
+                                    // ),
+                                    // 8.verticalGap,
+                                    // BlocBuilder<ProfileEditCubit, ProfileEditState>(
+                                    //   builder: (context, state) {
+                                    //     return Center(
+                                    //       child: Text(
+                                    //         cubit.state.university != null && cubit.state.university!.isNotEmpty ? cubit.state.university! : user?.university ?? "",
+                                    //         style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
+                                    //       ),
+                                    //     );
+                                    //   },
+                                    // ),
                                     40.verticalGap,
-                                    InkWell(
-                                      onTap: (isEditMode)
-                                          ? () async => cubit.setFaculty(
-                                              await ProfileBottomSheets.updateUniversityFacultyBottomSheet(context, user: user, cubit: cubit, type: "faculty", label: "faculty".tr()) ?? "",
-                                            )
-                                          : null,
-                                      child: Row(
-                                        children: [
-                                          if (isEditMode) 4.horizontalGap,
-                                          if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
-                                          if (isEditMode) 4.horizontalGap,
-                                          Text("faculty".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
-                                        ],
+                                    Text("faculty".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    8.verticalGap,
+                                    Center(
+                                      child: Text(
+                                        context.isArabic ? (user?.faculty.name.ar ?? "") : (user?.faculty.name.en ?? ""),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
                                       ),
                                     ),
-                                    8.verticalGap,
-                                    BlocBuilder<ProfileEditCubit, ProfileEditState>(
-                                      builder: (context, state) {
-                                        return Center(
-                                          child: Text(
-                                            cubit.state.faculty != null && cubit.state.faculty!.isNotEmpty ? cubit.state.faculty! : user?.faculty ?? "",
-                                            style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
-                                          ),
-                                        );
-                                      },
-                                    ),
+
+                                    // InkWell(
+                                    //   onTap: (isEditMode)
+                                    //       ? () async => cubit.setFaculty(
+                                    //           await ProfileBottomSheets.updateUniversityFacultyBottomSheet(context, user: user, cubit: cubit, type: "faculty", label: "faculty".tr()) ?? "",
+                                    //         )
+                                    //       : null,
+                                    //   child: Row(
+                                    //     children: [
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       Text("faculty".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    //     ],
+                                    //   ),
+                                    // ),
+                                    // 8.verticalGap,
+                                    // BlocBuilder<ProfileEditCubit, ProfileEditState>(
+                                    //   builder: (context, state) {
+                                    //     return Center(
+                                    //       child: Text(
+                                    //         cubit.state.faculty != null && cubit.state.faculty!.isNotEmpty ? cubit.state.faculty! : user?.faculty ?? "",
+                                    //         style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
+                                    //       ),
+                                    //     );
+                                    //   },
+                                    // ),
                                     40.verticalGap,
-                                    InkWell(
-                                      onTap: (isEditMode)
-                                          ? () async => cubit.setSpecializations(
-                                              await ProfileBottomSheets.updateSpecializationsBottomSheet(
-                                                    context,
-                                                    user: user,
-                                                    cubit: cubit,
-                                                    specializations: cubit.state.specializations != null && cubit.state.specializations!.isNotEmpty
-                                                        ? cubit.state.specializations!
-                                                        : user?.specializations ?? [],
-                                                  ) ??
-                                                  [],
-                                            )
-                                          : null,
-                                      child: Row(
-                                        children: [
-                                          if (isEditMode) 4.horizontalGap,
-                                          if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
-                                          if (isEditMode) 4.horizontalGap,
-                                          Text("specializations".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
-                                        ],
+                                    Text("specializations".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    8.verticalGap,
+                                    Center(
+                                      child: Text(
+                                        cubit.state.specializations != null && cubit.state.specializations!.isNotEmpty
+                                            ? cubit.state.specializations!.map((specialization) => specialization).toList().join(" - ")
+                                            : user!.specializations.map((specialization) => context.isArabic ? specialization.name.ar : specialization.name.en).toList().join(" - "),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
                                       ),
                                     ),
-                                    8.verticalGap,
-                                    BlocBuilder<ProfileEditCubit, ProfileEditState>(
-                                      builder: (context, state) {
-                                        UserProfileResponseDataModel user = HiveHelper.user!;
-                                        return Center(
-                                          child: Text(
-                                            cubit.state.specializations != null && cubit.state.specializations!.isNotEmpty
-                                                ? cubit.state.specializations!.map((specialization) => specialization).toList().join(" - ")
-                                                : user.specializations.map((specialization) => specialization).toList().join(" - "),
-                                            style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
-                                          ),
-                                        );
-                                      },
-                                    ),
+                                    // InkWell(
+                                    //   onTap: (isEditMode)
+                                    //       ? () async => cubit.setSpecializations(
+                                    //           await ProfileBottomSheets.updateSpecializationsBottomSheet(
+                                    //                 context,
+                                    //                 user: user,
+                                    //                 cubit: cubit,
+                                    //                 specializations: cubit.state.specializations != null && cubit.state.specializations!.isNotEmpty
+                                    //                     ? cubit.state.specializations!
+                                    //                     : user?.specializations ?? [],
+                                    //               ) ??
+                                    //               [],
+                                    //         )
+                                    //       : null,
+                                    //   child: Row(
+                                    //     children: [
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       if (isEditMode) Icon(Icons.edit, size: 12, color: context.whiteSecondary),
+                                    //       if (isEditMode) 4.horizontalGap,
+                                    //       Text("specializations".tr(), style: TextStyles.font12Bold.copyWith(color: context.mainWhite)),
+                                    //     ],
+                                    //   ),
+                                    // ),
+                                    // 8.verticalGap,
+                                    // BlocBuilder<ProfileEditCubit, ProfileEditState>(
+                                    //   builder: (context, state) {
+                                    //     UserProfileResponseDataModel user = HiveHelper.user!;
+                                    //     return Center(
+                                    //       child: Text(
+                                    //         cubit.state.specializations != null && cubit.state.specializations!.isNotEmpty
+                                    //             ? cubit.state.specializations!.map((specialization) => specialization).toList().join(" - ")
+                                    //             : user.specializations.map((specialization) => specialization).toList().join(" - "),
+                                    //         style: TextStyles.font14Bold.copyWith(color: context.mainWhite),
+                                    //       ),
+                                    //     );
+                                    //   },
+                                    // ),
                                     40.verticalGap,
                                     Text("personalInformation".tr(), style: TextStyles.font16Bold.copyWith(color: context.mainWhite)),
                                     16.verticalGap,
@@ -254,9 +285,9 @@ class ProfileScreen extends StatelessWidget {
                                           editModeCubit.normalMode();
                                           context.read<UserCubit>().updateUser(
                                             HiveHelper.user?.copyWith(
-                                              faculty: cubit.state.faculty ?? HiveHelper.user?.faculty ?? "",
-                                              university: cubit.state.university ?? HiveHelper.user?.university ?? "",
-                                              specializations: cubit.state.specializations ?? HiveHelper.user?.specializations ?? [],
+                                              // faculty: cubit.state.faculty ?? HiveHelper.user?.faculty,
+                                              // university: cubit.state.university ?? HiveHelper.user?.university,
+                                              // specializations: cubit.state.specializations ?? HiveHelper.user?.specializations ?? null,
                                               lastname: HiveHelper.user?.firstname.copyWith(
                                                 en: (cubit.state.lastNameEn != null && cubit.state.lastNameEn!.isNotEmpty) ? cubit.state.lastNameEn : HiveHelper.user?.lastname.en ?? "",
                                                 ar: (cubit.state.lastNameAr != null && cubit.state.lastNameAr!.isNotEmpty) ? cubit.state.lastNameAr : HiveHelper.user?.lastname.ar ?? "",
