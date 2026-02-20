@@ -28,4 +28,19 @@ class ExploreCoursesDetailsRepo {
       return ApiResult.failure("An unexpected error occurred: $e");
     }
   }
+
+  Future<ApiResult<bool>> joinCourse(String courseId) async {
+    try {
+      final response = await api.put("${EndPoint.course}/$courseId/join");
+      if (response["success"]) {
+        return ApiResult.success(true);
+      } else {
+        return ApiResult.failure(response["message"]);
+      }
+    } on ServerException catch (e) {
+      return ApiResult.failure(e.errModel.message);
+    } catch (e) {
+      return ApiResult.failure("An unexpected error occurred: $e");
+    }
+  }
 }
