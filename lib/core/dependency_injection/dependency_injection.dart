@@ -37,6 +37,7 @@ import 'package:gradia/features/explore_courses/logic/search_for_course_cubit/se
 import 'package:gradia/features/explore_courses_details/data/repos/explore_courses_details_repo.dart';
 import 'package:gradia/features/explore_courses_details/logic/course_details_update_cubit/course_details_update_cubit.dart';
 import 'package:gradia/features/explore_courses_details/logic/course_free_video_cubit/course_free_video_cubit.dart';
+import 'package:gradia/features/explore_courses_details/logic/join_course_cubit/join_course_cubit.dart';
 import 'package:gradia/features/home/data/repos/home_repo.dart';
 import 'package:gradia/features/home/logic/home_banner_cubit/home_banner_cubit.dart';
 import 'package:gradia/features/home/logic/home_banners_index_cubit/home_banners_index_cubit.dart';
@@ -99,6 +100,7 @@ class DependencyInjection {
     getIt.registerFactory(() => SearchForCourseCubit(getIt<ExploreCoursesRepo>()));
     getIt.registerFactory(() => SignUpUniversitiesFacultiesSpecializationsValuesCubit());
     getIt.registerFactory(() => SignUpUniversitiesFacultiesSpecializationsCubit(getIt<SignUpRepo>()));
+    getIt.registerFactoryParam<JoinCourseCubit, String, void>((courseId, _) => JoinCourseCubit(getIt<ExploreCoursesDetailsRepo>(), courseId));
     getIt.registerFactoryParam<CourseDetailsUpdateCubit, CourseResponseDataCourseModel, void>((course, _) => CourseDetailsUpdateCubit(course));
     getIt.registerFactoryParam<VerificationCodeCubit, String, void>((email, _) => VerificationCodeCubit(getIt<VerificationCodeRepo>(), email: email));
     getIt.registerFactoryParam<CourseFreeVideoCubit, String, void>((courseId, _) => CourseFreeVideoCubit(getIt<ExploreCoursesDetailsRepo>(), courseId));

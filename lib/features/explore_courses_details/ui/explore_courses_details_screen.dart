@@ -2,6 +2,7 @@ import 'package:chewie/chewie.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_navkit/flutter_navkit.dart';
 import 'package:flutter_numkit/flutter_numkit.dart';
 import 'package:gradia/core/shared/widgets/default_app_bar.dart';
 import 'package:gradia/core/theming/text_styles.dart';
@@ -11,6 +12,7 @@ import 'package:gradia/core/utils/extensions/string_extension.dart';
 import 'package:gradia/features/course/data/model/course_response_data_course_model.dart';
 import 'package:gradia/features/explore_courses_details/logic/course_details_update_cubit/course_details_update_cubit.dart';
 import 'package:gradia/features/explore_courses_details/logic/course_free_video_cubit/course_free_video_cubit.dart';
+import 'package:gradia/features/explore_courses_details/logic/join_course_cubit/join_course_cubit.dart';
 import 'package:gradia/features/explore_courses_details/ui/widgets/explore_courses_details_dashed_divider.dart';
 import 'package:gradia/features/explore_courses_details/ui/widgets/explore_courses_details_price_widget.dart';
 import 'package:gradia/features/explore_courses_details/ui/widgets/explore_courses_details_sections_widget.dart';
@@ -171,54 +173,71 @@ class ExploreCoursesDetailsScreen extends StatelessWidget {
                 ),
               ),
               16.verticalGap,
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  padding: 12.allEdgeInsets,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: 12.allBorderRadius,
-                    border: Border.all(color: context.mainOrange),
-                    gradient: LinearGradient(begin: AlignmentGeometry.topLeft, end: AlignmentGeometry.bottomRight, colors: [context.mainOrange, context.secondaryWhite]),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Center(
-                          child: Text("checkout".tr(), style: TextStyles.font16ExtraBold.copyWith(color: context.mainWhite)),
+              BlocBuilder<JoinCourseCubit, JoinCourseState>(
+                builder: (context, state) {
+                  return BlocListener<JoinCourseCubit, JoinCourseState>(
+                    listener: (context, state) {
+                      state.whenOrNull(
+                        success: () {
+                          context.back();
+                          context.back();
+                        },
+                      );
+                    },
+                    child: InkWell(
+                      onTap: course.price == 0 ? state.whenOrNull(initial: () => context.read<JoinCourseCubit>().joinCourse, failure: (_) => context.read<JoinCourseCubit>().joinCourse) : null,
+                      child: Container(
+                        padding: 12.allEdgeInsets,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: 12.allBorderRadius,
+                          border: Border.all(color: context.mainOrange),
+                          gradient: LinearGradient(begin: AlignmentGeometry.topLeft, end: AlignmentGeometry.bottomRight, colors: [context.mainOrange, context.secondaryWhite]),
                         ),
-                      ),
-                      Icon(Icons.keyboard_arrow_right, size: 6, color: context.mainWhite),
-                      Icon(Icons.keyboard_arrow_right, size: 8, color: context.mainWhite),
-                      Icon(Icons.keyboard_arrow_right, size: 10, color: context.mainWhite),
-                      Icon(Icons.keyboard_arrow_right, size: 12, color: context.mainWhite),
-                      Icon(Icons.keyboard_arrow_right, size: 14, color: context.mainWhite),
-                      Icon(Icons.keyboard_arrow_right, size: 16, color: context.mainWhite),
-                      Expanded(
-                        child: Center(
-                          child: BlocBuilder<CourseDetailsUpdateCubit, CourseResponseDataCourseModel>(
-                            builder: (context, state) {
-                              int price = state.isAllSelected ? course.price : state.sections.where((section) => section.isSelected).fold(0, (sum, section) => sum + section.price);
-                              return RichText(
-                                textAlign: TextAlign.center,
-                                text: TextSpan(
-                                  text: "$price ",
-                                  style: TextStyles.font14Bold.copyWith(fontWeight: FontWeight.bold, color: context.mainOrange),
-                                  children: [
-                                    TextSpan(
-                                      text: "kwd".tr(),
-                                      style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.bold, color: context.whiteSecondary),
-                                    ),
-                                  ],
+                        child: state.maybeWhen(
+                          loading: () => Center(child: CircularProgressIndicator(color: context.mainWhite)),
+                          orElse: () => Row(
+                            children: [
+                              Expanded(
+                                child: Center(
+                                  child: Text("checkout".tr(), style: TextStyles.font16ExtraBold.copyWith(color: context.mainWhite)),
                                 ),
-                              );
-                            },
+                              ),
+                              Icon(Icons.keyboard_arrow_right, size: 6, color: context.mainWhite),
+                              Icon(Icons.keyboard_arrow_right, size: 8, color: context.mainWhite),
+                              Icon(Icons.keyboard_arrow_right, size: 10, color: context.mainWhite),
+                              Icon(Icons.keyboard_arrow_right, size: 12, color: context.mainWhite),
+                              Icon(Icons.keyboard_arrow_right, size: 14, color: context.mainWhite),
+                              Icon(Icons.keyboard_arrow_right, size: 16, color: context.mainWhite),
+                              Expanded(
+                                child: Center(
+                                  child: BlocBuilder<CourseDetailsUpdateCubit, CourseResponseDataCourseModel>(
+                                    builder: (context, state) {
+                                      int price = state.isAllSelected ? course.price : state.sections.where((section) => section.isSelected).fold(0, (sum, section) => sum + section.price);
+                                      return RichText(
+                                        textAlign: TextAlign.center,
+                                        text: TextSpan(
+                                          text: "$price ",
+                                          style: TextStyles.font14Bold.copyWith(fontWeight: FontWeight.bold, color: context.mainOrange),
+                                          children: [
+                                            TextSpan(
+                                              text: "kwd".tr(),
+                                              style: TextStyles.font12Bold.copyWith(fontWeight: FontWeight.bold, color: context.whiteSecondary),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               ),
             ],
           ),
