@@ -1,5 +1,5 @@
 class EndPoint {
-  static String baseUrl = "https://gradia-m52vb.ondigitalocean.app/";
+  static String baseUrl = "";
   static String course = "course";
   static String banner = "banner";
   static String faculty = "faculty";
